@@ -1,0 +1,15 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import TagBrowser from '../../components/TagBrowser.astro';
+import { articles } from '../../utils/discovery';
+import { vocabulary } from '../../config/tags';
+export async function getStaticPaths() {
+  const used = new Set((await articles()).flatMap(a => a.tags));
+  return [undefined, ...used].map(tag => ({ params: { tag }, props: { tag } }));
+}
+const { tag } = Astro.props;
+---
+<StarlightPage frontmatter={{ title: tag ? `Tag: ${vocabulary[tag]}` : 'Browse tags', template: 'splash', pagefind: false }}>
+  <p>Discover articles across all documentation spaces. Select multiple tags to match every selected subject.</p>
+  <TagBrowser tag={tag} />
+</StarlightPage>

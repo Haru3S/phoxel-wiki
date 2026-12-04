@@ -39,3 +39,6 @@ Desktop.ini
 
 # Temporary engineering documentation
 /docs/reports/
+
+# Owned temporary architecture validation configuration
+/src/config/fixture-spaces.json

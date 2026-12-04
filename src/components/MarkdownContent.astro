@@ -1,0 +1,17 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import { articles } from '../utils/discovery';
+import { vocabulary } from '../config/tags';
+import { href } from '../utils/urls';
+const entry = Astro.locals.starlightRoute.entry;
+const article = (await articles()).find(a => a.id === entry.id);
+---
+{article && <>
+  <meta data-pagefind-filter="Space[content]" content={article.spaceTitle} />
+  <meta data-pagefind-meta="title[content]" content={`${article.title} | ${article.spaceTitle}`} />
+  {article.tags.map(tag => <meta data-pagefind-filter="Tag[content]" content={vocabulary[tag]} />)}
+</>}
+<Default><slot /></Default>
+{article && <nav aria-label="Article tags" class="article-tags" data-pagefind-ignore>
+  {article.tags.map(tag => <a class="bubble" href={href(`/tags/${tag}/`)}>{vocabulary[tag]}</a>)}
+</nav>}

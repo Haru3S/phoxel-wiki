@@ -3,8 +3,10 @@ import { expect, type Page } from '@playwright/test';
 export async function checkTypography(page: Page) {
   await page.evaluate(async () => {
     for (const style of ['normal', 'italic']) for (const weight of [400, 700]) {
-      await document.fonts.load(`${style} ${weight} 16px Inter`);
-      await document.fonts.load(`${style} ${weight} 16px "Adwaita Mono"`);
+      for (const family of ['Inter', '"Adwaita Mono"']) {
+        const faces = await document.fonts.load(`${style} ${weight} 16px ${family}`);
+        if (!faces.length || faces.some(face => face.status !== 'loaded')) throw new Error(`Font face did not load: ${family} ${style} ${weight}`);
+      }
     }
     await document.fonts.ready;
   });

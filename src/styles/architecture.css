@@ -1,0 +1,48 @@
+.space-selector { margin-bottom: 1rem; border: 1px solid var(--wiki-control); border-radius: var(--wiki-radius); }
+.space-selector summary { padding: 0.75rem; cursor: pointer; }
+.space-selector summary span { display: block; font-size: 0.875rem; }
+.space-selector nav, .shared-resources { display: grid; gap: 0.5rem; padding: 0.75rem; }
+.space-selector a[aria-current] { font-weight: 700; text-decoration-thickness: 0.15em; }
+.shared-resources { margin-top: 1rem; border-top: 1px solid var(--wiki-border); }
+.space-selector a, .shared-resources a, .article-tags a { color: var(--wiki-reading); }
+.space-selector a:hover, .shared-resources a:hover, .article-tags a:hover { color: var(--wiki-text); }
+.space-directory { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(16rem,100%),1fr)); gap: 1rem; padding: 0; list-style: none; }
+.space-directory li { padding: 1.25rem; border: 1px solid var(--wiki-border); border-radius: var(--wiki-radius); }
+.space-directory a { font-size: 1.25rem; font-weight: 700; }
+.directory-search, tag-browser button { font: inherit; padding: 0.65rem 1rem; background: var(--wiki-selected); color: var(--wiki-selected-text); border: 1px solid var(--wiki-control); border-radius: var(--wiki-radius); cursor: pointer; }
+.bubble { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border: 1px solid var(--wiki-control); border-radius: 2rem; font: inherit; }
+.article-tags, .tag-options { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.article-tags { margin-block: 2rem; }
+tag-browser form { display: grid; gap: 1rem; }
+tag-browser fieldset { border: 0; padding: 0; margin: 0; }
+tag-browser legend { margin-bottom: 0.5rem; font-weight: 700; }
+tag-browser :is(select,input[type='search']) { display: block; max-width: 100%; min-height: 2.75rem; background: var(--wiki-bg); color: var(--wiki-text); border: 1px solid var(--wiki-control); border-radius: var(--wiki-radius); padding: 0.5rem; font: inherit; }
+tag-browser .bubble:has(input:checked) { outline: 2px solid var(--wiki-control); outline-offset: 2px; font-weight: 700; }
+tag-browser input[type='checkbox'] { accent-color: var(--wiki-control); width: 1.1rem; height: 1.1rem; }
+.article-list { padding: 0; list-style: none; }
+.article-list > li { padding-block: 1rem; border-bottom: 1px solid var(--wiki-border); }
+.article-list ul { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }
+[hidden] { display: none !important; }
+#starlight__search .pagefind-ui__filter-panel { color: var(--wiki-text); }
+#starlight__search .pagefind-ui__filter-value { padding: 0.4rem; border-radius: var(--wiki-radius); }
+#starlight__search .pagefind-ui__filter-value:has(:checked) { outline: 2px solid var(--wiki-control); }
+/* Supplementary semantic colors. Original Neon Dusk source tokens stay immutable. */
+:root {
+  --wiki-note-bg: #282036; --wiki-note-accent: #C5B3FF;
+  --wiki-tip-bg: #202C26; --wiki-tip-accent: #A8D8A0;
+  --wiki-caution-bg: #30271E; --wiki-caution-accent: #FFC977;
+  --wiki-danger-bg: #352127; --wiki-danger-accent: #FFAA98;
+}
+:root[data-theme='light'] {
+  --wiki-note-bg: #EAE2F1; --wiki-note-accent: #5019A6;
+  --wiki-tip-bg: #E4EBDD; --wiki-tip-accent: #214A28;
+  --wiki-caution-bg: #F1E3C7; --wiki-caution-accent: #5C3300;
+  --wiki-danger-bg: #F1DDDA; --wiki-danger-accent: #741C24;
+}
+.starlight-aside--note { --aside-bg: var(--wiki-note-bg); --aside-accent: var(--wiki-note-accent); }
+.starlight-aside--tip { --aside-bg: var(--wiki-tip-bg); --aside-accent: var(--wiki-tip-accent); }
+.starlight-aside--caution { --aside-bg: var(--wiki-caution-bg); --aside-accent: var(--wiki-caution-accent); }
+.starlight-aside--danger { --aside-bg: var(--wiki-danger-bg); --aside-accent: var(--wiki-danger-accent); }
+.sl-markdown-content .starlight-aside { --sl-color-asides-text-accent: var(--aside-accent); --sl-color-asides-border: var(--aside-accent); background: var(--aside-bg); color: var(--wiki-text); }
+.sl-markdown-content .starlight-aside a { color: var(--aside-accent); }
+.sl-markdown-content .starlight-aside a:hover { color: var(--wiki-text); }

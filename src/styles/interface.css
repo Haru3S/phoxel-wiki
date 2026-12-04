@@ -1,10 +1,10 @@
-/* Locally hosted, unmodified upstream fonts; licenses accompany assets. */
+/* Locally hosted Inter and format-qualified Adwaita Mono; licenses accompany assets. */
 @font-face { font-family: 'Inter'; src: url('/fonts/inter/InterVariable.woff2') format('woff2'); font-style: normal; font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'Inter'; src: url('/fonts/inter/InterVariable-Italic.woff2') format('woff2'); font-style: italic; font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'Adwaita Mono'; src: url('/fonts/adwaita-mono/AdwaitaMono-Regular.ttf') format('truetype'); font-style: normal; font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Adwaita Mono'; src: url('/fonts/adwaita-mono/AdwaitaMono-Italic.ttf') format('truetype'); font-style: italic; font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Adwaita Mono'; src: url('/fonts/adwaita-mono/AdwaitaMono-Bold.ttf') format('truetype'); font-style: normal; font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Adwaita Mono'; src: url('/fonts/adwaita-mono/AdwaitaMono-BoldItalic.ttf') format('truetype'); font-style: italic; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Adwaita Mono'; src: url('/fonts/adwaita-mono/AdwaitaMono-Regular.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Adwaita Mono'; src: url('/fonts/adwaita-mono/AdwaitaMono-Italic.woff2') format('woff2'); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Adwaita Mono'; src: url('/fonts/adwaita-mono/AdwaitaMono-Bold.woff2') format('woff2'); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Adwaita Mono'; src: url('/fonts/adwaita-mono/AdwaitaMono-BoldItalic.woff2') format('woff2'); font-style: italic; font-weight: 700; font-display: swap; }
 :root {
   --sl-font: 'Inter';
   --sl-font-mono: 'Adwaita Mono';

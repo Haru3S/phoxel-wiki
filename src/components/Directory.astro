@@ -1,0 +1,19 @@
+---
+import { spaces } from '../config/spaces';
+import { href } from '../utils/urls';
+---
+<button class="directory-search" data-global-search>Search all documentation</button>
+<h2>Documentation spaces</h2>
+<ul class="space-directory">
+  {spaces.map(s => <li><a href={href(s.entry)}>{s.title}</a><p>{s.description}</p></li>)}
+</ul>
+<h2>General resources</h2>
+<ul><li><a href={href('/tags/')}>Browse documentation by tag</a></li><li><a href={href('/development-status/')}>Development status</a></li></ul>
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>('[data-global-search]');
+  trigger?.addEventListener('click', event => {
+    event.stopPropagation();
+    document.querySelector('site-search dialog')?.addEventListener('close', () => trigger.focus(), { once: true });
+    document.querySelector<HTMLButtonElement>('site-search [data-open-modal]')?.click();
+  });
+</script>

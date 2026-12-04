@@ -1,0 +1,48 @@
+---
+import { articles } from '../utils/discovery';
+import { spaces } from '../config/spaces';
+import { vocabulary } from '../config/tags';
+import { href } from '../utils/urls';
+const all = await articles();
+const used = Object.entries(vocabulary).filter(([tag]) => all.some(a => a.tags.includes(tag)));
+const selected = Astro.props.tag as string | undefined;
+---
+<tag-browser>
+  <form>
+    <fieldset><legend>Match all selected tags</legend>
+      <div class="tag-options">{used.map(([tag,label]) => <label class="bubble"><input type="checkbox" name="tag" value={tag} checked={selected === tag} />{label} ({all.filter(a => a.tags.includes(tag)).length})</label>)}</div>
+    </fieldset>
+    <label>Documentation space <select name="space"><option value="">All spaces</option>{spaces.map(s => <option value={s.id}>{s.title}</option>)}</select></label>
+    <label>Filter articles <input type="search" name="text" /></label>
+    <button type="button" data-clear>Clear filters</button>
+  </form>
+  <noscript><p>Filtering controls require JavaScript. You can still open listed articles and tag pages.</p></noscript>
+  <p role="status" aria-live="polite" data-count>{all.filter(a => !selected || a.tags.includes(selected)).length} matching articles</p>
+  <p data-empty hidden>No articles match these filters.</p>
+  <ul class="article-list">{all.map(a => <li hidden={selected ? !a.tags.includes(selected) : false} data-article data-tags={JSON.stringify(a.tags)} data-space={a.space} data-title={a.title.toLowerCase()}>
+    <a href={href(a.url)}>{a.title}</a><p>{a.spaceTitle}</p>
+    <ul aria-label="Tags">{a.tags.map(t => <li><a href={href(`/tags/${t}/`)}>{vocabulary[t]}</a></li>)}</ul>
+  </li>)}</ul>
+</tag-browser>
+<script>
+  class TagBrowser extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!;
+      const update = () => {
+        const data = new FormData(form), tags = data.getAll('tag').map(String), space = String(data.get('space')), text = String(data.get('text')).toLowerCase().trim();
+        let count = 0;
+        for (const item of this.querySelectorAll<HTMLElement>('[data-article]')) {
+          const actual = JSON.parse(item.dataset.tags!) as string[];
+          const visible = tags.every(t => actual.includes(t)) && (!space || space === item.dataset.space) && item.dataset.title!.includes(text);
+          item.hidden = !visible; if (visible) count++;
+        }
+        this.querySelector('[data-count]')!.textContent = `${count} matching ${count === 1 ? 'article' : 'articles'}`;
+        this.querySelector<HTMLElement>('[data-empty]')!.hidden = count !== 0;
+      };
+      form.addEventListener('input', update);
+      this.querySelector('[data-clear]')!.addEventListener('click', () => { for (const input of form.querySelectorAll<HTMLInputElement>('input')) { input.checked = false; input.value = input.type === 'checkbox' ? input.defaultValue : ''; } form.querySelector('select')!.value = ''; update(); });
+      update();
+    }
+  }
+  customElements.define('tag-browser', TagBrowser);
+</script>

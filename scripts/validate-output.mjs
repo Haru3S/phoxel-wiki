@@ -2,17 +2,20 @@ import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { contentData } from './content-data.mjs';
 
 const root = new URL('../dist/', import.meta.url);
-const rootFiles = new Set(['index.html', 'development-status/index.html', '404.html', 'favicon.svg',
+const docs = contentData().filter(d => !d.draft);
+const usedTags = new Set(docs.filter(d => d.pagefind !== false && d.space).flatMap(d => d.tags));
+const rootFiles = new Set([...docs.map(d => d.route.slice(1) + 'index.html'), 'tags/index.html', 'sitemap-index.xml', 'sitemap-0.xml', ...[...usedTags].map(t => `tags/${t}/index.html`), '404.html', 'favicon.svg',
   ...['InterVariable.woff2', 'InterVariable-Italic.woff2', 'LICENSE.txt'].map(f => `fonts/inter/${f}`),
-  ...['AdwaitaMono-Regular.ttf', 'AdwaitaMono-Italic.ttf', 'AdwaitaMono-Bold.ttf', 'AdwaitaMono-BoldItalic.ttf', 'LICENSE.txt'].map(f => `fonts/adwaita-mono/${f}`),
+  ...['AdwaitaMono-Regular.woff2', 'AdwaitaMono-Italic.woff2', 'AdwaitaMono-Bold.woff2', 'AdwaitaMono-BoldItalic.woff2', 'LICENSE.txt'].map(f => `fonts/adwaita-mono/${f}`),
 ]);
-const forbiddenPaths = /(^|\/)(?:AGENTS\.md|docs|\.git|\.env(?:\..*)?|node_modules|tests|scripts|foundation-validation[^/]*)(?:\/|$)/i;
+const forbiddenPaths = /(^|\/)(?:AGENTS\.md|docs|\.git|\.env(?:\..*)?|node_modules|tests|scripts|foundation-validation[^/]*|temporary-space)(?:\/|$)/i;
 const forbiddenText = [
   'Pre-Development Research', 'Agent Context', 'Project Identity',
   'pre-development-research.md', 'v0.1.0-foundation.md', 'docs/agents/context.md',
-  'Foundation validation fixture', 'zxqinternal7f4d2b9c',
+  'Foundation validation fixture', 'Architecture validation sample', 'zxqinternal7f4d2b9c',
   'zxqdraft7f4d2b9c', 'zxqexcluded7f4d2b9c',
 ];
 let count = 0;

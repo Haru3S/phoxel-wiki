@@ -1,6 +1,8 @@
 ---
 title: Development status
 description: Understand the current development status of Phoxel Wiki.
+slug: development-status
+tags: [overview, development]
 ---
 
 Phoxel Wiki is under active development. Its structure and content may change
@@ -10,7 +12,7 @@ as the documentation platform is established.
 
 The current documentation includes:
 
-- An [introduction to Phoxel Wiki](../).
+- An [introduction to Phoxel Wiki](/).
 - This development status page.
 
 These pages provide a starting point. They do not represent complete
