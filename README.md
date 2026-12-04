@@ -1,1 +1,128 @@
-# phoxel-wiki
+# Phoxel Wiki
+
+Phoxel Wiki is being developed as the unified documentation platform for the
+Phoxel ecosystem. It is an independent documentation project maintained by
+Phoxel.
+
+The current development version is **0.1.0 — Foundation**. The local foundation
+and automated validation are complete for owner review. Direct manual browser
+and screen-reader verification remain outstanding. Owner acceptance, version
+finalization, and public publication are separate steps.
+
+## Technical foundation
+
+- Astro 7.4.14 and Starlight 0.43.2, with static site generation.
+- Markdown and MDX in a native Starlight content collection.
+- Native navigation, light/dark appearance modes, and Pagefind search.
+- System fonts and local assets. No external search, analytics, or font service.
+
+Hosting qualification and deployment are deferred. No GitHub Pages workflow or
+production URL is configured.
+
+## Runtime and installation
+
+Use patched Node.js **26.14.0** from `.node-version` and npm **11.21.3** from
+`package.json`. The repository requires Node `>=26.14.0 <27`; older local Node
+installations must be updated or bypassed with a verified portable runtime.
+Keep the chosen runtime and package manager consistent when updating the lockfile.
+
+On Windows, use the `.cmd` launchers if PowerShell blocks npm's `.ps1` launcher.
+Do not change execution policy just to run these commands. In this checkout, a
+verified portable runtime is available under ignored `.cache/runtime/`. Select
+it for the current PowerShell process with:
+
+```powershell
+$runtimePath = Join-Path (Get-Location) '.cache/runtime/node-v26.14.0-win-x64'
+$env:Path = $runtimePath + ';' + $env:Path
+node --version
+npm.cmd --version
+```
+
+The portable runtime is machine-local and is not included in Git. A fresh clone
+needs the same supported runtime, obtained from the official Node.js distribution
+or an existing version manager. Do not commit downloaded executables.
+
+Install the exact dependency graph from the lockfile:
+
+```powershell
+npm.cmd ci
+npm.cmd run browsers:install
+```
+
+The second command downloads Playwright's Chromium into ignored `.cache/browsers/`.
+On other platforms, use `npm` in place of `npm.cmd`. Dependencies and the local npm
+cache are ignored; `package-lock.json` is tracked.
+
+## Local development
+
+```powershell
+npm.cmd run dev
+npm.cmd run check
+npm.cmd run build
+npm.cmd run preview
+```
+
+`dev` provides a live development server. `check` runs Astro diagnostics. `build`
+generates static output in `dist/`; `preview` serves the last build locally.
+Follow the terminal's local URL. Use Ctrl+C to stop a server. Production Pagefind
+search requires a build and preview; development mode does not provide the built
+search index.
+
+Repository scripts set `ASTRO_TELEMETRY_DISABLED=1` for each Astro process before
+Astro executes. This does not modify global telemetry preferences. Set the same
+environment variable before any direct Astro initialization or upgrade command.
+
+## Validation
+
+```powershell
+npm.cmd run validate
+```
+
+The validation pipeline runs diagnostics, a production build, artifact inspection,
+Playwright checks against production preview, and temporary reading fixtures.
+Individual commands are available for focused checks:
+
+| Command | Purpose |
+| --- | --- |
+| `npm.cmd run check` | Astro and TypeScript diagnostics |
+| `npm.cmd run build` | Production build with native Pagefind indexing |
+| `npm.cmd run validate:output` | Inspect built files for internal material and required output |
+| `npm.cmd test` | Production pages, links/assets, navigation/search, keyboard, reflow, network/storage, axe, and rendered reading contrast |
+| `npm.cmd run test:fixtures` | Representative reading content, draft/search exclusions, cleanup, and a final production rebuild |
+
+Browser tests own loopback preview servers on ports 4322 and 4323. Stop unrelated
+servers on those ports before running validation. Results are local under
+`.cache/validation/` and `test-results/`; screenshots are local in `docs/reports/`.
+
+Temporary fixtures live outside public content in `tests/fixtures/`. The fixture
+runner copies them into the documentation collection only for validation, refuses
+to overwrite an existing page, and removes its files in a `finally` block before
+rebuilding the approved site. If execution is forcibly interrupted, inspect for
+`src/content/docs/foundation-validation*` and the report sentinel before building
+for review. Output inspection rejects fixture paths and markers.
+
+The accessibility target is WCAG 2.2 AA plus AAA reading contrast: 7:1 for normal
+reading text and 4.5:1 for large reading text. Automated checks cover a baseline;
+manual keyboard, focus, zoom/reflow, theme, and assistive-technology review remain
+necessary. The project does not claim formal WCAG conformance.
+
+## Documentation organization
+
+| Location | Responsibility |
+| --- | --- |
+| `AGENTS.md` | Persistent project and agent instructions |
+| `README.md` | Repository overview and local workflow |
+| `docs/agents/context.md` | Tracked current development state and upcoming objectives |
+| `docs/reports/` | Ignored local engineering reports and validation evidence |
+| `src/content/docs/` | Public Wiki source content |
+| `tests/` and `scripts/` | Local validation and development tooling |
+| `public/` | Files intentionally copied into website output |
+
+Internal documentation, credentials, Git metadata, and validation fixtures must
+remain outside generated website output and search indexes. Git ignore rules
+alone do not establish output exclusion. Review the actual build before any
+separately authorized publication.
+
+Local commits follow Conventional Commits 1.0.0. Remote pushes are reserved
+exclusively for the owner; local implementation does not authorize deployment,
+release publication, or development-version finalization.

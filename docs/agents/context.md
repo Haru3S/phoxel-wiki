@@ -5,6 +5,7 @@
 - December 3, 2026: owner accepted pre-development research and authorized v0.1.0 — Foundation.
 - Current development version: **0.1.0 — Foundation**. Local implementation and automated validation completed for owner review; screenshot review completed. Direct manual browser/screen-reader checks remain outstanding. Owner acceptance/version finalization remain separate.
 - Branch main, upstream origin/main. Pre-development checkpoint: `91d009ee14b670f2ba77220a680bfaffaa8ee5a8`. AGENTS.md, .gitignore and context are tracked; reports remain ignored. No pushes or remote changes.
+- Implementation checkpoint: `ccabb85c51362b1cb3e8f1fa93114a376d294811` (`feat(wiki): establish v0.1.0 foundation`). Repository workflow/handoff documentation is preserved in a separate local docs commit; inspect `git log` for the current final hash.
 
 ## Established Decisions
 
