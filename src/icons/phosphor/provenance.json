@@ -1,0 +1,15 @@
+{
+  "package": "@phosphor-icons/core",
+  "version": "2.1.1",
+  "integrity": "sha512-v4ARvrip4qBCImOE5rmPUylOEK4iiED9ZyKjcvzuezqMaiRASCHKcRIuvvxL/twvLpkfnEODCOJp5dM4eZilxQ==",
+  "source": "https://github.com/phosphor-icons/core",
+  "weight": "regular",
+  "assets": {
+    "books": "38560cd9dec996bc3f79c10675ced1d2b3bd2e5ef497f3966733e5d787af5e11",
+    "caret-up-down": "d2e93459514746d53d152c8624fbf89356ee4e0932ab3efd094e8dce9bb0d793",
+    "check": "cbb89a8c42f283d4f846eb935e05d88c1be04462f16480e068c0f82b9ce40b12",
+    "hash": "d4bbccddbcd96657fdc42f1c2e4fe50d5fd6a6ab7fdc4321a95b577060b7c745",
+    "squares-four": "f70d6b20e08e028ab5b1714077681910a2431092cf7a23b82366ddaec554ab87",
+    "tag": "56633631b2e56436c33010c432f5da46533d2cfcae9773e694ee90ad43d96d69"
+  }
+}

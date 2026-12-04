@@ -1,0 +1,9 @@
+---
+interface Props { name: 'books' | 'caret-up-down' | 'check' | 'hash' | 'squares-four' | 'tag'; size?: 16 | 20 | 24 }
+const { name, size = 20 } = Astro.props;
+const icons = import.meta.glob<string>('../icons/phosphor/*.svg', { query: '?raw', import: 'default', eager: true });
+const svg = icons[`../icons/phosphor/${name}.svg`];
+if (!svg) throw new Error(`Unbundled icon: ${name}`);
+---
+<span class="phosphor" data-icon={name} aria-hidden="true" style={`--icon-size:${size}px`} set:html={svg.replace('<svg ', '<svg focusable="false" ')} />
+<style>.phosphor { display:inline-flex; flex:none; width:var(--icon-size); height:var(--icon-size); vertical-align:middle; } .phosphor :global(svg) { width:100%; height:100%; }</style>

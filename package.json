@@ -15,7 +15,7 @@
     "test": "node scripts/playwright.mjs test",
     "test:fixtures": "node scripts/validate-fixtures.mjs",
     "validate:output": "node scripts/validate-output.mjs",
-    "validate": "node scripts/validate-workflows.mjs && npm run check && npm run build && node scripts/validate-links.mjs && npm run validate:output && npm test && npm run test:fixtures",
+    "validate": "node scripts/validate-icons.mjs && node scripts/validate-workflows.mjs && npm run check && npm run build && node scripts/validate-links.mjs && npm run validate:output && npm test && npm run test:fixtures",
     "validate:production": "node scripts/validate-production.mjs"
   },
   "packageManager": "npm@11.21.3",

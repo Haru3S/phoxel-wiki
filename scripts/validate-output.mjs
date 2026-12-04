@@ -7,7 +7,7 @@ import { contentData } from './content-data.mjs';
 const root = new URL('../dist/', import.meta.url);
 const docs = contentData().filter(d => !d.draft);
 const usedTags = new Set(docs.filter(d => d.pagefind !== false && d.space).flatMap(d => d.tags));
-const rootFiles = new Set([...docs.map(d => d.route.slice(1) + 'index.html'), 'tags/index.html', 'sitemap-index.xml', 'sitemap-0.xml', ...[...usedTags].map(t => `tags/${t}/index.html`), '404.html', 'favicon.svg',
+const rootFiles = new Set([...docs.map(d => d.route.slice(1) + 'index.html'), 'tags/index.html', 'sitemap-index.xml', 'sitemap-0.xml', ...[...usedTags].map(t => `tags/${t}/index.html`), '404.html', 'favicon.svg', 'icons/phosphor/LICENSE.txt',
   ...['InterVariable.woff2', 'InterVariable-Italic.woff2', 'LICENSE.txt'].map(f => `fonts/inter/${f}`),
   ...['AdwaitaMono-Regular.woff2', 'AdwaitaMono-Italic.woff2', 'AdwaitaMono-Bold.woff2', 'AdwaitaMono-BoldItalic.woff2', 'LICENSE.txt'].map(f => `fonts/adwaita-mono/${f}`),
 ]);
