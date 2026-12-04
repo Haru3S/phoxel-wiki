@@ -1,0 +1,17 @@
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const result = spawnSync(
+  process.execPath,
+  [fileURLToPath(new URL('../node_modules/@playwright/test/cli.js', import.meta.url)), ...process.argv.slice(2)],
+  {
+    stdio: 'inherit',
+    env: {
+      ...process.env,
+      ASTRO_TELEMETRY_DISABLED: '1',
+      PLAYWRIGHT_BROWSERS_PATH: fileURLToPath(new URL('../.cache/browsers', import.meta.url)),
+    },
+  },
+);
+if (result.error) throw result.error;
+process.exit(result.status ?? 1);

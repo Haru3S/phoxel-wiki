@@ -1,0 +1,14 @@
+/* Provisional accessibility correction using Starlight's existing palette.
+ * The native light-theme reading link measured 5.73:1 on white; use the
+ * existing darker accent token to satisfy the 7:1 reading requirement.
+ */
+:root[data-theme='light'] {
+  --sl-color-text-accent: var(--sl-color-accent-high);
+}
+
+/* Native dark inline code measured 6.64:1; the adjacent darker gray keeps
+ * the native text color and raises contrast without changing typography.
+ */
+:root:not([data-theme='light']) {
+  --sl-color-bg-inline-code: var(--sl-color-gray-6);
+}

@@ -1,0 +1,19 @@
+---
+import DefaultSearch from '@astrojs/starlight/components/Search.astro';
+---
+
+<!-- Preserve native search; include its visible label and key hint in its accessible name. -->
+<DefaultSearch {...Astro.props} />
+<script>
+  for (const trigger of document.querySelectorAll('site-search [data-open-modal]')) {
+    const label = trigger.querySelector('span');
+    label?.removeAttribute('aria-hidden');
+    label?.after(document.createTextNode(' '));
+    const shortcut = trigger.querySelector('kbd');
+    const keyElements = Array.from(shortcut?.querySelectorAll('kbd') ?? []);
+    for (const key of keyElements.slice(0, -1)) key.after(document.createTextNode(' '));
+    const keys = keyElements.map((key) => key.textContent).join(' ');
+    const name = [label?.textContent, keys].filter(Boolean).join(' ').trim();
+    if (name) trigger.setAttribute('aria-label', name);
+  }
+</script>

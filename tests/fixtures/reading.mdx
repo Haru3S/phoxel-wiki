@@ -1,0 +1,46 @@
+---
+title: Foundation validation fixture
+description: Temporary local reading and accessibility checks.
+sidebar:
+  hidden: true
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## Reading samples
+
+This paragraph checks normal reading contrast, **bold text**, *emphasis*, and
+[an inline hyperlink](/development-status/). A second link goes to the
+[introduction](/). Inline code: `const message = 'Hello';`.
+
+### Smaller heading
+
+#### Fourth-level heading
+
+##### Fifth-level heading
+
+###### Sixth-level heading
+
+- A list item with ordinary text.
+- A list item with [a link](/development-status/).
+
+| Sample | Meaning |
+| --- | --- |
+| Normal cell | Representative table content |
+| `code` | An inline code cell |
+
+<figure>
+  <blockquote>A short reading sample in a figure.</blockquote>
+  <figcaption>A caption with secondary reading text.</figcaption>
+</figure>
+
+```js title="Reading sample" {2}
+// A syntax-highlighted comment
+const message = 'Hello, Phoxel';
+if (message.length > 0) console.log(message);
+```
+
+<Aside type="note">A note with [a link](/development-status/) and `inline code`.</Aside>
+<Aside type="tip">A tip with readable secondary information.</Aside>
+<Aside type="caution">A caution with meaningful text beyond color.</Aside>
+<Aside type="danger">A danger message with a clear title.</Aside>
