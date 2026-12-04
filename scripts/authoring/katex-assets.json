@@ -28,6 +28,6 @@
     "tarball": "https://registry.npmjs.org/katex/-/katex-0.19.1.tgz",
     "integrity": "sha512-jG8uKntjSEcm2EpQOh0XturpPuuC9r3Sq5HLHdsFdWZT27E672SF19QEi+of0/YeOy15lDgRhKvr5614uRrEfA=="
   },
-  "fontLicenseSha256": "472acb9b945e8e1d1e3504b4224b266bccdfd0c20f44d58868fa2a8fa88c1480",
+  "fontLicenseSha256": "6a44791c17e8edd9576ce38c36a74eadd19352a892eae2a3f9ca46278dfbde2c",
   "upstreamStylesheetSha256": "00e0b094171b07f58422075f469b4feac2b2f7bce1aeec943c08da4d697f4dcf"
 }

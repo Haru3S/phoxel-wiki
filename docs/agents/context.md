@@ -4,8 +4,8 @@
 
 - December 4, 2026: **0.2.0 Documentation Capabilities is implemented and has passed
   local automated qualification. Awaiting owner review; not finalized or accepted.** Intake: clean
-  main, aligned with observed origin/main, at accepted/finalized v0.1.3 boundary
-  `3d2ae666045be4fc1b4c9a49d16205d4df7da92b`. No owner edits were present.
+  main, aligned with observed origin/main, at `788bae58310f7a0578b686fb331d99614870bd5a`
+  for the owner-authorized cross-platform CI correction. No owner edits were present.
 - Implementation/local Conventional Commits authorized. Do not finalize, increment
   beyond 0.2.0, push, tag, deploy, change remote settings or start another cycle.
   Owner controls remote actions and publication. Reports remain ignored.
@@ -115,8 +115,10 @@
 - MDX is trusted executable repository input, not an untrusted sandbox. Property
   validation cannot prove alt/caption/transcript accuracy, scientific interpretation,
   policy approval or comprehensive security/privacy. Audit zero findings is limited.
-- Full hosted revision/functional/HTTPS qualification and Actions/Linux execution
-  remain outstanding. Prior owner setup report and read-only HTTPS 200/development
+- Full hosted revision/functional/HTTPS qualification and successful GitHub Actions
+  execution remain outstanding. The owner reported a Linux Actions asset failure;
+  focused local WSL/Linux reproduction and correction evidence is recorded below.
+  Prior owner setup report and read-only HTTPS 200/development
   notice establish limited availability only, not full hosted qualification.
 - Direct manual accessibility/keyboard, real zoom, AT (NVDA/VoiceOver), Firefox/
   WebKit/cross-browser and physical-device checks remain pre-publication requirements.
@@ -132,7 +134,7 @@
 
 ## Validation and next objective
 
-`npm.cmd ci --ignore-scripts` passed, lockfile unchanged, 487 audited/zero findings
+Initial implementation: `npm.cmd ci --ignore-scripts` passed, lockfile unchanged, 487 audited/zero findings
 (limited package-audit evidence). Both `npm.cmd run validate` and
 `npm.cmd run validate:production` exited 0: 16 authoring units, 13 browser tests,
 six fixture tests and 17 rejection cases per mode; zero skipped/unexpected/flaky.
@@ -150,6 +152,31 @@ mounts native component URL props; shared components handle canonical paths alre
 Search allowlist derives from approved content; all original exclusion assertions
 remain. Output rejects internal/raw templates/owned fixtures and rendering engines
 in visitor JS. Evidence is ignored under docs/reports/ and .cache/validation/.
+
+CI correction (December 4): the generated `public/fonts/katex/LICENSE.txt` working
+file had 8013 CRLF bytes, SHA-256
+`472acb9b945e8e1d1e3504b4224b266bccdfd0c20f44d58868fa2a8fa88c1480`.
+The existing LF attributes stored 7830 LF bytes in the index/committed blob, SHA-256
+`6a44791c17e8edd9576ce38c36a74eadd19352a892eae2a3f9ca46278dfbde2c`:
+exactly the reported Linux actual hash. Manifest generation had hashed the CRLF
+working copy. Corrected expectation describes the existing Git bytes; notice text,
+upstream fonts/licenses/CSS and dependencies are unchanged. No attribute change or
+repository-wide renormalization. Explicit `canonical-katex-license.mjs` writes
+UTF-8/LF before hashing; validation retains strict raw-byte checks with asset-path
+diagnostics. Two new tests protect generation and Git clean normalization.
+Both Windows validation modes passed again: 18 authoring units, 13 browser tests,
+six fixture tests and all 17 rejection cases per mode; thresholds unchanged.
+Diagnostics: 80 files, zero errors/warnings/hints. Restored output remains 14 pages,
+501 references, 92 files, with owned fixtures removed and internal material excluded.
+An isolated Git-archive snapshot under Arch Linux WSL2, Node 26.14.0/npm 11.21.3,
+reproduced the original failure, then passed corrected asset/regression checks.
+Its clean installation, 16 non-browser authoring tests, Phosphor/workflow checks
+and Astro diagnostics (80 files, zero errors/warnings/hints) also passed.
+Two CSS generations reproduced committed bytes. Full Linux browser validation and
+remote Actions success are not established by this focused reproduction. See
+architecture.md for maintenance instructions and ignored v0.2.0-ci-correction.md
+for detailed hashes, installation and qualification evidence. All manual/hosted
+requirements above remain; 0.2.0 is still pending owner review, not finalized.
 
 - Next: stop for **v0.2.0 owner review**, with local Conventional Commits. Acceptance/
   finalization remain separate. No next cycle authorized. Graph work deferred until

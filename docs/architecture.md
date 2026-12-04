@@ -144,6 +144,22 @@ font source declarations to local WOFF2; asset qualification compares the result
 stylesheet exactly and verifies font hashes. No client mathematics engine is shipped.
 Inter and Adwaita Mono assets/licenses remain unchanged.
 
+The consolidated `public/fonts/katex/LICENSE.txt` is repository-generated notice
+text, distinct from the byte-exact upstream MIT license in `public/notices/`.
+After maintaining that notice from the original font copyright, Reserved Font Name
+and OFL material, run `node scripts/authoring/canonical-katex-license.mjs` before
+recording its SHA-256 in `scripts/authoring/katex-assets.json`. This writes UTF-8/LF
+without changing notice wording. Existing `.gitattributes` requires LF, but adding
+an attribute does not rewrite an already-existing CRLF working file. Hashing such
+a file previously recorded CRLF bytes while Git stored LF, causing Linux CI to
+fail. The canonical notice is 7830 bytes, SHA-256
+`6a44791c17e8edd9576ce38c36a74eadd19352a892eae2a3f9ca46278dfbde2c`.
+Validation checks raw bytes and rejects CR; it never normalizes input to hide a
+mismatch. Regression tests compare LF/CRLF generation and Git clean normalization.
+Upstream font and MIT notice copies remain byte-exact; stylesheet generation still
+permits only the qualified local WOFF2 substitutions. No broad renormalization or
+platform-specific expected hashes are needed.
+
 Mermaid 12.4.1 is a build-only development dependency. The local renderer loads its
 packaged UMD and Inter in isolated Playwright Chromium, blocks resource requests,
 uses strict security/plain SVG labels, a timeout and source limits, and rejects
