@@ -532,6 +532,14 @@ navigation, accessibility, or comprehension.
 
 Owner-established identity and architecture requirements:
 
+- Use an Obsidian-inspired language of compact controls, soft surfaces and lightweight
+  metadata while preserving Phoxel identity and accessibility. Do not copy branding/CSS.
+- Phosphor is the preferred icon library. Use qualified, locally bundled Regular SVGs
+  for custom interface icons (16px indicators, 20px controls, 24px larger navigation).
+  Preserve upstream notices, hide decorative icons from assistive technology and name
+  icon-only controls. Avoid CDNs, icon webfonts, extra UI frameworks and fragile native
+  component overrides solely to replace functional icons. Document native exceptions.
+
 - Inter is the selected primary documentation/interface typeface; Adwaita Mono
   is the selected technical/monospace typeface. Host fonts locally and verify
   licenses when integration is authorized. Selection does not authorize installation.

@@ -83,3 +83,22 @@ Owner actions after review:
 6. Inspect the build/deploy jobs and returned URL. Then qualify the hosted revision: base/canonical/sitemap/404, fonts/assets, tags/search, HTTPS and outstanding manual requirements. Live deployment and official launch are distinct owner-controlled decisions.
 
 This cycle prepares files only. GitHub Actions execution, remote settings, HTTPS and the hosted revision remain unverified until the owner performs the authorized remote steps. GitHub hosting may process visitor request metadata independently of this application's no-analytics/no-external-service design; consult GitHub's Pages data-collection and privacy documentation. No formal WCAG, security or privacy conformance is claimed.
+
+## Owner-review interface qualification
+
+The compact selector retains native details/summary and registry-derived links.
+Article metadata is placed immediately below the native title using a small
+PageTitle override; MarkdownContent still emits Pagefind metadata and wraps native
+content. Discovery architecture/exclusions are unchanged. Native Pagefind filter
+checkboxes receive shared surface styling. See theme.md for tokens, Phosphor
+provenance, redistribution notice and deliberate native-icon exceptions.
+
+The owner reports completing hosting setup. This does not independently establish
+live qualification: local workflows remain manual/main-only for deployment, and
+the agent neither changes remote settings nor dispatches deployments. Verify the
+deployed revision and outstanding requirements separately. No finalization or launch
+authorization is implied by these refinements.
+
+A read-only HTTPS request on December 4, 2026 returned 200 and the development
+notice at the expected URL. This verifies limited availability only; it does not
+identify or qualify the deployed source revision or complete live hosting checks.

@@ -38,7 +38,7 @@ Sandstone starts from warm earthy surfaces; Night retains deep twilight surfaces
 
 `src/styles/tokens.css` separates source colors and appearance semantics. `theme.css` maps these to native Starlight variables and targeted search/code/callout treatments. `accessibility.css` supplies focus and readable interaction states, integrating the former foundation corrections. No font dependencies, artwork, layout replacement, gradients or visitor services are introduced. The native search accessibility wrapper remains.
 
-Reading text must meet 7:1 normal / 4.5:1 WCAG large text; interface text 4.5:1 normal / 3:1 large; essential non-text indicators 3:1. Expressive Code uses custom native theme data and a 9:1 syntax target to allow headroom for highlighted backgrounds; rendered checks remain decisive. Code, asides and matches use solid surfaces. Native selected sidebar entries use the reading accent as background with selected-text foreground; search matches use selected/selected-text. Strong control-colored focus outlines have 6.64:1 Sandstone / 8.32:1 Night contrast against header surfaces; subtle borders are decorative.
+Reading text must meet 7:1 normal / 4.5:1 WCAG large text; interface text 4.5:1 normal / 3:1 large; essential non-text indicators 3:1. Expressive Code uses custom native theme data and a 9:1 syntax target to allow headroom for highlighted backgrounds; rendered checks remain decisive. Code, asides and matches use solid surfaces. Selected sidebar entries use elevated/primary roles with a narrow control-colored indicator; search matches use selected/selected-text. Strong control-colored focus outlines have 6.64:1 Sandstone / 8.32:1 Night contrast against header surfaces; subtle borders are decorative.
 
 Run `npm run validate` on the pinned runtime before accepting changes. Inspect both appearances, hover/focus/selected/search states, code tokens and line markers, viewport reflow and saved screenshots. Do not weaken assertions. Update mappings deliberately on upstream changes; expand artifact allowlists only for approved public output. Direct manual, assistive-technology, cross-browser and physical-device validation remain pre-publication requirements. No formal WCAG conformance claim.
 
@@ -75,10 +75,10 @@ Inter is the primary documentation/interface face; Adwaita Mono is the technical
 
 | State | Sandstone background / text | Night background / text |
 | --- | --- | --- |
-| Selected sidebar (native reading / selected-text) | #6B2B00 / #FFF7F2 | #FFAA70 / #29231D |
+| Selected sidebar (elevated / primary text) | #E0D3BF / #29231D | #3B2D47 / #FFF0F2 |
 | Search match and hovered result link (selected / selected-text) | #843600 / #FFF7F2 | #FFD0A3 / #29231D |
 
-The semantic selected token names the search-match treatment; native sidebar selection uses Starlight text-accent (mapped to reading), not that selected background. Focus outlines use control. These are separate tested combinations. All four semantic admonition types are implemented with the qualified values below; native labels/icons remain.
+The semantic selected token names the search-match treatment. Sidebar selection now uses elevated/primary roles with a narrow control-colored indicator and native aria-current. Focus outlines use control. These are separate tested combinations. All four semantic admonition types are implemented with the qualified values below; native labels/icons remain.
 
 ## Typography and interface foundation (0.1.2)
 
@@ -132,3 +132,54 @@ Total Mono bytes: 5832508 -> 1543484 (73.54% reduction). FontTools 4.61.1, Brotl
 ## Shared architecture and hosting
 
 Registry, selector, directory, tags and global Pagefind share these same styles/fonts/components. See docs/architecture.md for authoring, qualified dependency versions, local/project-base validation, workflow permissions and exact owner deployment steps. Production URL/base qualification is local until an owner-authorized deployment; no automatic publication or formal conformance claim.
+
+## Owner-review interface refinements (0.1.3)
+
+Obsidian-inspired compact controls, soft surfaces and lightweight metadata refine the
+existing documentation interface. The owner concepts guide hierarchy and states;
+no Obsidian CSS, branding or full layout is copied. Original Neon Dusk source values,
+Sandstone/Night, Tangerine, typography and reading/syntax requirements are unchanged.
+
+The native details/summary space selector has a separate 13px label, a 44px minimum
+control, 6px radius, Books icon and right-aligned CaretUpDown. Its list derives from
+the registry, with aria-current and a Check cue. The default marker is replaced by
+the decorative Phosphor indicator; native keyboard/disclosure behavior remains.
+Active sidebar rows use elevated surfaces, primary text and a 3px control-colored
+indicator. Wiki resources use secondary navigation rows with SquaresFour/Tag icons.
+
+Article tag links follow the native h1 through a supported PageTitle wrapper. They
+use normalized #identifiers, Inter 13px, 4px/10px padding, 6px gaps, 26px minimum
+height and elevated backgrounds without permanent borders/underlines. Night uses
+#FFD0A3 metadata text; Sandstone uses #6B2B00. This separate metadata role meets
+reading contrast on elevated surfaces; the original Night reading accent does not.
+Hover uses the surface role; keyboard focus uses the existing control outline.
+
+Discovery filters remain native checkboxes, with a transparent input covering each
+44px pill target. The visible hash changes to a Check when selected; native checked
+state, label and count remain. Selected background/foreground use existing selected
+tokens. Keyboard focus is separate from selection. Pagefind's native checkbox rows
+share neutral/selected surfaces, without replacing its engine, dialog or filters.
+
+Phosphor @phosphor-icons/core **2.1.1**, Regular: six unmodified official SVGs (Books,
+CaretUpDown, Check, Hash, SquaresFour, Tag), 2,643 bytes total, imported as build-time
+raw SVG and rendered inline with currentColor. No application dependency, client
+renderer, remote request or webfont. Provenance/SHA-512 archive integrity and per-file
+SHA-256 hashes: src/icons/phosphor/provenance.json. Original MIT notice is distributed
+at public/icons/phosphor/LICENSE.txt. scripts/validate-icons.mjs checks exact files,
+hashes and a restricted SVG/path grammar without scripts, handlers or references.
+Decorative wrappers are aria-hidden; icons default to 20px, indicators use 16px.
+
+Native-icon exceptions: Starlight header search, appearance/menu controls, sidebar
+group disclosure, TOC, pagination, admonitions and Expressive Code controls retain
+their working framework icons. Replacing these would require broader component
+overrides for cosmetic benefit. Use Phosphor for custom UI; reconsider native icons
+only through practical supported replacement points.
+
+Primary references accessed December 4, 2026: https://obsidian.md/ ;
+https://help.obsidian.md/ ; https://minimal.guide/ ; https://phosphoricons.com/ ;
+https://github.com/phosphor-icons/core ;
+https://registry.npmjs.org/@phosphor-icons/core/2.1.1 ;
+https://starlight.astro.build/reference/overrides/ . Official core README identifies
+the package as its SVG source; the package repository retains the older phosphor-core
+name. Package identity, license and all six selected SVGs were inspected directly;
+no third-party icon port is used.

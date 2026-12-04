@@ -145,3 +145,10 @@ See [architecture and owner-side hosting procedures](docs/architecture.md) for a
 `npm.cmd run validate` checks root-path development; `npm.cmd run validate:production` checks the actual `/phoxel-wiki/` project base, fonts, search, canonical/sitemap/404, generated links and fixture cleanup. The expected project URL derives from the actual remote: https://haru3s.github.io/phoxel-wiki/ . These local checks do not establish live hosting or GitHub Actions execution.
 
 Validation runs on main pushes/PRs; deployment is a separate main-only manual workflow. The agent does not push, alter remote settings, dispatch workflows or publish. Remaining manual accessibility, real zoom, assistive-technology, cross-browser/device and axe TOC follow-up requirements are not waived for hosted development.
+
+
+Owner-review refinements retain 0.1.3: compact navigation, title metadata pills and
+shared filter surfaces. Custom icons use a qualified local Phosphor Regular subset;
+the MIT notice is included in output. See the visual specification for provenance
+and native-icon exceptions. Hosting setup is owner-reported; live qualification is
+separate from these local checks.
