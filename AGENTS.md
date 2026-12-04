@@ -353,8 +353,8 @@ in generated website output.
 Agents must verify that internal engineering documentation and
 sensitive files are not included in generated website output.
 
-Do not assume that tracked internal documentation will remain private
-if repository visibility changes in the future.
+All tracked internal documentation and Git history are publicly
+accessible and must be written accordingly.
 
 ## 11. Research Practices
 
@@ -831,7 +831,24 @@ readiness.
 
 ## 22. Git and Repository Management
 
-The repository is initially private.
+### Repository Visibility
+
+The phoxel-wiki repository is public by owner decision.
+
+Public repository visibility does not constitute an official
+website publication, product release, or deployment authorization.
+
+All tracked files and Git history must be treated as publicly
+accessible information.
+
+Confidential information belonging to other Phoxel projects,
+private infrastructure, credentials, and administrative systems
+must not be committed.
+
+Local engineering reports remain excluded from version control.
+
+Repository visibility changes, remote pushes, release publication,
+and website deployment remain under owner control.
 
 Agents must preserve the owner's control over repository history,
 remote infrastructure, and publication.

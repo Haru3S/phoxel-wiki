@@ -15,7 +15,7 @@
 - Public content: src/content/docs/. Internal continuity: docs/agents/context.md. Local engineering reports: ignored docs/reports/. Neither internal content nor temporary validation fixtures may enter the final website/search index.
 - Owner approved only a Wiki introduction and development status page. No broader hierarchy, branding, migration, policy drafting, version switchers, translations, production workflow, hosting qualification, or deployment.
 - Local Conventional Commits are persistently authorized within approved work. Pushes are exclusively the owner's responsibility. Version increments/finalization, releases and deployment need separate owner authorization.
-- Repository remains private by owner direction; remote settings are not to be changed. Phoxel is independently maintained, not an incorporated business.
+- Repository is public by owner decision. All tracked files/history are publicly accessible; never commit confidential material from other Phoxel projects, private infrastructure, credentials or administrative systems. Local engineering reports remain ignored. Public source is not website publication, product release or deployment authorization; visibility changes, pushes, releases and deployment remain owner-controlled. Phoxel is independently maintained, not an incorporated business.
 
 ## Current Implementation
 
@@ -32,7 +32,7 @@
 ## Known Limitations
 
 - Direct browser-control and Windows computer-use services both returned unavailable native-pipe errors. Manual visual review of saved screenshots completed; direct manual interaction, real browser zoom and screen-reader testing were not performed. Chromium only; Firefox/WebKit and physical mobile devices untested. Automated checks are partial coverage; no formal WCAG conformance claim.
-- GitHub Pages remains intended hosting, but account eligibility, final URL/base, visibility and deployment qualification are deferred. Private source does not guarantee a private website; GitHub documents visitor IP processing.
+- GitHub Pages remains intended hosting, but hosting qualification, final URL/base and website visibility are deferred. Public repository visibility alone does not authorize website publication or establish publication readiness; GitHub documents visitor IP processing.
 - Native build warns about absent optional i18n/custom 404 content and skips sitemap without site. Native English/404 work; no production URL is configured. Preserve/disclose warnings rather than invent hosting configuration.
 - No other Phoxel repository inspected. MDX must be treated as trusted executable build input. Native Pagefind avoids an external search backend; that is not a zero-data-processing guarantee.
 
@@ -49,7 +49,7 @@
 
 - Technical foundation accepted. Direct manual accessibility, real browser zoom, assistive-technology, cross-browser and physical-device verification remain explicit pre-publication requirements. No formal WCAG conformance claim.
 - Detailed v0.1.1 palette specifications and implementation authorization remain pending; future hierarchy/product applicability and migration sources are not established.
-- Eventual hosting/account/visibility/URL choices, deferred in this cycle.
+- Eventual hosting/account/website-visibility/URL choices remain deferred; repository visibility is already owner-decided as public.
 
 ## Validation State
 
