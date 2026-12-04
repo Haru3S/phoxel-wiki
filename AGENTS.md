@@ -529,6 +529,23 @@ The Wiki's primary purpose is to communicate information.
 Decorative presentation must not compromise content readability,
 navigation, accessibility, or comprehension.
 
+
+Owner-established identity and architecture requirements:
+
+- Inter is the selected primary documentation/interface typeface; Adwaita Mono
+  is the selected technical/monospace typeface. Host fonts locally and verify
+  licenses when integration is authorized. Selection does not authorize installation.
+- No fox emblem is planned for Phoxel Wiki. Do not invent or integrate one.
+  The standalone Brand Identity cycle has been removed.
+- Future documentation spaces should be added primarily through content and
+  configuration, without changes to shared platform implementation. Every space
+  inherits the complete shared documentation toolbox. Prefer native framework
+  capabilities and maintainable configuration; avoid unnecessary per-space
+  feature toggles and elaborate internal plugin management.
+- Tags are an important platform-wide discovery capability.
+- PSS remains outside Phoxel Wiki with its own GitHub Wiki. Do not migrate or
+  duplicate its documentation.
+
 ## 16. Accessibility
 
 Phoxel Wiki adopts WCAG 2.2 Level AA as its baseline accessibility

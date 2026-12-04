@@ -1,6 +1,6 @@
 # Phoxel Wiki visual system
 
-Development version: 0.1.1, pending owner review.
+Development version: 0.1.1, owner accepted and finalized.
 
 ## Original Neon Dusk palette
 
@@ -69,4 +69,13 @@ Ratios below are sRGB token-pair calculations; rendered test evidence is recorde
 
 Secondary reading text is safe on the Sandstone page background and Night page/surface. Sandstone surface/elevated reading and Night elevated reading use primary text. Secondary navigation text remains subject to interface AA, not reading AAA. Reading accent and inline code roles are independently checked on their rendered surfaces. Do not infer a pass for untested placements.
 
-Typography remains the existing system stack. The Phoxel_ wordmark direction (DM Sans 800-900) is reference only: owner-controlled vector wordmark and fox emblem must not be invented or integrated without supplied approved artwork; no permanent typeface or font dependency is selected.
+Typography currently remains the existing system stack. Inter (documentation/interface) and Adwaita Mono (technical/monospace) are owner-selected for future local integration and license verification in v0.1.2; no fonts are installed in v0.1.1. No fox emblem is planned; do not invent or integrate one. The standalone Brand Identity cycle is removed. The Phoxel_ wordmark direction (DM Sans 800-900) is reference only: the vector wordmark remains owner-controlled. This reference does not replace the selected documentation typefaces or authorize artwork integration.
+
+## Selected navigation and search matches
+
+| State | Sandstone background / text | Night background / text |
+| --- | --- | --- |
+| Selected sidebar (native reading / selected-text) | #6B2B00 / #FFF7F2 | #FFAA70 / #29231D |
+| Search match and hovered result link (selected / selected-text) | #843600 / #FFF7F2 | #FFD0A3 / #29231D |
+
+The semantic selected token names the search-match treatment; native sidebar selection uses Starlight text-accent (mapped to reading), not that selected background. Focus outlines use control. These are separate tested combinations. Future distinct admonition direction is note violet, tip green, caution amber, danger coral/red, pending contrast validation and separate implementation authorization; v0.1.1 retains shared restrained callout colors.
