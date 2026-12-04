@@ -4,7 +4,7 @@ Phoxel Wiki is being developed as the unified documentation platform for the
 Phoxel ecosystem. It is an independent documentation project maintained by
 Phoxel.
 
-The current development version is **0.1.2 - Interface Foundation**, pending owner review.
+The current development version is **0.1.2 - Interface Foundation**, accepted and finalized by the owner.
 v0.1.1 was accepted and finalized. Direct manual accessibility, assistive-technology, cross-browser, and physical-device checks
 remain explicit pre-publication requirements. Version finalization does not
 constitute public release or authorization to publish.

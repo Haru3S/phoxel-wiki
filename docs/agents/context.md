@@ -2,8 +2,8 @@
 
 ## Project State
 
-- December 3, 2026: **0.1.2 - Interface Foundation implemented and validated, pending owner review and finalization**. Owner authorized this cycle from finalized v0.1.1 boundary 2490f1fc691861990b40cfda06c9e3a854f4a3a3. No publication authorization.
-- Branch main, upstream origin/main; intake clean at 2490f1f, two commits ahead of local upstream. Preserve owner changes. No push, tag, deployment or remote change.
+- December 3, 2026: **0.1.2 - Interface Foundation accepted and finalized by the owner**. Owner authorized this cycle from finalized v0.1.1 boundary 2490f1fc691861990b40cfda06c9e3a854f4a3a3. No publication authorization.
+- Branch main, upstream origin/main; finalization intake clean at fdc619de1aece587ae767bef62ff2926ed783a5a, three commits ahead of local upstream. Preserve owner changes. No push, tag, deployment or remote change.
 - Reports/screenshots remain ignored under docs/reports/; this context and docs/design/theme.md are tracked and excluded from generated website/search output.
 
 ## Established Decisions
@@ -36,7 +36,7 @@
 
 ## Current Goals
 
-- v0.1.2 implementation and validation complete for owner review; stop. No v0.1.2 finalization or v0.1.3 implementation without separate authorization; no pushes/tags/deployment/publication.
+- v0.1.2 owner acceptance and finalization complete; stop. No version increment, dependency installation, font conversion/subsetting, v0.1.3 implementation, push, tag, deployment or publication.
 
 ## Next Goals
 
@@ -49,13 +49,13 @@ Owner roadmap only; no implementation authorization:
 
 ## Pending Owner Decisions
 
-- Owner review and explicit v0.1.2 finalization authorization; separate approval for future cycles/plugins.
+- Separate owner authorization for future cycles/plugins and pre-adoption qualification. v0.1.2 is accepted/finalized.
 - Manual accessibility/real browser zoom/assistive-technology/cross-browser/physical-device checks remain explicit pre-publication requirements, unperformed, not waived by acceptance.
 - Exact future admonition colors, hosting/account/URL choices and eventual official launch remain deferred. Public repository visibility already decided.
 
 ## Validation State
 
-- Final v0.1.2 npm.cmd run validate exited 0 on Node 26.14.0/npm 11.21.3: 13 diagnostic files, zero errors/warnings/hints, production builds, 38-file output scan, seven production tests (37.0s) and two fixture tests (15.3s), zero skipped/unexpected/flaky. All owned fixtures removed; final output two approved pages, native 404, existing assets/search and eight exact font/license additions. No thresholds weakened.
+- Finalization rerun of unchanged v0.1.2 npm.cmd run validate exited 0 on Node 26.14.0/npm 11.21.3: 13 diagnostic files, zero errors/warnings/hints, production builds, 38-file output scan, seven production tests (58.8s) and two fixture tests, zero skipped/unexpected/flaky. All owned fixtures removed; final output two approved pages, native 404, existing assets/search and eight exact font/license additions. No thresholds weakened.
 - Actual custom font glyph use verified via Chromium CDP, all normal/italic 400/700 faces loaded; body >=16px/400/line ratio >=1.65, h1 >=700, interface/table/caption/search font checks. First computed run caught inherited 600-weight h1; explicit 700 implemented and verified. Fixture screenshot capture order corrected after code close-up scroll affected full-page capture; final screenshots inspected.
 - Existing both-theme page/navigation/search, keyboard/focus, switching/persistence, solid colors/signature, 320px reflow, 200% root-font resize, reduced motion, axe, reading/interface contrast, draft/search/internal exclusions passed. Normal reading minima remain 9.3946/9.8324:1 real pages, 8.2472/7.8586:1 fixtures (Sandstone/Night); fixture sample count 48 each. Prior 60-to-48 difference is code token grouping, not lost content/threshold coverage.
 - Observed search: 38 local requests per appearance, no failed/external requests or cookies; only theme localStorage/sidebar sessionStorage. No new visitor services. Diagnostics, dependency tree/version consistency and Git whitespace passed; lock unchanged except 0.1.2 metadata. Palette unchanged. Reports/screenshots/cache remain ignored.
@@ -64,7 +64,7 @@ Owner roadmap only; no implementation authorization:
 ## Relevant References
 
 - AGENTS.md, README.md and docs/design/theme.md (tracked maintenance specification).
-- docs/reports/v0.1.1-visual-foundation.md (ignored engineering record), v0.1.2-verified-validation.log and v0.1.1-*.png screenshots; browser JSON summaries in .cache/validation/.
+- docs/reports/v0.1.2-interface-foundation.md and v0.1.2-plugin-research.md (ignored records), v0.1.2-finalization-validation.log and v0.1.2-*.png screenshots; browser JSON summaries in .cache/validation/.
 - docs/reports/v0.1.0-foundation.md and pre-development-research.md are historical local records, not prerequisites for understanding current implementation.
 - Official references accessed December 3, 2026: https://starlight.astro.build/guides/css-and-tailwind/ ; https://expressive-code.com/reference/style-overrides/ ; https://www.w3.org/TR/WCAG22/
 
@@ -75,3 +75,20 @@ Owner roadmap only; no implementation authorization:
 - Peer ranges match installed framework for main shortlist; metadata alone does not establish runtime compatibility/privacy/accessibility. Combined plugin/source-license audits remain pre-adoption requirements. Release dates/registry READMEs reviewed; web/GitHub API initially unavailable, direct PowerShell upstream/registry sources worked. Local report details each candidate; no custom plugin system or per-space feature switches.
 - Font provenance/licenses/asset hashes and layout maintenance now in tracked docs/design/theme.md; unmodified GNOME archive SHA-256 verified. TTF transfer cost (about 1.42 MB normal Mono; 5.8 MB all styles) is a known tradeoff, loaded on demand; no conversion toolchain added. Future subset/conversion must preserve needed coverage and notices. Root-relative font URLs require future hosting/base qualification.
 - Reports: docs/reports/v0.1.2-interface-foundation.md and v0.1.2-plugin-research.md (ignored). Screenshots v0.1.2-*.png and logs also ignored. Direct manual service again failed native-pipe os error 2; all established manual/real zoom/AT/cross-browser/device requirements remain unperformed. No formal WCAG conformance.
+
+### Resumable v0.1.3 shortlist (research snapshot December 3, 2026)
+
+These are exact evaluated versions, not installations or adoption authorization:
+
+| Candidate | Version | Upstream / primary research reference |
+| --- | --- | --- |
+| starlight-sidebar-topics | 0.9.0 | https://github.com/HiDeoo/starlight-sidebar-topics ; https://starlight-sidebar-topics.netlify.app/docs/getting-started/ ; https://registry.npmjs.org/starlight-sidebar-topics/0.9.0 |
+| starlight-links-validator | 0.27.1 | https://github.com/HiDeoo/starlight-links-validator ; https://registry.npmjs.org/starlight-links-validator/0.27.1 |
+| starlight-tags | 2.0.1 | https://github.com/frostybee/starlight-tags ; https://frostybee.github.io/starlight-tags/ ; https://registry.npmjs.org/starlight-tags/2.0.1 |
+| Native Pagefind filter capability | Pagefind / default-ui 1.6.0 in accepted lockfile | https://pagefind.app/docs/filtering/ ; https://starlight.astro.build/guides/site-search/ |
+
+Sidebar topics and link validation are recommended proposals; tags/filtering remain conditional on shared schema, routes and global discovery design. All require owner authorization and pre-adoption qualification. Test topic/tag/validator ordering, static generation/base paths, metadata filters, accessible Search wrapper, draft/internal exclusion and global results together. Native filtering requires generated data-pagefind-filter metadata and UI wiring; it is not implemented by frontmatter alone.
+
+Declared peers from the snapshot: sidebar-topics Astro ^7.2.10/Starlight >=0.42.0; links-validator Astro >=7.2.10/Starlight >=0.42.0; tags Starlight >=0.41.0. These ranges encompass installed Astro 7.4.14/Starlight 0.43.2 but do not verify runtime or combined-plugin compatibility. Recheck source licenses, dependencies, accessibility/privacy and current upstream state before adoption.
+
+GitHub API probes timed out, limiting commit/issue activity auditing. Publisher registry release dates/READMEs were available; one earlier sidebar-topics snapshot reported pushed_at 2026-09-15 and archived false. Links-validator hosted guide retrieval also failed. Preserve these limits; no combined runtime tests or plugin installs performed.

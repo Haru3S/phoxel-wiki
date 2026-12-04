@@ -1,6 +1,6 @@
 # Phoxel Wiki visual system
 
-Development version: 0.1.2 Interface Foundation, pending owner review; v0.1.1 accepted and finalized.
+Development version: 0.1.2 Interface Foundation, accepted and finalized by the owner.
 
 ## Original Neon Dusk palette
 
@@ -78,7 +78,7 @@ Inter is the primary documentation/interface face; Adwaita Mono is the technical
 | Selected sidebar (native reading / selected-text) | #6B2B00 / #FFF7F2 | #FFAA70 / #29231D |
 | Search match and hovered result link (selected / selected-text) | #843600 / #FFF7F2 | #FFD0A3 / #29231D |
 
-The semantic selected token names the search-match treatment; native sidebar selection uses Starlight text-accent (mapped to reading), not that selected background. Focus outlines use control. These are separate tested combinations. Future distinct admonition direction is note violet, tip green, caution amber, danger coral/red, pending contrast validation and separate implementation authorization; v0.1.1 retains shared restrained callout colors.
+The semantic selected token names the search-match treatment; native sidebar selection uses Starlight text-accent (mapped to reading), not that selected background. Focus outlines use control. These are separate tested combinations. Future distinct admonition direction is note violet, tip green, caution amber, danger coral/red, pending contrast validation and separate implementation authorization; v0.1.2 retains shared restrained callout colors.
 
 ## Typography and interface foundation (0.1.2)
 
