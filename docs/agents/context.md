@@ -3,7 +3,7 @@
 ## Project State
 
 - December 3, 2026: owner accepted pre-development research and authorized v0.1.0 — Foundation.
-- Current development version: **0.1.0 — Foundation**. Local implementation and automated validation completed for owner review; screenshot review completed. Direct manual browser/screen-reader checks remain outstanding. Owner acceptance/version finalization remain separate.
+- Current development version: **0.1.0 — Foundation, finalized**. Owner acceptance and finalization authorization recorded. Final validation passed; outstanding manual accessibility checks remain explicitly deferred pre-publication requirements, not passed. This is not a public release.
 - Branch main, upstream origin/main. Pre-development checkpoint: `91d009ee14b670f2ba77220a680bfaffaa8ee5a8`. AGENTS.md, .gitignore and context are tracked; reports remain ignored. No pushes or remote changes.
 - Implementation checkpoint: `ccabb85c51362b1cb3e8f1fa93114a376d294811` (`feat(wiki): establish v0.1.0 foundation`). Repository workflow/handoff documentation is preserved in a separate local docs commit; inspect `git log` for the current final hash.
 
@@ -38,18 +38,22 @@
 
 ## Current Goals
 
-- Owner review of the implemented foundation and disclosed validation limits. Preserve this scope in local Conventional Commits. Do not finalize the version or begin another cycle.
+- v0.1.0 finalization complete. Stop at this boundary; do not increment the version, begin v0.1.1, implement themes, push, tag, deploy or publish without the separately required authorization.
 
 ## Next Goals
 
-- Owner review and acceptance after implementation. Do not finalize 0.1.0 or begin a subsequent cycle without authorization. Future hierarchy, identity, migration and hosting work remain proposals.
+- Proposed **v0.1.1 — Visual Foundation**: owner-selected Sandstone light appearance, Night dark appearance, shared Phoxel Neon Dusk accent system, Tangerine (`#FF7800`) signature accent, and solid colors without gradients. Retain WCAG 2.2 AA baseline, AAA reading contrast, and native Starlight customization wherever practical.
+- This records the selected direction only. Detailed palette specifications and implementation authorization will be provided separately. Do not begin v0.1.1 or theme implementation.
 
 ## Pending Owner Decisions
 
-- Review/acceptance, follow-up manual assistive-technology/browser verification, and eventual version finalization; future hierarchy/identity/product applicability and migration sources.
+- Technical foundation accepted. Direct manual accessibility, real browser zoom, assistive-technology, cross-browser and physical-device verification remain explicit pre-publication requirements. No formal WCAG conformance claim.
+- Detailed v0.1.1 palette specifications and implementation authorization remain pending; future hierarchy/product applicability and migration sources are not established.
 - Eventual hosting/account/visibility/URL choices, deferred in this cycle.
 
 ## Validation State
+
+- Finalization rerun: `npm.cmd run validate` passed on Node 26.14.0/npm 11.21.3: diagnostics, static builds, 30-file output inspection, six production tests and two fixture tests, zero skipped/flaky on the successful run. Fixtures removed and final output restored. Version/lockfile remain 0.1.0; no application/dependency changes. Initial interrupted attempt had a failed local navigation request; subsequent stale-port conflict resolved by terminating only its verified task-owned tree. Failures and successful log are preserved in the ignored report directory; checks were not weakened.
 
 - Accepted pre-development phase: environment/Git inspection, 50 ignore probes, source research, reference/whitespace review. Its report is a historical record of that phase's authorization.
 - Passed: clean npm ci (352 packages installed, 353 audited), unchanged lockfile SHA-256 `C622222CC71D42AB34947AEEF89AB03C7A34E3D32305C784601FE25D4A94A5D2`, npm audit zero vulnerabilities, final diagnostics zero errors/warnings/hints (12 files), valid dependency tree, static build, 30-file output scan.
