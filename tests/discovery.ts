@@ -6,6 +6,38 @@ import { checkReadingContrast } from './reading-contrast';
 export async function discovery(page: Page, theme: string, temporary = false) {
   await page.addInitScript(theme => localStorage.setItem('starlight-theme', theme), theme);
   await page.goto(url('/phoxel/'));
+  const summary = page.locator('.space-selector summary');
+  const box = await summary.boundingBox();
+  expect(box!.height).toBeGreaterThanOrEqual(40);
+  expect(box!.height).toBeLessThanOrEqual(48);
+  expect(await summary.evaluate(e => getComputedStyle(e).listStyleType)).toBe('none');
+  await expect(summary.locator('[data-icon="books"] svg')).toBeVisible();
+  await expect(summary.locator('[data-icon="caret-up-down"] svg')).toBeVisible();
+  const centers = await summary.locator('[data-icon], strong').evaluateAll(es => es.map(e => { const r=e.getBoundingClientRect(); return r.y+r.height/2; }));
+  expect(Math.max(...centers)-Math.min(...centers)).toBeLessThan(1);
+  const notice = await page.request.get(url('/icons/phosphor/LICENSE.txt'));
+  expect(notice.ok()).toBeTruthy();
+  expect(await notice.text()).toContain('Copyright (c) 2023 Phosphor Icons');
+  const metadata = page.getByRole('navigation', { name: 'Article tags', exact: true });
+  await expect(metadata.getByRole('link', { name: '#overview', exact: true })).toHaveAttribute('href', url('/tags/overview/'));
+  expect(await metadata.evaluate(e => !!e.previousElementSibling?.matches('h1'))).toBeTruthy();
+  for (const link of await metadata.getByRole('link').all()) {
+    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(24);
+    await link.hover(); await checkReadingContrast(page);
+    await link.focus(); await checkReadingContrast(page);
+  }
+  await page.screenshot({ path: `docs/reports/v0.1.3-${theme}-article-metadata.png` });
+  await summary.focus(); await page.keyboard.press('Enter');
+  await expect(page.locator('.space-selector')).toHaveAttribute('open', '');
+  await expect(page.locator('.space-selector a[aria-current] [data-icon="check"]')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.space-selector')).not.toHaveAttribute('open', '');
+  await page.screenshot({ path: `docs/reports/v0.1.3-${theme}-selector-keyboard-focus.png` });
+  await page.locator('h1').click();
+  await expect(page.locator('[data-icon]:not([aria-hidden="true"])')).toHaveCount(0);
+  await page.locator('nav.sidebar a[aria-current="page"]').hover();
+  await page.locator('nav.sidebar').getByRole('link', { name: 'Development status', exact: true }).hover();
+  await page.screenshot({ path: `docs/reports/v0.1.3-${theme}-sidebar-hover.png` });
   await page.screenshot({ path: `docs/reports/v0.1.3-${theme}-space-selector-closed.png` });
   await page.locator('.space-selector summary').click();
   await expect(page.getByRole('navigation', { name: 'Documentation spaces' }).getByRole('link', { name: 'Phoxel', exact: true })).toHaveAttribute('aria-current', 'true');
@@ -32,6 +64,7 @@ export async function discovery(page: Page, theme: string, temporary = false) {
   }
   await page.goto(url('/tags/'));
   await expect(page.locator('tag-browser')).toBeVisible();
+  await page.screenshot({ path: `docs/reports/v0.1.3-${theme}-tags-default.png`, fullPage: true });
   const overview = page.getByRole('checkbox', { name: /^Overview/ });
   await overview.focus(); await page.keyboard.press('Space'); await expect(overview).toBeChecked();
   await page.keyboard.press('Space'); await expect(overview).not.toBeChecked();
@@ -39,8 +72,12 @@ export async function discovery(page: Page, theme: string, temporary = false) {
   await page.getByRole('checkbox', { name: /^Overview/ }).check();
   await expect(page.locator('[data-count]')).toHaveText('1 matching article');
   await expect(page.locator('[data-article]:visible')).toHaveCount(1);
+  await expect(page.locator('.bubble:has(input:checked) .filter-check')).toHaveCount(2);
+  await checkReadingContrast(page, false);
+  await page.screenshot({ path: `docs/reports/v0.1.3-${theme}-tags-selected.png`, fullPage: true });
   await page.getByRole('searchbox', { name: 'Filter articles' }).fill('no-article-matches');
   await expect(page.locator('[data-empty]')).toBeVisible();
+  await page.screenshot({ path: `docs/reports/v0.1.3-${theme}-tags-empty.png`, fullPage: true });
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(page.getByRole('checkbox', { name: /^Overview/ })).not.toBeChecked();
   if (temporary) {

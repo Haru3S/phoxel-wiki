@@ -1,17 +1,21 @@
 ---
+import Icon from './Icon.astro';
 import DefaultSidebar from '@astrojs/starlight/components/Sidebar.astro';
 import { spaces } from '../config/spaces';
 import { href } from '../utils/urls';
 const currentIndex = Astro.locals.starlightSidebarTopics?.topics.findIndex(t => t.isCurrent) ?? -1;
 const current = spaces[currentIndex];
 ---
+<div class="space-picker">
+<p class="space-label" id="space-label">Documentation space</p>
 <details class="space-selector" data-pagefind-ignore>
-  <summary><span>Documentation space</span><strong>{current?.title ?? 'All documentation'}</strong></summary>
+  <summary aria-describedby="space-label"><Icon name="books" /><strong>{current?.title ?? 'All documentation'}</strong><Icon name="caret-up-down" size={16} /></summary>
   <nav aria-label="Documentation spaces">
-    {spaces.map(s => <a href={href(s.entry)} aria-current={current?.id === s.id ? 'true' : undefined}>{s.title}</a>)}
+    {spaces.map(s => <a href={href(s.entry)} aria-current={current?.id === s.id ? 'true' : undefined}><span>{s.title}</span>{current?.id === s.id && <Icon name="check" size={16} />}</a>)}
   </nav>
 </details>
+</div>
 <DefaultSidebar><slot /></DefaultSidebar>
 <nav class="shared-resources" aria-label="General resources" data-pagefind-ignore>
-  <a href={href('/')}>Wiki directory</a><a href={href('/tags/')}>Browse tags</a>
+  <p>Wiki resources</p><a href={href('/')}><Icon name="squares-four" />Wiki directory</a><a href={href('/tags/')}><Icon name="tag" />Browse tags</a>
 </nav>

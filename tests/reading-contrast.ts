@@ -47,7 +47,7 @@ export async function checkReadingContrast(page: Page, reading = true) {
       const node = walker.currentNode;
       const element = node.parentElement;
       if (!element || !node.textContent?.trim()) continue;
-      if (reading && !element.closest('.sl-markdown-content, h1')) continue;
+      if (reading && !element.closest('.sl-markdown-content, h1, .article-tags')) continue;
       if (element.closest('[aria-hidden="true"], .sr-only, script, style') || (reading && element.closest('button'))) continue;
       const style = getComputedStyle(element);
       if (style.visibility !== 'visible' || style.display === 'none' || !element.getClientRects().length) continue;

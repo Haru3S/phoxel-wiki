@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { articles } from '../utils/discovery';
 import { spaces } from '../config/spaces';
 import { vocabulary } from '../config/tags';
@@ -10,7 +11,7 @@ const selected = Astro.props.tag as string | undefined;
 <tag-browser>
   <form>
     <fieldset><legend>Match all selected tags</legend>
-      <div class="tag-options">{used.map(([tag,label]) => <label class="bubble"><input type="checkbox" name="tag" value={tag} checked={selected === tag} />{label} ({all.filter(a => a.tags.includes(tag)).length})</label>)}</div>
+      <div class="tag-options">{used.map(([tag,label]) => <label class="bubble"><input type="checkbox" name="tag" value={tag} checked={selected === tag} /><span class="filter-hash"><Icon name="hash" size={16} /></span><span class="filter-check"><Icon name="check" size={16} /></span>{label} <span class="tag-count">({all.filter(a => a.tags.includes(tag)).length})</span></label>)}</div>
     </fieldset>
     <label>Documentation space <select name="space"><option value="">All spaces</option>{spaces.map(s => <option value={s.id}>{s.title}</option>)}</select></label>
     <label>Filter articles <input type="search" name="text" /></label>
@@ -39,6 +40,7 @@ const selected = Astro.props.tag as string | undefined;
         this.querySelector('[data-count]')!.textContent = `${count} matching ${count === 1 ? 'article' : 'articles'}`;
         this.querySelector<HTMLElement>('[data-empty]')!.hidden = count !== 0;
       };
+      form.addEventListener('submit', event => event.preventDefault());
       form.addEventListener('input', update);
       this.querySelector('[data-clear]')!.addEventListener('click', () => { for (const input of form.querySelectorAll<HTMLInputElement>('input')) { input.checked = false; input.value = input.type === 'checkbox' ? input.defaultValue : ''; } form.querySelector('select')!.value = ''; update(); });
       update();
