@@ -1,0 +1,57 @@
+/* Native Starlight mappings shared by Sandstone and Night. */
+:root, :root[data-theme='light'] {
+  --sl-color-white: var(--wiki-text);
+  --sl-color-black: var(--wiki-bg);
+  --sl-color-gray-1: var(--wiki-text);
+  --sl-color-gray-2: var(--wiki-secondary);
+  --sl-color-gray-3: var(--wiki-secondary);
+  --sl-color-gray-4: var(--wiki-control);
+  --sl-color-gray-5: var(--wiki-border);
+  --sl-color-gray-6: var(--wiki-surface);
+  --sl-color-gray-7: var(--wiki-surface);
+  --sl-color-text: var(--wiki-text);
+  --sl-color-text-accent: var(--wiki-reading);
+  --sl-color-text-invert: var(--wiki-selected-text);
+  --sl-color-bg: var(--wiki-bg);
+  --sl-color-bg-nav: var(--wiki-surface);
+  --sl-color-bg-sidebar: var(--wiki-surface);
+  --sl-color-bg-inline-code: var(--wiki-surface);
+  --sl-color-accent: var(--wiki-control);
+  --sl-color-accent-high: var(--wiki-reading);
+  --sl-color-accent-low: var(--wiki-surface);
+  --sl-color-bg-accent: var(--wiki-selected);
+  --sl-color-hairline: var(--wiki-border);
+  --sl-color-hairline-light: var(--wiki-border);
+  --sl-color-hairline-shade: var(--wiki-surface);
+  --sl-color-blue-low: var(--wiki-surface);
+  --sl-color-purple-low: var(--wiki-surface);
+  --sl-color-orange-low: var(--wiki-surface);
+  --sl-color-red-low: var(--wiki-surface);
+  --sl-color-blue-high: var(--wiki-reading);
+  --sl-color-purple-high: var(--wiki-reading);
+  --sl-color-orange-high: var(--wiki-reading);
+  --sl-color-red-high: var(--wiki-reading);
+  --sl-color-blue: var(--wiki-control);
+  --sl-color-purple: var(--wiki-control);
+  --sl-color-orange: var(--wiki-control);
+  --sl-color-red: var(--wiki-control);
+}
+header.header { border-top: 3px solid var(--wiki-signature); }
+site-search dialog { color: var(--wiki-text); background: var(--wiki-surface); }
+#starlight__search {
+  --pagefind-ui-primary: var(--wiki-reading);
+  --pagefind-ui-text: var(--wiki-text);
+  --pagefind-ui-background: var(--wiki-bg);
+  --pagefind-ui-border: var(--wiki-control);
+  --pagefind-ui-tag: var(--wiki-surface);
+}
+#starlight__search :is(mark, .pagefind-ui__result-link:hover) {
+  background: var(--wiki-selected); color: var(--wiki-selected-text);
+}
+#starlight__search :is(.pagefind-ui__message, .pagefind-ui__result-excerpt) { opacity: 1; }
+.sl-markdown-content .starlight-aside { color: var(--wiki-text); }
+.sl-markdown-content .starlight-aside code { color: var(--wiki-text); background: var(--wiki-bg); }
+/* Replace the native code tab's decorative layered gradients with solid paint. */
+.expressive-code .frame .header { background-image: none !important; background-color: var(--wiki-surface) !important; }
+.expressive-code .frame .title { color: var(--wiki-text) !important; background-color: var(--wiki-bg) !important; }
+.expressive-code .frame { --code-background: var(--wiki-bg); }

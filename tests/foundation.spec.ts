@@ -4,6 +4,24 @@ import { checkReadingContrast } from './reading-contrast';
 
 const paths = ['/', '/development-status/'];
 
+test('appearance switching persists and visible backgrounds use solid colors', async ({ page }) => {
+  await page.goto('/');
+  for (const theme of ['light', 'dark']) {
+    await page.getByRole('combobox', { name: 'Select theme' }).first().selectOption(theme);
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    expect(await page.evaluate(() => localStorage.getItem('starlight-theme'))).toBe(theme);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--wiki-signature').trim().toUpperCase())).toBe('#FF7800');
+    const gradients = await page.locator('body *').evaluateAll((elements) => elements.filter((e) => e.getClientRects().length && ['','::before','::after'].some((p) => getComputedStyle(e,p || null).backgroundImage.includes('gradient('))).map((e) => e.tagName + '.' + e.className));
+    expect(gradients).toEqual([]);
+    await page.keyboard.press('Tab');
+    await page.getByRole('button', { name: /^Search/ }).focus();
+    expect(await page.getByRole('button', { name: /^Search/ }).evaluate((e) => parseFloat(getComputedStyle(e).outlineWidth))).toBeGreaterThanOrEqual(2);
+    await page.screenshot({ path: `docs/reports/v0.1.1-${theme}-focus.png` });
+    await checkReadingContrast(page, false);
+  }
+});
+
 for (const theme of ['light', 'dark'] as const) {
   test(`${theme}: pages, navigation, assets, accessibility and reading contrast`, async ({ page }, testInfo) => {
     await page.addInitScript((theme) => localStorage.setItem('starlight-theme', theme), theme);
@@ -36,6 +54,11 @@ for (const theme of ['light', 'dark'] as const) {
         body: JSON.stringify({ incomplete: results.incomplete, readingIncomplete: reading.incomplete }, null, 2), contentType: 'application/json',
       });
       contrast.push({ path, ...await checkReadingContrast(page) });
+      await checkReadingContrast(page, false);
+      await page.screenshot({ path: 'docs/reports/v0.1.1-' + theme + (path === '/' ? '-introduction' : '-status') + '-desktop.png', fullPage: true });
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.screenshot({ path: 'docs/reports/v0.1.1-' + theme + (path === '/' ? '-introduction' : '-status') + '-mobile.png', fullPage: true });
+      await page.setViewportSize({ width: 1280, height: 720 });
     }
     await page.getByRole('link', { name: 'Introduction', exact: true }).first().click();
     await expect(page).toHaveURL(/\/$/);
@@ -44,7 +67,7 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(page.getByRole('heading', { name: 'Development status', exact: true })).toBeVisible();
     expect(external).toEqual([]); expect(failed).toEqual([]); expect(errors).toEqual([]);
     await testInfo.attach('contrast-and-network', { body: JSON.stringify({ contrast, external, failed, errors }, null, 2), contentType: 'application/json' });
-    await page.screenshot({ path: `docs/reports/${theme}-desktop.png`, fullPage: true });
+    await page.screenshot({ path: `docs/reports/v0.1.1-${theme}-desktop.png`, fullPage: true });
   });
 
   test(`${theme}: production search and keyboard navigation`, async ({ page }, testInfo) => {
@@ -68,7 +91,12 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(result).toBeVisible();
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
-    await page.screenshot({ path: `docs/reports/${theme}-search.png` });
+    await testInfo.attach('search-interface-contrast', { body: JSON.stringify(await checkReadingContrast(page, false)), contentType: 'application/json' });
+    await result.hover();
+    await checkReadingContrast(page, false);
+    await result.focus();
+    await checkReadingContrast(page, false);
+    await page.screenshot({ path: `docs/reports/v0.1.1-${theme}-search.png` });
     await page.keyboard.press('Escape');
     await expect(dialog).not.toBeVisible();
     await expect(trigger).toBeFocused();
@@ -110,7 +138,7 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(page.locator('#starlight__sidebar')).toBeVisible();
     await page.getByRole('link', { name: 'Introduction', exact: true }).first().click();
     await expect(page.locator('h1')).toHaveText('Introduction');
-    await page.screenshot({ path: `docs/reports/${theme}-mobile.png`, fullPage: true });
+    await page.screenshot({ path: `docs/reports/v0.1.1-${theme}-mobile.png`, fullPage: true });
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.evaluate(() => document.documentElement.style.fontSize = '200%');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();

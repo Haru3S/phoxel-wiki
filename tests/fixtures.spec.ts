@@ -10,7 +10,9 @@ for (const theme of ['light', 'dark'] as const) {
     expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
     await testInfo.attach('axe-manual-review', { body: JSON.stringify(results.incomplete, null, 2), contentType: 'application/json' });
     await testInfo.attach('reading-contrast', { body: JSON.stringify(await checkReadingContrast(page)), contentType: 'application/json' });
-    await page.screenshot({ path: `docs/reports/${theme}-reading-fixture.png`, fullPage: true });
+    await checkReadingContrast(page, false);
+    expect(await page.locator('.expressive-code .header').evaluateAll((elements) => elements.every((e) => getComputedStyle(e).backgroundImage === 'none'))).toBeTruthy();
+    await page.screenshot({ path: `docs/reports/v0.1.1-${theme}-reading-fixture.png`, fullPage: true });
     for (const state of ['hover', 'focus']) {
       const link = page.locator('main a').filter({ hasText: 'inline hyperlink' });
       if (state === 'hover') await link.hover(); else await link.focus();

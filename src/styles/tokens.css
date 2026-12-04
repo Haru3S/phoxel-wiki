@@ -1,0 +1,80 @@
+/* Original owner-supplied Neon Dusk source colors. Do not alter. */
+:root {
+  --phoxel-sunlight-lightest: #FFF1B8;
+  --phoxel-sunlight-light: #FFE18A;
+  --phoxel-sunlight-primary: #FFB800;
+  --phoxel-sunlight-deep: #F5A900;
+  --phoxel-sunlight-darkest: #CE8500;
+  --phoxel-amber-lightest: #FFE2AA;
+  --phoxel-amber-light: #FFC977;
+  --phoxel-amber-primary: #FFAE00;
+  --phoxel-amber-deep: #FF9700;
+  --phoxel-amber-darkest: #CC7100;
+  --phoxel-tangerine-lightest: #FFD0A3;
+  --phoxel-tangerine-light: #FFAA70;
+  --phoxel-tangerine-primary: #FF7800;
+  --phoxel-tangerine-deep: #E86600;
+  --phoxel-tangerine-darkest: #B94D00;
+  --phoxel-coral-lightest: #FFD0C6;
+  --phoxel-coral-light: #FF9C87;
+  --phoxel-coral-primary: #FF6252;
+  --phoxel-coral-deep: #E94C44;
+  --phoxel-coral-darkest: #B9333B;
+  --phoxel-rose-lightest: #FFC2D2;
+  --phoxel-rose-light: #FF8FAF;
+  --phoxel-rose-primary: #FF327D;
+  --phoxel-rose-deep: #DB1765;
+  --phoxel-rose-darkest: #A90C4B;
+  --phoxel-magenta-lightest: #FFC0EA;
+  --phoxel-magenta-light: #FF82DA;
+  --phoxel-magenta-primary: #F02AC6;
+  --phoxel-magenta-deep: #CA12A7;
+  --phoxel-magenta-darkest: #930D7D;
+  --phoxel-orchid-lightest: #EEC5FF;
+  --phoxel-orchid-light: #DFA0FF;
+  --phoxel-orchid-primary: #C044FF;
+  --phoxel-orchid-deep: #9B22E6;
+  --phoxel-orchid-darkest: #7115B3;
+  --phoxel-dusk-lightest: #D9C8FF;
+  --phoxel-dusk-light: #B7A0FF;
+  --phoxel-dusk-primary: #913DFF;
+  --phoxel-dusk-deep: #7225DC;
+  --phoxel-dusk-darkest: #5019A6;
+  --phoxel-night: #17121F;
+  --phoxel-night-surface: #282036;
+  --phoxel-deep-plum: #3B2D47;
+  --phoxel-muted-mauve: #8C7D91;
+  --phoxel-warm-ivory: #FFF7F2;
+  --phoxel-rose-porcelain: #FFF0F2;
+  --phoxel-soft-lavender: #F6F2FC;
+}
+
+/* Night semantic roles; functional derivatives are documented separately. */
+:root {
+  --wiki-bg: #17121F;
+  --wiki-surface: #282036;
+  --wiki-elevated: #3B2D47;
+  --wiki-border: #51415E;
+  --wiki-text: #FFF0F2;
+  --wiki-secondary: #C8BBCF;
+  --wiki-reading: #FFAA70;
+  --wiki-control: #FFAA70;
+  --wiki-selected: #FFD0A3;
+  --wiki-selected-text: #29231D;
+  --wiki-signature: var(--phoxel-tangerine-primary);
+}
+
+/* Sandstone semantic roles; functional derivatives are documented separately. */
+:root[data-theme='light'] {
+  --wiki-bg: #F6F0E5;
+  --wiki-surface: #EDE4D5;
+  --wiki-elevated: #E0D3BF;
+  --wiki-border: #C8B9A4;
+  --wiki-text: #29231D;
+  --wiki-secondary: #574B3D;
+  --wiki-reading: #6B2B00;
+  --wiki-control: #843600;
+  --wiki-selected: #843600;
+  --wiki-selected-text: #FFF7F2;
+  --wiki-signature: var(--phoxel-tangerine-primary);
+}
