@@ -4,8 +4,8 @@ Phoxel Wiki is being developed as the unified documentation platform for the
 Phoxel ecosystem. It is an independent documentation project maintained by
 Phoxel.
 
-The current development version is **0.1.2 - Interface Foundation**, accepted and finalized by the owner.
-v0.1.1 was accepted and finalized. Direct manual accessibility, assistive-technology, cross-browser, and physical-device checks
+The current development version is **0.1.3 - Documentation Architecture & Hosting**, pending owner review.
+v0.1.2 was accepted and finalized. Direct manual accessibility, assistive-technology, cross-browser, and physical-device checks
 remain explicit pre-publication requirements. Version finalization does not
 constitute public release or authorization to publish.
 
@@ -14,10 +14,9 @@ constitute public release or authorization to publish.
 - Astro 7.4.14 and Starlight 0.43.2, with static site generation.
 - Markdown and MDX in a native Starlight content collection.
 - Native navigation, light/dark appearance modes, and Pagefind search.
-- System fonts and local assets. No external search, analytics, or font service.
+- Locally hosted Inter and Adwaita Mono with system fallbacks. No external search, analytics, or font service.
 
-Hosting qualification and deployment are deferred. No GitHub Pages workflow or
-production URL is configured.
+Local root/project-site qualification and manual Pages workflow preparation are in scope. Remote execution/deployment remains owner-controlled.
 
 The repository is public by owner decision. Tracked files and Git history are
 public information; this does not authorize website publication. Local reports
@@ -53,7 +52,7 @@ or an existing version manager. Do not commit downloaded executables.
 Install the exact dependency graph from the lockfile:
 
 ```powershell
-npm.cmd ci
+npm.cmd ci --ignore-scripts
 npm.cmd run browsers:install
 ```
 
@@ -96,7 +95,8 @@ Individual commands are available for focused checks:
 | `npm.cmd run build` | Production build with native Pagefind indexing |
 | `npm.cmd run validate:output` | Inspect built files for internal material and required output |
 | `npm.cmd test` | Production pages, links/assets, navigation/search, keyboard, reflow, network/storage, axe, and rendered reading contrast |
-| `npm.cmd run test:fixtures` | Representative reading content, draft/search exclusions, cleanup, and a final production rebuild |
+| `npm.cmd run test:fixtures` | Reading content, temporary space extension, negative registry/link checks, exclusions, cleanup, and a final production rebuild |
+| `npm.cmd run validate:production` | Full browser/fixture qualification at the GitHub project-site base |
 
 Browser tests own loopback preview servers on ports 4322 and 4323. Stop unrelated
 servers on those ports before running validation. Results are local under
@@ -106,7 +106,8 @@ Temporary fixtures live outside public content in `tests/fixtures/`. The fixture
 runner copies them into the documentation collection only for validation, refuses
 to overwrite an existing page, and removes its files in a `finally` block before
 rebuilding the approved site. If execution is forcibly interrupted, inspect for
-`src/content/docs/foundation-validation*` and the report sentinel before building
+`src/content/docs/foundation-validation*`, `src/content/docs/temporary-space/`,
+`src/config/fixture-spaces.json` and the report sentinel before building
 for review. Output inspection rejects fixture paths and markers.
 
 The accessibility target is WCAG 2.2 AA plus AAA reading contrast: 7:1 for normal
@@ -134,3 +135,13 @@ separately authorized publication.
 Local commits follow Conventional Commits 1.0.0. Remote pushes are reserved
 exclusively for the owner; local implementation does not authorize deployment,
 release publication, or development-version finalization.
+
+## Documentation spaces and development hosting
+
+The shared registry drives the Wiki directory and independent space navigation. Global tags and native Pagefind filters share one collection/index/toolbox. Only the Phoxel introduction and development information are registered; no speculative product spaces or PSS documentation are included.
+
+See [architecture and owner-side hosting procedures](docs/architecture.md) for adding spaces, tag conventions, font conversion and manually initiated deployment.
+
+`npm.cmd run validate` checks root-path development; `npm.cmd run validate:production` checks the actual `/phoxel-wiki/` project base, fonts, search, canonical/sitemap/404, generated links and fixture cleanup. The expected project URL derives from the actual remote: https://haru3s.github.io/phoxel-wiki/ . These local checks do not establish live hosting or GitHub Actions execution.
+
+Validation runs on main pushes/PRs; deployment is a separate main-only manual workflow. The agent does not push, alter remote settings, dispatch workflows or publish. Remaining manual accessibility, real zoom, assistive-technology, cross-browser/device and axe TOC follow-up requirements are not waived for hosted development.

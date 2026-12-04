@@ -1,6 +1,6 @@
 # Phoxel Wiki visual system
 
-Development version: 0.1.2 Interface Foundation, accepted and finalized by the owner.
+Development version: 0.1.3 Documentation Architecture & Hosting, pending owner review.
 
 ## Original Neon Dusk palette
 
@@ -78,17 +78,17 @@ Inter is the primary documentation/interface face; Adwaita Mono is the technical
 | Selected sidebar (native reading / selected-text) | #6B2B00 / #FFF7F2 | #FFAA70 / #29231D |
 | Search match and hovered result link (selected / selected-text) | #843600 / #FFF7F2 | #FFD0A3 / #29231D |
 
-The semantic selected token names the search-match treatment; native sidebar selection uses Starlight text-accent (mapped to reading), not that selected background. Focus outlines use control. These are separate tested combinations. Future distinct admonition direction is note violet, tip green, caution amber, danger coral/red, pending contrast validation and separate implementation authorization; v0.1.2 retains shared restrained callout colors.
+The semantic selected token names the search-match treatment; native sidebar selection uses Starlight text-accent (mapped to reading), not that selected background. Focus outlines use control. These are separate tested combinations. All four semantic admonition types are implemented with the qualified values below; native labels/icons remain.
 
 ## Typography and interface foundation (0.1.2)
 
-interface.css follows existing theme/accessibility mappings. Native Starlight --sl-font/--sl-font-mono feed body, headings, controls and Expressive Code; search and kbd are explicitly mapped. Inter 4.1 upstream variable WOFF2 normal/italic supports weights 100-900; Adwaita Fonts 51.0 Mono upstream TTF provides regular/italic 400 and bold/bold-italic 700. font-display: swap keeps fallback text available. No Adwaita Sans or font-management dependency. No external visitor requests. Fonts remain unmodified; OFL-1.1 copyright/license notices are alongside assets and included in output.
+interface.css follows existing theme/accessibility mappings. Native Starlight --sl-font/--sl-font-mono feed body, headings, controls and Expressive Code; search and kbd are explicitly mapped. Inter 4.1 upstream variable WOFF2 normal/italic supports weights 100-900; Adwaita Fonts 51.0 Mono upstream TTF (now locally converted to WOFF2) provides regular/italic 400 and bold/bold-italic 700. font-display: swap keeps fallback text available. No Adwaita Sans or font-management dependency. No external visitor requests. Inter remains unmodified. Mono is format-converted without subsetting as qualified below; OFL-1.1 copyright/license notices remain alongside assets and in output.
 
 Sources: https://rsms.me/inter/ and https://rsms.me/inter/inter.css (version 4.1 assets); https://raw.githubusercontent.com/rsms/inter/v4.1/LICENSE.txt ; https://download.gnome.org/sources/adwaita-fonts/51/adwaita-fonts-51.0.tar.xz and its .sha256sum ; https://gitlab.gnome.org/GNOME/adwaita-fonts . Accessed December 3, 2026. Inter upstream advertises over 2,000 glyphs/147 languages. Sampled Adwaita Mono cmap covers ASCII, Greek, Cyrillic, em dash and arrows, not sampled CJK; fallback stacks remain essential. Actual glyph use is Chromium-tested, not a universal language/browser guarantee. WOFF2 variable and TrueType formats are standard webfont formats (https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face); other browser/device coverage remains pending.
 
-Adwaita upstream ships TTF only. Four full Mono styles total about 5.8 MB on disk; normal is about 1.42 MB. These load on demand, without preload. Unmodified TTF avoids adding a conversion toolchain and preserves coverage, at the cost of transfer size; consider a documented reproducible WOFF2 conversion/subset only if a future performance requirement justifies it. Do not silently discard coverage. Local licenses are required output, not internal reports.
+Adwaita upstream ships TTF. v0.1.3 replaces distributed TTFs with qualified WOFF2 while retaining all four styles, identity, coverage, metrics and shaping data. Original source hashes remain below; the superseded TTFs are retained only in the verified upstream archive/Git history, not distributed output.
 
-Geometry: native header 3.75rem mobile / 4.25rem desktop, sidebar 17.5rem, reading max 44rem, body line height 1.8 and heading 1.25, h1 700 at clamp(2rem,4vw,2.75rem). The larger header accommodates 2.5rem controls; sidebar links have 0.55rem vertical padding. Shared radius 0.375rem; tables gain 0.65rem/0.85rem cell padding; pagination loses decorative shadow. Intro/status content and hierarchy remain unchanged, with improved typography/presentation. Native responsive layout, asides, search, themes and focus preserved. Distinct admonition colors remain v0.1.3 work.
+Geometry: native header 3.75rem mobile / 4.25rem desktop, sidebar 17.5rem, reading max 44rem, body line height 1.8 and heading 1.25, h1 700 at clamp(2rem,4vw,2.75rem). The larger header accommodates 2.5rem controls; sidebar links have 0.55rem vertical padding. Shared radius 0.375rem; tables gain 0.65rem/0.85rem cell padding; pagination loses decorative shadow. Intro/status content and hierarchy remain unchanged, with improved typography/presentation. Native responsive layout, asides, search, themes and focus preserved. Semantic admonition colors are specified below.
 
 Validate actual custom glyph fonts (Chromium CDP), loaded regular/italic/bold faces, body >=16px/400 and line height >=1.65, h1 >=700, navigation/table/caption/search family, existing reading contrast/large-text classification, 320px reflow and root-font resize. These checks supplement existing keyboard/reduced-motion/axe/output/privacy tests. No formal WCAG conformance claim.
 
@@ -102,3 +102,33 @@ Validate actual custom glyph fonts (Chromium CDP), loaded regular/italic/bold fa
 | adwaita-mono/AdwaitaMono-BoldItalic.ttf | 7108404fc597fa8586b822c6d03b676caad353be1bc4a89adfab77084663a04e |
 | adwaita-mono/AdwaitaMono-Italic.ttf | 20795e28c01f7df230002925d93e16cfe1bc1ab9e84426ac106344fb419cb57b |
 | adwaita-mono/AdwaitaMono-Regular.ttf | ffc549b7fc28057d624086111f1ba0b1f752d2d7ff7c5363dfa064e4dca17d47 |
+
+## Semantic admonitions (0.1.3)
+
+| Appearance | Type | Starting accent | Qualified heading/icon/border/link | Background | Accent contrast |
+| --- | --- | --- | --- | --- | --- |
+| Sandstone | Note | #5019A6 | #5019A6 | #EAE2F1 | 8.197:1 |
+| Sandstone | Tip | #285C32 | #214A28 | #E4EBDD | 8.303:1 |
+| Sandstone | Caution | #784600 | #5C3300 | #F1E3C7 | 8.583:1 |
+| Sandstone | Danger | #922B32 | #741C24 | #F1DDDA | 8.321:1 |
+| Night | Note | #B7A0FF | #C5B3FF | #282036 | 8.345:1 |
+| Night | Tip | #A8D8A0 | #A8D8A0 | #202C26 | 8.964:1 |
+| Night | Caution | #FFC977 | #FFC977 | #30271E | 9.670:1 |
+| Night | Danger | #FF9C87 | #FFAA98 | #352127 | 8.193:1 |
+
+Each type maps its background, border, heading, icon and link to dedicated semantic roles. Body reading uses wiki-text; inline code uses wiki-text on wiki-bg; links keep underlines and use type accent, hover uses wiki-text, focus uses the existing strong control outline. Derived accents add headroom above 7:1 normal reading on actual opaque aside surfaces; unchanged starting values already provide that headroom. Borders/icons exceed interface 3:1. No Neon Dusk source value is modified; green is supplementary semantics. Rendered fixtures verify body/link/code/hover/focus in all types, not only isolated color pairs.
+
+## Mono WOFF2 assets (0.1.3)
+
+| Style | Original TTF bytes / SHA-256 | WOFF2 bytes / SHA-256 | Glyphs |
+| --- | --- | --- | --- |
+| Regular | 1419152 / ffc549b7fc28057d624086111f1ba0b1f752d2d7ff7c5363dfa064e4dca17d47 | 367528 / 1fdcc4654b9cf6c8156a6cff77caa1c3e60c760bc79d9316fb5141bec283c409 | 8818 |
+| Italic | 1493960 / 20795e28c01f7df230002925d93e16cfe1bc1ab9e84426ac106344fb419cb57b | 404540 / 8e4c0e35d1e3e0ada88d6b06cdd677c578d79f9adcb2b27d6c9eb04c0108af77 | 8835 |
+| Bold | 1416196 / 9963c9a54805dd29cd803aa5f816c9f7c74c7bdae015467a485ae729868d2325 | 365652 / 61193f698fd9a9f9e2181a89e32b75dbc6304f6b86e84f8533ccdc68880b995e | 8818 |
+| BoldItalic | 1503200 / 7108404fc597fa8586b822c6d03b676caad353be1bc4a89adfab77084663a04e | 405764 / e66775ed1141bfb451517c8d7debd40d34e92945609561d66d4a26793c42bbb0 | 8835 |
+
+Total Mono bytes: 5832508 -> 1543484 (73.54% reduction). FontTools 4.61.1, Brotli 1.2.0, zopfli 0.4.3 in an isolated environment; original naming/copyright/OFL, cmap, metrics and shaping preserved, no subsetting. The standards transform normalizes redundant non-first-point overlap bits; meaningful overlap and every contour/instruction/point semantic are verified. Untransformed experimental files were rejected by Chromium and discarded. See docs/architecture.md and scripts/convert-fonts.py for reproduction and qualification. Inter hashes above remain unchanged.
+
+## Shared architecture and hosting
+
+Registry, selector, directory, tags and global Pagefind share these same styles/fonts/components. See docs/architecture.md for authoring, qualified dependency versions, local/project-base validation, workflow permissions and exact owner deployment steps. Production URL/base qualification is local until an owner-authorized deployment; no automatic publication or formal conformance claim.

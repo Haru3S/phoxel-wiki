@@ -543,6 +543,12 @@ Owner-established identity and architecture requirements:
   capabilities and maintainable configuration; avoid unnecessary per-space
   feature toggles and elaborate internal plugin management.
 - Tags are an important platform-wide discovery capability.
+- Maintain the shared typed space registry and common tag vocabulary; new spaces
+  inherit the shared toolbox. Keep search global by default and tag discovery
+  independent of sidebar selection. Refer to docs/architecture.md for authoring.
+- Repository validation and deployment are separate workflows. Deployment remains
+  manually initiated, main-only and owner-controlled; a hosted development build
+  is not an official launch and does not waive outstanding verification.
 - PSS remains outside Phoxel Wiki with its own GitHub Wiki. Do not migrate or
   duplicate its documentation.
 
