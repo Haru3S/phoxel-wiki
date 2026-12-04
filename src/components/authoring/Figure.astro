@@ -1,0 +1,19 @@
+---
+import { required, localAsset, choice } from './validation';
+import { href } from '../../utils/urls';
+export interface Props { src:string; alt:string; decorative?:boolean; caption?:string; width:number; height:number; align?:'left'|'right'|'center'|'full'; enlarge?:boolean }
+const {src,alt,decorative=false,caption,width,height,align='center',enlarge=false}=Astro.props;
+localAsset(src);choice(align,['left','right','center','full'],'figure alignment');
+if(!/\.(?:png|jpe?g|webp|avif|gif|svg)$/i.test(src))throw new Error('Figure requires an image.');
+if(!decorative)required(alt,'Image alternative');else if(alt!=='')throw new Error('Decorative images require empty alt.');
+if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width>10000||height>10000)throw new Error('Figure requires valid intrinsic dimensions.');
+if(decorative&&enlarge)throw new Error('Decorative images cannot have enlargement controls.');
+---
+<phoxel-figure class:list={['author-figure',`align-${align}`]}>
+<figure><img src={href(src)} alt={alt} width={width} height={height} loading="lazy" decoding="async" />{caption&&<figcaption>{caption}</figcaption>}<slot />
+{enlarge&&<><a data-enlarge href={href(src)}>Enlarge image</a><dialog data-pagefind-ignore="all" aria-label="Enlarged image"><button type="button" data-close autofocus>Close image</button><figure><img src={href(src)} alt={alt} width={width} height={height} />{caption&&<figcaption>{caption}</figcaption>}</figure></dialog></>}
+</figure></phoxel-figure>
+<script>
+class PhoxelFigure extends HTMLElement { connectedCallback(){const opener=this.querySelector<HTMLAnchorElement>('[data-enlarge]'),dialog=this.querySelector('dialog');if(!opener||!dialog)return;opener.setAttribute('aria-haspopup','dialog');opener.addEventListener('click',e=>{e.preventDefault();dialog.showModal();});this.querySelector('[data-close]')!.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>opener.focus());} }
+if(!customElements.get('phoxel-figure'))customElements.define('phoxel-figure',PhoxelFigure);
+</script>

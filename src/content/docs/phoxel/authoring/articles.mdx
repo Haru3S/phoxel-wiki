@@ -1,0 +1,160 @@
+---
+title: Article and reference components
+description: Shared article structure and metadata with native semantic elements.
+tags: [authoring]
+sidebar:
+  order: 3
+notices:
+  - type: development
+    reason: This notice demonstrates article metadata; examples are not product commitments.
+---
+
+import { ArticleNotice, Infobox, Hatnote, Timeline, ArticleContents, FeatureStatus, Definition, Kbd, Disclosure, href } from '@authoring';
+import { Aside, Tabs, TabItem, Steps, Card, CardGrid, LinkCard, FileTree } from '@astrojs/starlight/components';
+import Icon from '../../../../components/Icon.astro';
+
+<Hatnote>For the complete shared toolbox, see [[Authoring reference]].</Hatnote>
+
+<ArticleContents label="On this example page" />
+
+## Notices
+
+Use frontmatter `notices: [{ type: development, reason: Optional explanation }]`
+to place up to five validated notices immediately after the native title metadata.
+Types are `incomplete`, `development`, `outdated`, `archived`, `spoiler`.
+Optional `date` is a real ISO calendar date (`YYYY-MM-DD`), explicitly labeled
+“Notice date.” Multiple notices retain array order. Reasons cannot be empty.
+Use `ArticleNotice` directly only when deliberate placement is needed:
+
+```mdx
+<ArticleNotice type="incomplete" reason="Explain what is missing." />
+```
+
+<ArticleNotice type="incomplete" reason="This example shows a notice independently of the page metadata." />
+
+These named asides do not replace passage-specific admonitions and do not imply
+that content is approved, current or complete.
+
+## Structured subject information
+
+```mdx
+<Infobox title="Example record" align="full"
+  rows={[{ label: 'Purpose', value: 'Demonstrate information rows.' }]}>
+  <p>Optional rich content or a section heading.</p>
+</Infobox>
+```
+
+<Infobox title="Example record" align="full" rows={[{label:'Purpose',value:'Demonstrate information rows.'},{label:'Related article',value:'Authoring reference',href:'/phoxel/authoring/'}]}>
+<h3>Additional information</h3><p>The default slot permits rich content and optional section headings. The named <code>image</code> slot accepts a Figure with caption.</p>
+</Infobox>
+
+`title` and nonempty `rows` are required. Each row has `label`, `value` and optional
+local-root or HTTPS `href`. Alignment is `right` by default, or `left`/`full`.
+Floats return to normal flow below 50rem. Use this generic structure for ProductInfo,
+DataSource and compatibility information; no product-specific field schema is imposed.
+Use Markdown tables for tabular comparisons and explicit unknown/not-applicable cells.
+
+## Relationships and definitions
+
+`Hatnote` takes an optional accessible `label` (default “Related information”) and
+a rich default slot. Use it for disambiguation or “Main article” links.
+`ArticleContents` takes an optional `label`, reads native collected headings and
+adds an inline list without another navigation landmark. Prefer the existing
+sidebar/TOC unless an inline summary is useful; empty heading sets emit nothing.
+
+<Definition term="Authoring example">A neutral illustration of presentation, not a statement about a Phoxel product.</Definition>
+
+`Definition` requires a nonempty `term` and uses its default slot for the definition.
+`FeatureStatus` requires `status`: `available`, `experimental`, `planned`, `deprecated`
+or `historical`; optional `label` explains applicability. Status always appears as text.
+
+<FeatureStatus status="planned" label="Example only; no feature promise." />
+
+<Kbd keys={['Ctrl','K']} />
+
+`Kbd` requires a nonempty array of nonempty `keys`. Describe the action in nearby
+prose and specify platform applicability; this notation does not register a shortcut.
+
+## Timelines and revisions
+
+<Timeline title="Illustrative record history" events={[{date:'2026-01-01',title:'Example created',description:'A neutral date for demonstration.'},{date:'2026-01-02',title:'Example reviewed'}]} />
+
+```mdx
+<Timeline title="Record history" events={[
+  { date: '2026-01-01', title: 'Example event', description: 'Optional detail.' }
+]} />
+```
+
+Events require real ISO dates and nonempty titles; descriptions are optional. Events
+must be supplied chronologically. The default title is “Timeline.” Use this for
+development/revision histories; ordinary Markdown is often sufficient. A policy
+revision needs owner-approved substantive text, applicability and effective date;
+this component does not create policy or automatically manage legal revisions.
+
+## Native components and disclosure
+
+<Disclosure summary="Optional callout explanation"><Aside type="note" title="Example">Native Aside inside a native disclosure.</Aside></Disclosure>
+
+`Disclosure` requires nonempty `summary`; `open` defaults false and accepts a boolean.
+Do not hide critical instructions. Native summary activation and browser focus
+behavior are preserved; no animation or custom keyboard handler is added.
+
+<Tabs><TabItem label="Example A">The first alternative.</TabItem><TabItem label="Example B">The second alternative.</TabItem></Tabs>
+
+<Steps>
+1. Establish the article's purpose.
+2. Verify its sources and applicability.
+</Steps>
+
+<CardGrid><Card title="Native card">Brief supporting information.</Card><LinkCard title="Authoring reference" href={href('/phoxel/authoring/')} description="Return to the catalogue." /></CardGrid>
+
+<FileTree>
+- article.mdx
+- media/
+  - illustration.svg
+</FileTree>
+
+Import these native components from `@astrojs/starlight/components`. `Aside` uses
+`type` and optional `title`; Tabs wraps labeled TabItem children. Steps and FileTree
+wrap Markdown lists; Card uses `title` and content; LinkCard uses `title`, `href`
+and optional `description`; CardGrid groups cards. Prefer native APIs and semantic
+headings rather than recreating them. Use tabs only for related alternatives and
+test keyboard behavior and reading order for the actual content.
+
+## Local component URLs
+
+For local URL properties on native components, import `href` from `@authoring`:
+`<LinkCard title="Reference" href={href('/phoxel/authoring/')} />`. It adds the
+current root/project mount. Ordinary Markdown links are handled by the parser;
+shared Figure/media/Infobox properties already accept canonical root paths and
+handle their own mount. Do not apply the helper twice. Native external links use
+their ordinary HTTPS URL.
+
+## Iconography
+
+<Icon name="books" size={20} /> Documentation tools use locally bundled Phosphor Regular icons.
+
+```mdx
+import Icon from '../../../../components/Icon.astro';
+<Icon name="books" size={20} /> Descriptive visible label
+```
+
+The relative import above is for this article location; adjust it for yours.
+The qualified names are `books`, `caret-up-down`, `check`, `hash`, `squares-four`
+and `tag`. Sizes follow 16px indicators, 20px controls and 24px larger navigation.
+Icons are decorative and hidden from assistive technology. Always name icon-only
+controls and communicate status in text. Existing native Starlight/Expressive Code
+icons remain appropriate exceptions; collapsible code sections use bundled native
+Octicons with the original MIT notice. New custom icons require official local SVG
+provenance/hash validation and notices; no CDN, webfont or client icon renderer.
+
+## Related articles
+
+- [[Media]]
+- [[Scientific and technical presentation]]
+
+## References
+
+Use descriptive Markdown source links and footnotes with versions/access dates where
+needed. No special component or citation database is required. Native component APIs:
+[Starlight components](https://starlight.astro.build/components/using-components/).

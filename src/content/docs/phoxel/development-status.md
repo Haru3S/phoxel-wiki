@@ -14,6 +14,8 @@ The current documentation includes:
 
 - An [introduction to Phoxel Wiki](/).
 - This development status page.
+- A shared [authoring reference](/phoxel/authoring/) with neutral examples of the
+  documentation toolbox.
 
 These pages provide a starting point. They do not represent complete
 documentation for the Phoxel ecosystem.

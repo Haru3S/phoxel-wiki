@@ -1,0 +1,7 @@
+---
+import Figure from './Figure.astro';
+import { required } from './validation';
+interface Props { label:string; images:Array<{src:string;alt:string;caption?:string;width:number;height:number;enlarge?:boolean}> }
+const {label,images}=Astro.props;required(label,'Gallery label');if(!Array.isArray(images)||images.length<1)throw new Error('Gallery requires images.');
+---
+<div class="image-gallery" role="group" aria-label={label}>{images.map(image=><Figure {...image} align="full" />)}</div>

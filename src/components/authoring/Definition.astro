@@ -1,0 +1,6 @@
+---
+import { required } from './validation';
+interface Props { term:string }
+const {term}=Astro.props;required(term,'Definition term');
+---
+<dl class="definition"><dt>{term}</dt><dd><slot /></dd></dl>

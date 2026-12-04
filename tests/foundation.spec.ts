@@ -4,8 +4,10 @@ import { checkTypography } from './typography';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { checkReadingContrast } from './reading-contrast';
+import { contentData } from '../scripts/content-data.mjs';
 
 const paths = ['/', '/development-status/'];
+const approvedSearchPaths = contentData().filter(d=>!d.draft&&d.pagefind!==false).map(d=>url(d.route));
 
 test('appearance switching persists and visible backgrounds use solid colors', async ({ page }) => {
   await page.goto(url('/'));
@@ -118,7 +120,7 @@ for (const theme of ['light', 'dark'] as const) {
       await search.fill(query);
       await expect(page.locator('.pagefind-ui__message')).toContainText(query);
       const urls = await page.locator('.pagefind-ui__result-link').evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
-      for (const href of urls) expect(paths.map(url)).toContain(new URL(href).pathname);
+      for (const href of urls) expect(approvedSearchPaths).toContain(new URL(href).pathname);
       if (query === 'zxqinternal7f4d2b9c') await expect(page.locator('.pagefind-ui__message')).toContainText('No results');
     }
     await page.keyboard.press('Escape');

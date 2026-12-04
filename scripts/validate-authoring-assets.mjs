@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {readFile,readdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const digest=b=>createHash('sha256').update(b).digest('hex');
+const manifest=JSON.parse(await readFile('scripts/authoring/katex-assets.json','utf8'));
+assert.equal(manifest.version,JSON.parse(await readFile('node_modules/katex/package.json','utf8')).version);
+const names=Object.keys(manifest.files);
+assert.deepEqual((await readdir('public/fonts/katex')).sort(),[...names,'LICENSE.txt'].sort());
+for(const name of names){const bytes=await readFile('public/fonts/katex/'+name);assert.equal(digest(bytes),manifest.files[name]);assert.deepEqual(bytes,await readFile('node_modules/katex/dist/fonts/'+name));}
+const css=await readFile('src/styles/katex.css','utf8');
+assert.equal((css.match(/@font-face/g)??[]).length,20,'Preserve all upstream KaTeX font declarations');
+const upstreamCss=await readFile('node_modules/katex/dist/katex.min.css','utf8');
+assert.equal(digest(upstreamCss),manifest.upstreamStylesheetSha256);
+assert.equal(css,upstreamCss.replace(/src:([^;}]+)/g,(_m,s)=>`src:url(/fonts/katex/${s.match(/url\([^)]*\/([^/()]+\.woff2)\)/)[1]}) format("woff2")`),'Only local WOFF2 URL substitutions are permitted');
+for(const name of names)assert(css.includes('/fonts/katex/'+name));
+assert(!/https?:|\.woff["')]|\.ttf/.test(css),'KaTeX styles must use only local WOFF2 sources');
+const ofl=await readFile('public/fonts/katex/LICENSE.txt','utf8');
+assert.equal(digest(ofl),manifest.fontLicenseSha256);
+assert(ofl.includes('SIL OPEN FONT LICENSE Version 1.1'));assert(ofl.includes('Reserved Font Name'));
+for(const [notice,upstream]of [['katex','katex/LICENSE'],['mermaid','mermaid/LICENSE'],['expressive-code','@expressive-code/plugin-line-numbers/LICENSE']])assert.deepEqual(await readFile(`public/notices/${notice}-LICENSE.txt`),await readFile('node_modules/'+upstream));
+assert.match(await readFile('public/notices/octicons-LICENSE.txt','utf8'),/MIT License[\s\S]*GitHub/);
+console.log(`Authoring asset verification passed: ${names.length} unmodified local KaTeX WOFF2 fonts, OFL and third-party notices.`);

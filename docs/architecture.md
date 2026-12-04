@@ -1,6 +1,6 @@
 # Documentation architecture and development hosting
 
-Version 0.1.3 implementation and interface refinements accepted and finalized by the owner. Hosted development is not an official launch.
+Version 0.2.0 Documentation Capabilities is implemented and locally validated, awaiting owner review, built on accepted/finalized v0.1.3. Hosted development is not an official launch.
 
 ## Shared spaces
 
@@ -103,11 +103,98 @@ A read-only HTTPS request on December 4, 2026 returned 200 and the development
 notice at the expected URL. This verifies limited availability only; it does not
 identify or qualify the deployed source revision or complete live hosting checks.
 
+## Shared authoring toolbox
+
+v0.2.0 extends the existing native Satteri pipeline rather than adding a second
+Markdown engine. The installed adapter `@astrojs/markdown-satteri` 0.4.10 resolves
+Satteri 0.11.7; a pre-existing 0.10.5 remains elsewhere in the dependency graph.
+`scripts/authoring/parser.mjs` resolves through the adapter so heading discovery
+and tests use the actual compiler parser. Both versions remain unchanged.
+Math, sub/superscript and wikilink parsing use native features. Small AST visitors
+render math, transform bounded text-run markers, resolve links/media and map alerts
+to native Starlight asides. A HAST hook names native disabled task-list checkboxes.
+Existing base-link rewriting and final rendered-link validation remain authoritative.
+Native MDX component URL properties use the existing `href` helper, also exported
+from @authoring; Markdown links and shared media/Infobox canonical paths already
+handle mounting internally. Do not double-prefix a mounted URL.
+
+Wikilinks use the content-derived canonical article catalogue, excluding drafts
+and search-excluded entries. Paths precede space/title matching; ambiguous/missing
+targets or headings fail. Normalization is NFC, case-insensitive and whitespace
+normalized. Heading discovery reads native ASTs with the same feature flags and
+GitHub slugs. Complex MDX/math headings should use ordinary links checked against
+the final output. The media registry supplies explicit alternatives/dimensions;
+image bounds preserve aspect ratio. Article transclusion is deferred and rejected,
+including circular section embeds; there is no partial recursive/search/ID system.
+
+`src/components/authoring/` is a small library named by responsibility, exported
+through `@authoring`. ArticleNotice, Infobox, Hatnote, Timeline, ArticleContents,
+Definition, FeatureStatus and Kbd support article/reference composition. Figure,
+Gallery, ImageComparison, AnnotatedFigure and LocalMedia share local-asset rules.
+Equation, Diagram, ColorScale and ColorSwatch support technical/scientific content.
+Disclosure and Spoiler retain native details/popover semantics. ProductInfo,
+DataSource and compatibility records reuse Infobox; revisions reuse Timeline;
+units, See also and References use ordinary Markdown. No generalized framework,
+per-space switches, duplicate TOC parser or speculative project schemas are added.
+
+KaTeX 0.19.1 renders HTML+MathML with trust disabled and explicit command/resource
+limits. Twenty unmodified WOFF2 files (259792 bytes) are hosted locally, with
+original family notices and OFL 1.1. `update-katex-css.mjs` changes only upstream
+font source declarations to local WOFF2; asset qualification compares the resulting
+stylesheet exactly and verifies font hashes. No client mathematics engine is shipped.
+Inter and Adwaita Mono assets/licenses remain unchanged.
+
+Mermaid 12.4.1 is a build-only development dependency. The local renderer loads its
+packaged UMD and Inter in isolated Playwright Chromium, blocks resource requests,
+uses strict security/plain SVG labels, a timeout and source limits, and rejects
+executable/foreign/resource-bearing SVG. IDs/references/styles are namespaced per
+figure; the two solid appearance variants and textual equivalent are static output.
+Only five demonstrated families qualify. Renderer/version/source/namespace/theme
+content hashes govern ignored caches, which are validated on reuse; tests compare
+an independent cold render byte-for-byte. Existing Actions install Chromium with
+Linux prerequisites, but actual Actions/Linux execution is still outstanding.
+Mermaid's internal D3/layout packages are build-only implementation dependencies;
+there is no direct D3 API integration, graph generation or backlinks. This is the
+scope interpretation used for authorized Mermaid diagrams, not graph authorization.
+
+Expressive Code line-numbers/collapsible-sections 0.44.4 match the installed engine.
+Numbering defaults off; collapse uses native details. A supported output-AST hook
+names dynamically scrollable code regions. Original MIT/Octicons notices are local.
+The visitor receives neither Mermaid nor KaTeX JavaScript; only the small Figure
+enhancement and existing native component scripts are needed for interactive pages.
+Pagefind indexes equation labels/variable definitions, diagram prose and original
+figure captions. Duplicate KaTeX HTML/MathML/TeX, hidden appearance SVGs and enlarged
+dialog clones are explicitly ignored through its native attribute to avoid repeated
+symbolic tokens and duplicate captions. This changes no draft/internal exclusions.
+
+The permanent public reference is `src/content/docs/phoxel/authoring/`. Raw editable
+templates are outside the content collection in `templates/`, start as drafts and
+contain neutral author prompts. Both inherit shared tooling through content/imports
+and configuration; adding an approved space never requires a capability fork.
+
+To extend: verify native support and actual adapter API first; source-review and
+qualify any dependency; add bounded AST transforms or typed validated Astro
+components with shared tokens; export stable component APIs; update the catalogue
+with syntax/rendered example/options/guidance/limits; add meaningful positive,
+negative, cross-space and base-path fixtures. New media/assets/notices require exact
+output allowlist entries. New icons follow the Phosphor provenance/hash validator.
+Templates need no platform registration. Preserve all prior checks and thresholds.
+Both validation modes now include authoring units, assets, catalogue browser passes
+and temporary shared-space fixtures, with cleanup and approved artifact restoration.
+
+Known deliberate boundaries: mixed native-emphasis inline marker compositions use
+MDX markup; Obsidian +/- collapse markers/rich alert titles fail and use native
+Disclosure/Aside instead; unsupported Mermaid families fail. MDX is trusted build
+input, not a sandbox. Property presence cannot verify alt/caption/transcript accuracy,
+scientific claims, or policy approval. Automated checks do not establish conformance.
+Wiki aliases containing pipes use ordinary Markdown links inside GFM tables because
+native table/escaped-pipe parsing conflicts. Alias syntax is demonstrated outside tables.
+
 ## Subsequent development proposals
 
-The next proposed minor version is v0.2.0 — Documentation Capabilities: retain the
-authoring-extension research and reusable component proposals. All spaces continue
+v0.2.0 — Documentation Capabilities is authorized for implementation and owner review,
+with finalization separate. All spaces continue
 to inherit shared capabilities; PSS remains independently documented. Knowledge
 graph development is deferred until after the 1.0 consolidation milestone. D3,
-PixiJS, Obsidian and Quartz remain future research references only. No graph
+PixiJS, Obsidian and Quartz remain future research references for graph work. No graph
 dependencies or infrastructure are authorized by this roadmap.

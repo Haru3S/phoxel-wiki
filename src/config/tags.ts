@@ -1,5 +1,5 @@
 export const vocabulary: Record<string, string> = {
-  overview: 'Overview', development: 'Development',
+  authoring: 'Authoring', overview: 'Overview', development: 'Development',
   installation: 'Installation', configuration: 'Configuration', troubleshooting: 'Troubleshooting',
 };
 export function normalizeTags(tags: string[]) {

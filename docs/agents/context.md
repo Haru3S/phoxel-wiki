@@ -1,98 +1,174 @@
-# Phoxel Wiki - Agent Context
+# Phoxel Wiki — Agent Context
 
-## Project State
+## State and authority
 
-- December 4, 2026: **0.1.3 - Documentation Architecture & Hosting accepted and finalized by the owner, including interface refinements. Local qualification only; outstanding pre-publication requirements remain.** Authorized from finalized v0.1.2 boundary c253258c9c36e2108e9489424c862328fe3813ea. No publication authorization.
-- Accepted implementation boundary: 278dfe8a6540e3fca611b770efc1198ee8af67dc. Owner explicitly authorized local v0.1.3 finalization; no publication authorization.
-- Main tracks origin/main. Intake was clean; preserve owner changes and inspect actual Git state each session. Local Conventional Commits within scope are authorized; remote pushes remain exclusively owner-controlled.
-- Reports/screenshots/cache are ignored. This context, docs/architecture.md and docs/design/theme.md are tracked public development records and excluded from website/search output.
+- December 4, 2026: **0.2.0 Documentation Capabilities is implemented and has passed
+  local automated qualification. Awaiting owner review; not finalized or accepted.** Intake: clean
+  main, aligned with observed origin/main, at accepted/finalized v0.1.3 boundary
+  `3d2ae666045be4fc1b4c9a49d16205d4df7da92b`. No owner edits were present.
+- Implementation/local Conventional Commits authorized. Do not finalize, increment
+  beyond 0.2.0, push, tag, deploy, change remote settings or start another cycle.
+  Owner controls remote actions and publication. Reports remain ignored.
+- Public repository/history is public information, not website launch/deployment
+  authorization. Phoxel is independently maintained, not incorporated. Never track
+  other projects' confidential material, credentials or infrastructure.
 
-## Established Decisions
+## Persistent direction
 
-- Independently maintained static Astro + Starlight Wiki, American English. Phoxel is not incorporated. Public repository/history does not constitute website publication, deployment authorization or official launch. No confidential cross-project or infrastructure information in tracked files/history.
-- WCAG 2.2 AA baseline plus AAA reading contrast: normal 7:1 / WCAG large 4.5:1; interface normal 4.5:1 / large 3:1 and applicable essential non-text 3:1. Expressive Code syntax target remains 9:1. No formal WCAG conformance claim; manual verification is still required.
-- Sandstone/Night, solid colors, immutable original Neon Dusk palette and exact Tangerine #FF7800 signature. Locally hosted Inter primary/interface and Adwaita Mono technical fonts; no fox emblem or separate Brand Identity cycle.
-- New documentation spaces primarily require content and one typed registry registration. All inherit the complete shared toolbox; no per-space feature switches or plugin-management framework. Global tags and search are independent of sidebar selection.
-- Public content remains the approved Wiki introduction and development information. Only Phoxel is permanently registered. No invented product documentation, legal/policy commitments or prospective-space placeholders. PSS remains outside the Wiki with its own GitHub Wiki.
-- Repository validation and deployment are separate. Deployment is main-only, manually initiated and owner-controlled. Hosted development is not an official launch and does not waive outstanding verification.
+- Static Astro/Starlight, native capabilities first. New spaces are content plus
+  typed configuration; all inherit the complete toolbox. No per-space feature
+  flags/plugin framework/project forks. Only Phoxel is permanently registered.
+  PSS retains its independent GitHub Wiki; no migration/duplication.
+- American English, sourced statements and explicit applicability/version scope.
+  Demonstrations/templates are neutral, not product/scientific/policy assertions.
+- Sandstone/Night, unchanged original Neon Dusk palette, exact #FF7800 Tangerine,
+  solid interface colors. Obsidian-inspired compact navigation/metadata; Phosphor
+  custom icons with appropriate native exceptions. Local Inter primary/interface,
+  Adwaita Mono technical. No fox emblem or standalone Brand Identity cycle.
+- WCAG 2.2 AA baseline plus AAA reading contrast 7:1 normal/4.5:1 WCAG-large;
+  interface 4.5:1/3:1 and essential non-text 3:1. EC syntax target remains 9:1.
+  No formal WCAG conformance claim; automated evidence does not replace manual checks.
+- Owner versioning: major.minor.patch. Majors consolidate preceding development
+  versions into a cohesive baseline; minors add substantial capabilities; patches
+  refine/fix. Majors do not inherently imply launch, breakage or architectural rewrite.
 
-## Current Implementation
+## Retained foundation
 
-- Package/lock version 0.1.3. Node 26.14.0/npm 11.21.3; Astro 7.4.14/Starlight 0.43.2 unchanged. Pagefind/default-ui 1.6.0 unchanged. Reproducible npm ci --ignore-scripts; one lockfile. Process-local Astro telemetry opt-out and portable Windows runtime under ignored .cache/runtime/; no global runtime changes.
-- src/config/spaces.ts defines typed IDs, labels/descriptions, roots, entries/files, generic icons and native sidebar items. It derives topics, selector and directory. Registration/frontmatter checks reject duplicate/invalid roots/IDs/routes, missing/mismatched entries and invalid navigation. Native Starlight retains its own schema validation.
-- Qualified/pinned starlight-sidebar-topics 0.9.0 and starlight-links-validator 0.27.1 (MIT). Native @astrojs/markdown-satteri 0.4.10 and YAML 2.9.1 are explicitly declared at their original resolved versions. No pre-existing package version upgrades; 16 new graph nodes. Metadata peers alone are not compatibility evidence: root/project temporary-space browser/build tests provide combined local runtime evidence.
-- Small supported Sidebar override keeps DefaultSidebar and adds a native details selector at the top, including mobile drawer. Shared directory/tag resources remain accessible. Native route middleware adds the development notice, prevents pagination crossing topic boundaries using mounted URLs, and corrects native 404 canonical to emitted 404.html.
-- Root is a registry-generated Wiki directory using approved information. Phoxel content is under src/content/docs/phoxel/; /phoxel/ is the introduction, /development-status/ remains stable through its slug. No shared component changes are needed to add an approved space; see docs/architecture.md.
-- src/config/tags.ts supplies shared normalized vocabulary (overview/development/installation/configuration/troubleshooting). Tags trim/lowercase, normalize whitespace/underscores to hyphens, deduplicate and reject unknown terms. Static /tags/ and used-tag routes provide local checkbox bubbles, AND matching, optional space/title filtering, counts/clear/empty states. Initial per-tag results are server-rendered; interactive filtering needs JavaScript. Draft/search-excluded articles are omitted.
-- MarkdownContent wrapper supplies explicit Pagefind Space/Tag filters and owning-space result titles, retaining native MarkdownContent. Native Pagefind checkbox groups are used rather than a second search UI/engine. Search remains global, with existing wrapper/shortcut/dialog/escape/focus behavior. Directory CTA delegates to that dialog and restores focus.
-- Dedicated semantic asides retain native labels/icons/semantics. Sandstone accents: Note #5019A6, Tip #214A28, Caution #5C3300, Danger #741C24. Night: #C5B3FF, #A8D8A0, #FFC977, #FFAA98 respectively. Backgrounds, original starting values and exact measured ratios are in theme.md; supplementary green/derived colors do not alter source Neon Dusk tokens. All eight accent/background pairs exceed 8:1; actual rendered checks remain decisive.
-- Inter 4.1 variable WOFF2 files/notices unchanged. Adwaita Mono 51.0 four normal/italic 400/700 styles are format-converted, not subset, to WOFF2: 5,832,508 -> 1,543,484 bytes (73.54% smaller). Isolated FontTools 4.61.1/Brotli 1.2.0/zopfli 0.4.3; no application font-tool dependency or global installation. Glyph coverage/order, cmap/name/copyright, metrics, shaping, outlines, point/overlap semantics and hinting verified; actual Chromium loading/custom glyph use checked. Original OFL notices retained; no Reserved Font Names declared. Hashes/commands in theme.md, architecture.md and scripts/convert-fonts.py. Superseded TTFs are absent from output.
-- Native Satteri HAST hook prefixes root Markdown URLs in production; components use BASE_URL and Vite adjusts CSS fonts. Supplemental rendered link/asset/anchor checks cover generated routes as well as plugin-validated Markdown.
-- Actual remote Haru3S/phoxel-wiki establishes expected URL https://haru3s.github.io/phoxel-wiki/ . PHOXEL_PRODUCTION=1 selects /phoxel-wiki/; local development uses /. No custom domain assumed. Root and project base, canonical/sitemap/404, fonts/assets/tags/Pagefind are locally qualified.
-- .github/workflows/validate.yml: main push/PR/manual, Ubuntu 24.04, pinned Node/npm, reproducible install, Chromium prerequisites, full root/project validation, contents-read only. deploy.yml: workflow_dispatch only, both jobs main-guarded, same checked revision validated, dist-only upload after fixture cleanup, dependent deploy job alone gets Pages/OIDC permissions, github-pages environment and non-canceling concurrency. Official action refs pinned after source/API provenance checks; deploy-pages v5 uses Node24. No remote action executed by agent.
-- Validation owns temporary reading/draft/search/report fixtures plus a second space/config, refuses overwrites, removes owned files in finally and rebuilds/scans the approved artifact. Negative checks assert specific registry/link errors. Fixture config is ignored and must be absent before handoff. See README for interrupted-run recovery.
+- Package/lock 0.2.0. Node 26.14.0/npm 11.21.3, Astro 7.4.14/Starlight 0.43.2,
+  Pagefind/default-ui 1.6.0 unchanged. npm ci --ignore-scripts; preserve lockfile.
+  Portable Windows runtime under ignored .cache/runtime; no global runtime change.
+  Astro telemetry disabled per process. Root and /phoxel-wiki/ use the same source.
+- Typed src/config/spaces.ts derives directory/native topics/details selector and
+  independent navigation; invalid registration/content fails. Phoxel /phoxel/,
+  stable /development-status/, root directory. Native MarkdownContent emits global
+  Pagefind Space/Tag filters/titles. Shared normalized tags have AND discovery,
+  title/space filters, counts/clear/empty and static initial results. Draft/search-
+  excluded pages stay out of discovery and wikilink resolution.
+- sidebar-topics 0.9.0/links-validator 0.27.1 unchanged. Supported Sidebar/PageTitle/
+  MarkdownContent/Search overrides retain native behavior. Compact title metadata,
+  selected sidebar colors and search-match roles remain distinct. Qualified native
+  violet/green/amber/coral asides and shared surface/focus tokens remain.
+- Inter 4.1, Adwaita Mono 51.0 WOFF2/assets/notices unchanged. Prior lossless Mono
+  conversion: 5832508 → 1543484 bytes (73.54% smaller), no subset, FontTools 4.61.1/
+  Brotli 1.2.0/zopfli 0.4.3. Provenance/reproduction in theme.md/architecture.md.
+  Six original Phosphor core 2.1.1 Regular SVGs, 2643 bytes; exact grammar/hashes
+  and MIT notice checked by scripts/validate-icons.mjs. No new custom icons needed.
+- Main/PR validation and separate main-only manual deployment workflows unchanged:
+  exact official action revisions, least privilege, production artifact restoration.
+  Owner procedures in docs/architecture.md; no agent remote changes or dispatch.
 
-## Known Limitations
+## Shared authoring implementation
 
-- Direct manual accessibility and keyboard interaction, real browser zoom, assistive technology (including NVDA/VoiceOver), Firefox/WebKit/cross-browser and physical-device verification remain unperformed pre-publication requirements. Earlier browser-control attempts failed with native-pipe os error 2. The refinement session can inventory native apps, but the browser access host is unavailable; limited native checks are recorded separately if performed. Automated keyboard/root-font resizing/screenshots do not replace these checks.
-- Axe reports zero violations in tested flows, but table-of-contents overlapping-background contrast nodes remain incomplete and require direct manual follow-up. Supplemental rendered contrast does not establish formal WCAG conformance.
-- GitHub Actions/Linux runner execution, remote Pages settings/source/domain, deployed revision and complete live functional/HTTPS qualification are unverified. A limited read-only HTTPS GET returned 200 with the development notice after owner-reported setup. Earlier Pages settings API retrieval timed out. Agent made no remote settings change. Owner procedures are in docs/architecture.md; requirements are not waived for hosted development.
-- Optional actionlint v1.7.12 download timed out before checksum qualification or execution. YAML parsing and local workflow invariants passed; actionlint is not a passed check. Native optional i18n/custom-404 warnings remain; native English/404 work.
-- WOFF2 preserves original coverage; system fallback is still needed for unsupported scripts. Chromium font loading is not universal shaping/browser/device proof. No subsetting; source archive/Git retain original TTF provenance.
-- MDX is trusted executable build input. Observed local requests/storage and a point-in-time zero-vulnerability audit are limited evidence, not privacy/security guarantees. GitHub can process visitor request metadata independently of application services. Prior tracked-file/history exposure checks were limited, not comprehensive secret detection.
+- Native @astrojs/markdown-satteri 0.4.10 resolves Satteri 0.11.7; a pre-existing
+  0.10.5 is used elsewhere in the graph. scripts/authoring/parser.mjs resolves via
+  the adapter for helpers/tests. Both versions unchanged; no second Markdown engine.
+- Native math/subscript/superscript/wikilinks plus bounded AST visitors implement
+  ==mark==, ++underline++, ||spoiler||, alerts and registered image embeds. Tests
+  cover escaping/code/MDX/malformed syntax. Native GFM tasks get accessible names.
+  Base rewriting/final rendered-link validation retained; no whole-document regex.
+- Wikilinks resolve canonical/content path or space-qualified identity, local title,
+  unique global title, else fail. NFC/case/whitespace normalization; exact heading
+  slug then unique normalized title. Complex MDX/math headings use ordinary links
+  validated against output. Wiki aliases in GFM tables use ordinary Markdown links
+  because native escaped-pipe handling conflicts; alias syntax works outside tables.
+  No graph/backlinks. src/config/media.ts supplies deliberate
+  alternatives/dimensions; embed sizes are bounded and aspect-preserving.
+- @authoring exports ArticleNotice, Infobox, Hatnote, Timeline, ArticleContents,
+  Definition, FeatureStatus, Kbd, Figure, Gallery, ImageComparison, AnnotatedFigure,
+  LocalMedia, Equation, Diagram, ColorScale, ColorSwatch, Disclosure and Spoiler.
+  Typed/runtime-validated Astro components reuse tokens/native semantics. Up to five
+  frontmatter notices; Contents reads native headings. ProductInfo/DataSource/
+  compatibility reuse Infobox; revisions reuse Timeline; units/See also/References
+  use Markdown. No unnecessary component framework or project-specific schemas.
+- KaTeX 0.19.1 (MIT code), build HTML+MathML, trust false, strict errors and bounded
+  commands/input/expansion. Twenty original local WOFF2 fonts (259792 bytes), family
+  copyright/Reserved Font Name notices and OFL 1.1. CSS 22799 bytes has only local
+  WOFF2 src changes; validator compares exact generation and font bytes/hashes.
+  No font conversion/subsetting/global installation or visitor mathematics engine.
+- Mermaid 12.4.1 dev/build-only, isolated pinned Chromium, all requests blocked,
+  local Inter, five families/two solid appearances. Source/type/style/resource/action
+  restrictions, deadline, safe SVG and namespaced IDs/references/selectors. Ignored
+  validated content-addressed caches; all ten cold renders reproduce bytes. D3/
+  Cytoscape/ELK are Mermaid internals, not direct graph/D3 integration. No graph data.
+- Matched EC line-numbers/collapsible-sections 0.44.4; numbering off by default,
+  native details collapse. Supported AST hook names static keyboard code regions;
+  native EC removes unnecessary tab stops after layout. Local MIT/Octicons notices.
+  No pre-existing lockfile package version changed; 118 new graph nodes.
+- Pagefind indexes labels, variable definitions, diagram prose and original captions;
+  duplicate symbolic/hidden SVG/dialog representations use native ignore attributes.
+  This avoids KaTeX concatenation/prefix false positives, retaining old sentinel tests.
+- Local figures/dialog enlargement restore focus; static galleries/comparisons,
+  numbered annotation prose; native local audio/video, VTT/transcripts, no autoplay.
+  Scientific source colors remain faithful; only continuous data scales use gradients,
+  with readable value/unit/meaning/color equivalents outside the graphic.
+- Public catalogue: src/content/docs/phoxel/authoring/ (six pages). Ten editable
+  neutral draft templates outside content in templates/. Extension procedures are
+  in architecture.md/catalogue/AGENTS.md; update APIs/examples/fixtures/allowlists.
 
-## Current Goals
+## Explicit limits and outstanding requirements
 
-- v0.1.3 is accepted and finalized locally; stop. Do not push, tag, deploy, publish, alter remote settings or begin v0.2.0.
+- Section/article transclusion deferred and rejected, including cycles; recursion,
+  heading IDs/attribution/search need separate qualification. Obsidian +/- collapse
+  and rich alert titles fail: use native Disclosure/Aside. Inline custom nesting is
+  bounded to a text run; rich emphasis/link compositions use MDX markup. Spoilers
+  are presentation, never confidentiality. Other Mermaid families are unqualified.
+- MDX is trusted executable repository input, not an untrusted sandbox. Property
+  validation cannot prove alt/caption/transcript accuracy, scientific interpretation,
+  policy approval or comprehensive security/privacy. Audit zero findings is limited.
+- Full hosted revision/functional/HTTPS qualification and Actions/Linux execution
+  remain outstanding. Prior owner setup report and read-only HTTPS 200/development
+  notice establish limited availability only, not full hosted qualification.
+- Direct manual accessibility/keyboard, real zoom, AT (NVDA/VoiceOver), Firefox/
+  WebKit/cross-browser and physical-device checks remain pre-publication requirements.
+  Automated keyboard/font resizing/screenshots do not replace them. This cycle's
+  direct-UI inventory worked; capture twice failed with unknown/expired node_repl
+  continuation after reset/reselection. No UI inputs were performed.
+- Axe TOC overlapping-background incompletes need manual follow-up. New MathML,
+  graphic equivalents/native controls/media caption timing need real AT/device checks.
+  Optional actionlint 1.7.12 remains unqualified after prior download timeout; local
+  YAML/workflow checks only. Native optional i18n/custom-404 warnings remain; English/
+  404 work. System glyph/codec fallbacks and Chromium-only evidence have limits.
+- No full Parhelion/Phoxy-Web/Forum/policy content or PSS documentation introduced.
 
-## Next Goals
+## Validation and next objective
 
-Owner roadmap only; no implementation authorization:
+`npm.cmd ci --ignore-scripts` passed, lockfile unchanged, 487 audited/zero findings
+(limited package-audit evidence). Both `npm.cmd run validate` and
+`npm.cmd run validate:production` exited 0: 16 authoring units, 13 browser tests,
+six fixture tests and 17 rejection cases per mode; zero skipped/unexpected/flaky.
+Original nine/four/seven coverage and thresholds remain. Diagnostics: 78 files,
+zero errors/warnings/hints; native optional i18n/404 build warnings remain separate.
+Final restored project-base artifact: 14 pages, 501 rendered references, 92 files;
+all owned fixtures/config/sentinel removed. Final project authoring rerun passed
+four tests after documentation/helper corrections. Existing reading fixture keeps
+60 samples/appearance and 8.1974/7.8586 minima. Catalogue now has 918 reading samples/
+appearance including visual math, minima 7.2256/8.3223; 18 SVG labels/appearance,
+12.3178/14.0717 minima. Both appearances/screenshots inspected; all manual/hosted
+limits above remain. Original palette/fonts/Phosphor/workflows unchanged. New LF
+attributes preserve exact new notices/CSS across checkouts. `href` from @authoring
+mounts native component URL props; shared components handle canonical paths already.
+Search allowlist derives from approved content; all original exclusion assertions
+remain. Output rejects internal/raw templates/owned fixtures and rendering engines
+in visitor JS. Evidence is ignored under docs/reports/ and .cache/validation/.
 
-- v0.2.0 — Documentation Capabilities (next proposed minor version): approved Markdown extensions/Starlight plugins, shared reusable components and extended authoring/discovery. Prefer native components. Prior conditional research considered kbd, image zoom for actual images, GitHub alerts for real migrations, math/KaTeX, build-time Mermaid and matched Expressive Code extensions; none installed in this cycle. Defer speculative changelogs/versioning/raw-text/llms exports/page-actions/fullview. Exact starlight-copy-button lookup returned registry 404; native code copy already exists.
-- Documentation writing/migration, remaining publication verification, owner-authorized hosted development qualification and eventual separately approved official launch. PSS remains excluded.
-
-## Pending Owner Decisions
-
-- v0.1.3 acceptance/finalization authorized and complete; future development requires separate authorization.
-- Owner controls pushing approved commits, remote environment/Pages setup, deployment dispatch and eventual launch. Resolve remaining verification requirements before publication; technical acceptance is not a waiver.
-- Future plugins/cycles/content require their own authorization and qualification.
-
-## Validation State
-
-Finalization rerun on December 4: both npm.cmd run validate and npm.cmd run validate:production exited 0. Each passed nine production tests, four fixture tests and seven specific negative cases, with zero skipped/unexpected/flaky results. Diagnostics: 33 files, zero errors/warnings/hints. Final production restoration: seven pages, 48 files, 117 rendered references; all owned fixtures/config removed. Coverage/thresholds unchanged. Logs: docs/reports/v0.1.3-finalization-{root,project}.log. Phosphor hashes/notices, fonts and original palette verified intact; all limitations above remain.
-
-## Relevant References
-
-- Tracked: AGENTS.md, README.md, docs/architecture.md, docs/design/theme.md. Ignored: docs/reports/v0.1.3-architecture-hosting.md, v0.1.3-dependency-qualification.md, font/semantic/negative JSON evidence, final root/project logs and v0.1.3-*.png screenshots; .cache/validation/ browser summaries.
-- Exact reviewed candidates: sidebar-topics 0.9.0 (adopted), links-validator 0.27.1 (adopted), tags 2.0.1 (not installed). starlight-tags adds broader routed UI/taxonomy and its processor iterates unfiltered collection entries; native static routes give the required AND browser with explicit exclusions. No runtime compatibility claim for the uninstalled candidate.
-- Primary upstream references, accessed December 3-4, 2026: https://github.com/HiDeoo/starlight-sidebar-topics ; https://github.com/HiDeoo/starlight-links-validator ; https://github.com/frostybee/starlight-tags ; exact version metadata at https://registry.npmjs.org/<package>/<version> ; https://pagefind.app/docs/filtering/ ; https://pagefind.app/docs/ui/ ; https://starlight.astro.build/guides/site-search/ ; https://docs.astro.build/en/guides/markdown-content/ ; https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages ; https://www.w3.org/TR/WCAG22/ . Font sources/licenses are in theme.md.
-- v0.1.2 GitHub API research limitation is historical: three repository metadata reads succeeded this cycle (all public/unarchived; sidebar-topics pushed 2026-09-15, validator 2026-11-26, tags 2026-11-27). Pages settings and optional downloads remained network-limited. Source, declared peer compatibility, local combined runtime observations and unperformed remote/manual checks are distinct evidence.
-
-## Owner-review interface refinements (December 4, 2026)
-
-- Owner accepted the implementation and refinements and authorized finalization at 0.1.3. Obsidian-inspired compact controls, soft surfaces and lightweight metadata are approved direction, without copying branding/CSS/layout. Phosphor is the persistent preferred custom icon library, Regular default. Native-icon exceptions and exact asset provenance are in theme.md.
-- Six unmodified official @phosphor-icons/core 2.1.1 SVGs (2,643 bytes) are bundled inline through Icon.astro; no dependency/client renderer/CDN/webfont. Source SHA-512 and per-file SHA-256 are in src/icons/phosphor/provenance.json; exact SVG grammar/file/hash checks in scripts/validate-icons.mjs. Original MIT notice is public/icons/phosphor/LICENSE.txt and the exact output allowlist includes only that new notice.
-- Native details selector is a labeled 44px control with Books/CaretUpDown and current-space Check; registry, mobile drawer and independent navigation remain. Sidebar active rows use elevated/primary roles and a narrow accent. Secondary Wiki resources use icon navigation rows. Supported PageTitle wrapper places 13px hashtag metadata links after native h1, with >=24px targets and 7:1 reading checks. Pagefind metadata remains in MarkdownContent. Tags/search architecture and exclusions unchanged; selectable filters retain native checkbox semantics, AND behavior and non-color selected checks. Shared tokens define surfaces, spacing and focus.
-- Final npm.cmd run validate and npm.cmd run validate:production exited 0: nine production tests, four fixture tests and seven specific negative cases per mode, no skipped/unexpected/flaky tests. Final root rerun after spacing/screenshot refinements also exited 0; 33 diagnostic files, zero errors/warnings/hints. Restored production-base dist: seven pages, 48 files, 117 rendered references. All owned temporary content/config removed. Source palette, fonts, notices, dependency lock and workflows unchanged.
-- Rendered normal reading minima including metadata: 7.2256:1 Sandstone / 8.9591:1 Night; fixtures retain 60 samples and 8.1974/7.8586:1 minima. Search UI minima remain 7.9076/10.9456:1. Metadata hover/focus, selector alignment/keyboard/current Check, icon rendering/notices, filters, 320px reflow and both URL bases passed without weakened thresholds. Initial Night 6.8:1 cascade failure was fixed, not waived. Representative screenshots inspected in both appearances; evidence stays ignored in docs/reports/.
-- Owner reports hosting setup complete. Local manual/main-only deployment configuration inspected unchanged. Limited read-only HTTPS GET returned 200 with the development notice; deployed source revision, remote settings/Actions/Linux and full live functional/HTTPS qualification remain unverified. No remote modifications or deployment dispatch by agent.
-- Browser inventory returned native apps, but browser access host was unavailable; native app selection then failed with unknown/expired node_repl continuation. No direct manual interaction verified. All manual accessibility/keyboard, real zoom, AT, cross-browser/device and axe TOC-background requirements remain open; no formal WCAG conformance. Prior optional actionlint limitation remains.
-- Tracked design/architecture/README/AGENTS updated. Local refinement report: docs/reports/v0.1.3-interface-refinement.md; logs v0.1.3-refinement-root-final.log / v0.1.3-refinement-project.log; screenshots v0.1.3-{light,dark}-*.png include metadata, selector focus/closed/open, sidebar hover, drawer and default/selected/empty tag states. Local finalization authorized; no push, publication, deployment or subsequent-cycle work.
-
-
-## Versioning and future research direction
-
-- Owner convention: major.minor.patch. Major versions consolidate preceding development
-  versions into a cohesive baseline; minor versions introduce substantial capabilities;
-  patch versions provide refinements and fixes. Major milestones do not inherently
-  imply public release, breaking changes or architectural rewrites.
-- v0.2.0 Documentation Capabilities is proposed only. Retain existing authoring-extension
-  research and reusable component proposals above; no implementation authorization.
-- Knowledge graph work is deferred until after the 1.0 consolidation milestone.
-  Future research references: D3 (https://d3js.org/), PixiJS (https://pixijs.com/),
-  Obsidian (https://obsidian.md/) and Quartz (https://quartz.jzhao.xyz/).
-  These are references for later research, not qualified/adopted dependencies.
-- Persistent design remains Obsidian-inspired, Phosphor for custom icons, native
-  framework components where appropriate, shared capabilities across all spaces,
-  and independent PSS documentation. No graph dependencies/infrastructure installed.
+- Next: stop for **v0.2.0 owner review**, with local Conventional Commits. Acceptance/
+  finalization remain separate. No next cycle authorized. Graph work deferred until
+  after the 1.0 consolidation milestone. Future references: https://d3js.org/,
+  https://pixijs.com/, https://obsidian.md/, https://quartz.jzhao.xyz/.
+- Tracked references: AGENTS.md, README.md, docs/architecture.md, docs/design/theme.md,
+  public catalogue, templates and validators. Ignored reports: v0.2.0-dependency-
+  qualification.md, v0.2.0-authoring-architecture.md, v0.2.0-documentation-capabilities.md.
+- Candidate continuity: remark-math 6.0.0/rehype-katex 7.0.1 (native preferred),
+  rehype-mermaid 3.0.0 (local native renderer), image-zoom 0.16.3/kbd 0.4.0/github-
+  alerts 0.5.0 (local/native composition), markdown-blocks 0.1.1 (requires unified,
+  rejected). Uninstalled candidates have no verified runtime compatibility claim.
+  Earlier starlight-tags 2.0.1 not adopted (broader routing/unfiltered entries).
+- Exact publisher/SRI/gitHead/source snapshots remain in ignored research evidence.
+  Upstreams consulted December 4, 2026: https://github.com/remarkjs/remark-math ;
+  https://github.com/remcohaszing/rehype-mermaid ; https://github.com/HiDeoo/starlight-image-zoom ;
+  https://github.com/HiDeoo/starlight-kbd ; https://github.com/HiDeoo/starlight-github-alerts ;
+  https://github.com/delucis/starlight-markdown-blocks ; https://github.com/expressive-code/expressive-code ;
+  https://github.com/KaTeX/KaTeX ; https://github.com/mermaid-js/mermaid ;
+  https://docs.astro.build/en/guides/markdown-content/ ; https://pagefind.app/docs/indexing/ ;
+  https://www.w3.org/TR/WCAG22/. Earlier GitHub API limitations remain historical;
+  source/metadata, local runtime and unperformed hosted checks are distinct evidence.

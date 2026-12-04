@@ -1,0 +1,8 @@
+---
+import Gallery from './Gallery.astro';
+import {required} from './validation';
+interface Props { label:string; images:Array<{src:string;alt:string;caption:string;width:number;height:number}> }
+const {label,images}=Astro.props;if(!Array.isArray(images)||images.length<2)throw new Error('ImageComparison requires at least two labeled images.');
+for(const image of images)required(image.caption,'Comparison image caption');
+---
+<Gallery label={label} images={images} />

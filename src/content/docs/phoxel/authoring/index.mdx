@@ -1,0 +1,85 @@
+---
+title: Authoring reference
+description: Shared authoring capabilities for every documentation space.
+tags: [authoring]
+sidebar:
+  order: 1
+---
+
+import { Equation, Kbd, Disclosure, Spoiler, Figure, Infobox, FeatureStatus } from '@authoring';
+
+This catalogue demonstrates shared Wiki authoring tools. Examples illustrate syntax;
+they are not product specifications, scientific findings or approved policy text.
+All documentation spaces inherit these capabilities. Templates are editable starting
+points and do not restrict article structure.
+
+## Native and extended Markdown
+
+Use **bold**, *italic*, ~~strikethrough~~, tables, task lists, footnotes and fenced
+code normally. Use ==highlight==, ++underline++, H~2~O, x^2^ and ||example spoiler||.
+Inline math: $x + y$. Escape currency as \$5. Code remains literal: `==text==`.
+
+The extended inline delimiters require nonempty, single-line text. Opening markers
+cannot follow a letter or digit and cannot precede whitespace. Closing markers cannot
+follow whitespace. Nested custom spans work within one text run; spans across native
+emphasis/link nodes are unsupported. Use native MDX `<mark>` / `<u>` for rich
+compositions. Escape the first delimiter to keep text literal. In GFM tables, use the
+Spoiler component instead of pipe delimiters. Spoilers are presentation, not secrecy.
+
+## Mathematics
+
+Use `$expression$` inline and `$$` on separate lines for display math.
+KaTeX renders HTML and MathML at build time; required fonts/styles are local.
+Unsupported commands, HTML/URLs/assets, color overrides and macro definitions fail.
+Long equations can scroll within their own reading region. Assistive-technology
+qualification remains outstanding; mathematical markup alone is not conformance.
+
+<Equation expression={'x+y=z'} label="Example equation" variables={[{symbol:'x, y, z',definition:'Illustrative variables.'}]} />
+
+## Notices and disclosure
+
+> [!NOTE] Example callout
+> This is passage-specific information rendered with native Starlight semantics.
+
+<Disclosure summary="Read an optional explanation">Native disclosure works with keyboard and pointer input.</Disclosure>
+
+<Spoiler id="catalogue-spoiler" text="This is an illustrative reveal, not confidential information." />
+
+## Components and media
+
+<Figure src="/media/example-a.svg" alt="A neutral square beside the label Sample A." caption="Neutral authoring illustration." width={640} height={360} enlarge />
+
+<Infobox title="Example subject" align="full" rows={[{label:'Purpose',value:'Demonstrate structured information.'}]} />
+
+<FeatureStatus status="experimental" label="Illustrative status label; not a product claim." />
+
+## Code and keyboard notation
+
+<Kbd keys={['Ctrl','K']} /> describes a shortcut without assuming the reader's OS.
+
+```js showLineNumbers collapse={2-3}
+const example = true;
+const first = 1;
+const second = 2;
+console.log(example);
+```
+
+Use descriptions, alt text, captions and explicit limitations. Prefer native Starlight
+components and ordinary Markdown where sufficient. Additional catalogue entries and
+qualification are documented in the entries below.
+
+## Catalogue
+
+| Entry | Use it for |
+| --- | --- |
+| [Markdown and links](/phoxel/authoring/markdown/) | Native syntax, callouts, wikilinks and image embeds |
+| [Article and reference components](/phoxel/authoring/articles/) | Notices, structured information, navigation and histories |
+| [Media](/phoxel/authoring/media/) | Figures, enlargement, galleries, annotations, local audio/video |
+| [Scientific and technical presentation](/phoxel/authoring/technical/) | Equations, static diagrams, faithful data scales and units |
+| [Templates](/phoxel/authoring/templates/) | Editable article starting points and authoring workflow |
+
+Import shared components from `@authoring` in an MDX article. Native components
+come from `@astrojs/starlight/components`. Markdown files need no imports for
+the syntax extensions. Every space uses the same configuration and components.
+Interactive examples are progressively enhanced using native controls. Verify
+keyboard, screen reader and device behavior for your actual article before publication.

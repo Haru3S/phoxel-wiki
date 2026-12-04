@@ -1,0 +1,122 @@
+---
+title: Scientific and technical presentation
+description: Equations, safe static diagrams, faithful scales and reusable scientific records.
+tags: [authoring]
+sidebar:
+  order: 5
+---
+
+import { Equation, Diagram, ColorScale, ColorSwatch, Infobox } from '@authoring';
+import { Aside } from '@astrojs/starlight/components';
+
+Every value here is illustrative. No example is a measurement, forecast, product
+specification or scientific finding.
+
+## Equations
+
+Inline `$x+y$` renders $x+y$. Display math uses `$$` on separate lines:
+
+$$
+\frac{1}{n}\sum_{i=1}^{n} x_i
+$$
+
+<Equation id="example-equation" expression={'a^2+b^2=c^2'} label="Illustrative equation" variables={[{symbol:'a, b, c',definition:'Symbols used only to demonstrate rendering.'}]} />
+
+```mdx
+<Equation id="unique-equation-id" expression={'a^2+b^2=c^2'}
+  label="Descriptive equation label"
+  variables={[{ symbol: 'a', definition: 'Meaning and units.' }]} />
+```
+
+`Equation` requires `expression` and `label`. Optional `id` must be a lowercase
+identifier unique on the page; `variables` are symbol/definition pairs. It uses
+the same build-time KaTeX HTML+MathML renderer as Markdown math. Local OFL fonts
+retain their notices. Invalid math, HTML/URL/asset commands, color overrides and
+macro definitions fail. Escape currency (`\$5`); code is literal. For multiline
+scientific notation, prefer standard KaTeX-supported environments. Describe symbols,
+units, assumptions and limitations in prose. Long equations scroll locally rather
+than overflowing the page. MathML needs real assistive-technology qualification.
+Search uses equation labels, variable definitions and surrounding prose; generated
+symbolic markup is excluded to avoid duplicate HTML/MathML/TeX search tokens.
+
+## Static diagrams
+
+Use the `Diagram` component with a unique `id`, `source`, `title` and substantive
+`description`. The text must explain the relationships, not just name the diagram.
+
+```mdx
+<Diagram id="example-flow" title="Example review flow"
+  source={'flowchart LR\n A[Input] --> B[Review]'}
+  description="An input proceeds to review." />
+```
+
+<Diagram id="example-flow" title="Illustrative flowchart" source={'flowchart LR\n A[Input] --> B[Review]'} description="An input proceeds to review." />
+
+<Diagram id="example-sequence" title="Illustrative sequence" source={'sequenceDiagram\n Reader->>Reference: Read\n Reference-->>Reader: Explain'} description="A reader asks a reference to read, and the reference returns an explanation." />
+
+<Diagram id="example-state" title="Illustrative state transition" source={'stateDiagram-v2\n [*] --> Draft\n Draft --> Reviewed'} description="The initial state enters Draft. Draft then transitions to Reviewed." />
+
+<Diagram id="example-class" title="Illustrative class relationship" source={'classDiagram\n class Record {\n +String title\n }\n Record --> Source'} description="A Record has a String title and points to a Source." />
+
+<Diagram id="example-er" title="Illustrative entity relationship" source={'erDiagram\n RECORD ||--o{ SOURCE : cites\n RECORD {\n string title\n }'} description="One Record, with a string title, cites zero or more Sources; each Source in this example belongs to one Record." />
+
+Only flowchart, sequenceDiagram, stateDiagram-v2, classDiagram and erDiagram are
+qualified. Other Mermaid families are unqualified and rejected. Source length is
+limited to 12000 characters. Use plain text labels. HTML, click handlers, remote
+resources, configuration/frontmatter and author styling overrides are rejected.
+Both appearance-specific SVGs are generated locally with Inter and solid colors;
+the current appearance is shown. IDs are namespaced per figure. No Mermaid runtime
+ships to visitors; source disclosure and equivalent prose remain available. Wide
+diagrams scroll in their own region to retain readable text. Avoid excessive complexity.
+Mermaid fence syntax is intentionally not a second rendering path: use this component.
+Builds need the pinned Playwright Chromium installed with `npm run browsers:install`.
+Build caches are ignored, content-addressed and validated on reuse. The existing
+Actions install step supports this requirement; Linux Actions execution remains
+unverified. No graph/backlink infrastructure is introduced.
+
+## Data scales and swatches
+
+<ColorScale title="Illustrative discrete scale" units="example units" stops={[{value:0,label:'Low example',color:'#223366'},{value:1,label:'Middle example',color:'#6688AA'},{value:2,label:'High example',color:'#EEDD99'}]} missing={[{label:'Unavailable example',color:'#888888'}]} />
+
+<ColorScale title="Illustrative continuous scale" units="example units" mode="continuous" stops={[{value:0,label:'Minimum example',color:'#223366'},{value:5,label:'Middle example',color:'#6688AA'},{value:10,label:'Maximum example',color:'#EEDD99'}]} />
+
+```mdx
+<ColorScale title="Example scale" units="example units" mode="continuous"
+  orientation="horizontal" stops={[
+    { value: 0, label: 'Minimum', color: '#223366' },
+    { value: 10, label: 'Maximum', color: '#EEDD99' }
+  ]} missing={[{ label: 'Unavailable', color: '#888888' }]} />
+```
+
+Required: nonempty `title`, `units` and at least two strictly ascending finite
+`stops` (`value`, `label`, six-digit `color`). Mode defaults `discrete`; orientation
+defaults `horizontal` or accepts `vertical`. Optional `missing` categories require
+labels/colors. Preserve authoritative source colors; never recolor a scientific
+scale to match the interface. Continuous scales alone use a data gradient; interface
+surfaces remain solid. Every value, meaning and color is repeated as readable text
+outside the scale. The swatch itself is not the sole carrier of information. Describe
+interval semantics, units, source, uncertainty and missing-data interpretation.
+
+<ColorSwatch color="#FF7800" label="Tangerine identity reference" />
+
+`ColorSwatch` requires a hex `color` and nonempty `label`; it prints the code and
+label beside the decorative swatch. It does not certify that a color is suitable
+for text or a scientific classification.
+
+## Product and data-source records
+
+<Infobox title="Illustrative data-source record" align="full" rows={[{label:'Source',value:'Neutral demonstration; no actual dataset.'},{label:'Units',value:'Example units only.'},{label:'Applicability',value:'Authoring demonstration.'},{label:'Limitations',value:'Not suitable for analysis.'}]} />
+
+Use `Infobox` for ProductInfo and DataSource records with sourced fields such as
+version, origin, license, update cadence, resolution, units and applicability.
+Unknown facts must remain explicitly unknown. Use ordinary Markdown unit tables:
+
+| Symbol | Quantity | Unit | Applicability |
+| --- | --- | --- | --- |
+| x | Illustrative quantity | example unit | Rendering example only |
+
+<Aside type="caution" title="Example limitations">A well-presented scale or equation does not validate a scientific interpretation. Explain uncertainty and applicable source limitations.</Aside>
+
+Use the case-study template for question, sources, method, observations, uncertainty
+and limitations. This shared toolbox supports future science documentation without
+introducing scientific claims or project-specific component forks.

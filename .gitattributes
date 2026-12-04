@@ -1,0 +1,4 @@
+# Preserve byte-exact upstream notices and generated font declarations on checkout.
+/public/fonts/katex/LICENSE.txt text eol=lf
+/public/notices/*.txt text eol=lf
+/src/styles/katex.css text eol=lf

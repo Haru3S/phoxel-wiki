@@ -1,0 +1,6 @@
+---
+import { required } from './validation';
+interface Props { id:string; text:string; label?:string }
+const {id,text,label='Reveal spoiler'}=Astro.props;required(text,'Spoiler text');required(label,'Spoiler control label');if(!/^[a-z][a-z0-9-]*$/.test(id))throw new Error('Spoiler ID must be a unique lowercase identifier.');
+---
+<span class="spoiler-control"><button type="button" popovertarget={id}>{label}</button><span popover="auto" id={id} class="author-spoiler">{text}</span></span>

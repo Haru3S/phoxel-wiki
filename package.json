@@ -1,6 +1,6 @@
 {
   "name": "phoxel-wiki",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -13,9 +13,10 @@
     "preview": "node scripts/astro.mjs preview",
     "browsers:install": "node scripts/playwright.mjs install chromium",
     "test": "node scripts/playwright.mjs test",
+    "test:authoring": "node scripts/test-authoring.mjs",
     "test:fixtures": "node scripts/validate-fixtures.mjs",
     "validate:output": "node scripts/validate-output.mjs",
-    "validate": "node scripts/validate-icons.mjs && node scripts/validate-workflows.mjs && npm run check && npm run build && node scripts/validate-links.mjs && npm run validate:output && npm test && npm run test:fixtures",
+    "validate": "node scripts/validate-icons.mjs && node scripts/validate-workflows.mjs && node scripts/validate-authoring-assets.mjs && npm run test:authoring && npm run check && npm run build && node scripts/validate-links.mjs && npm run validate:output && npm test && npm run test:fixtures",
     "validate:production": "node scripts/validate-production.mjs"
   },
   "packageManager": "npm@11.21.3",
@@ -23,13 +24,18 @@
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.2",
+    "mermaid": "12.4.1",
     "typescript": "6.0.3",
     "yaml": "2.9.1"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.10",
     "@astrojs/starlight": "0.43.2",
+    "@expressive-code/plugin-collapsible-sections": "0.44.4",
+    "@expressive-code/plugin-line-numbers": "0.44.4",
     "astro": "7.4.14",
+    "github-slugger": "2.0.0",
+    "katex": "0.19.1",
     "starlight-links-validator": "0.27.1",
     "starlight-sidebar-topics": "0.9.0"
   }

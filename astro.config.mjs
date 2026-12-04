@@ -5,6 +5,14 @@ import linksValidator from 'starlight-links-validator';
 import { topics } from './src/config/spaces';
 import { validateContent } from './scripts/content-data.mjs';
 import { baseLinks } from './scripts/base-links.mjs';
+import { inlinePlugin } from './scripts/authoring/inline.mjs';
+import { wikilinksPlugin } from './scripts/authoring/wikilinks.mjs';
+import { calloutsPlugin } from './scripts/authoring/callouts.mjs';
+import { mathPlugin } from './scripts/authoring/math.mjs';
+import { taskLabels } from './scripts/authoring/task-labels.mjs';
+import { codeLabels } from './scripts/authoring/code-labels.mjs';
+import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers';
+import { pluginCollapsibleSections } from '@expressive-code/plugin-collapsible-sections';
 import { satteri } from '@astrojs/markdown-satteri';
 validateContent();
 
@@ -15,7 +23,7 @@ export default defineConfig({
   site: 'https://haru3s.github.io',
   base: production ? '/phoxel-wiki' : '/',
   trailingSlash: 'always',
-  markdown: { processor: satteri({ hastPlugins: [baseLinks(production ? '/phoxel-wiki' : '')] }) },
+  markdown: { processor: satteri({ features: { math: true, subscript: true, superscript: true, wikilinks: true }, mdastPlugins: [mathPlugin, inlinePlugin, wikilinksPlugin, calloutsPlugin], hastPlugins: [taskLabels, baseLinks(production ? '/phoxel-wiki' : '')] }) },
   integrations: [
     starlight({
       title: 'Phoxel Wiki',
@@ -24,10 +32,12 @@ export default defineConfig({
       defaultLocale: 'root',
       locales: { root: { label: 'English', lang: 'en-US' } },
       favicon: '/favicon.svg',
-      customCss: ['./src/styles/tokens.css', './src/styles/theme.css', './src/styles/accessibility.css', './src/styles/interface.css', './src/styles/architecture.css'],
+      customCss: ['./src/styles/tokens.css', './src/styles/theme.css', './src/styles/accessibility.css', './src/styles/interface.css', './src/styles/architecture.css', './src/styles/katex.css', './src/styles/authoring.css'],
       components: { PageTitle: './src/components/PageTitle.astro', Search: './src/components/Search.astro', Sidebar: './src/components/Sidebar.astro', MarkdownContent: './src/components/MarkdownContent.astro' },
       plugins: [sidebarTopics(topics, { exclude: ['/', '/tags/**', '/404'], topics: { phoxel: ['/foundation-validation*'] } }), linksValidator()],
       expressiveCode: {
+        plugins: [pluginLineNumbers(), pluginCollapsibleSections(), codeLabels()],
+        defaultProps: { showLineNumbers: false },
         minSyntaxHighlightingColorContrast: 9,
         themes: [
           { name: 'night', type: 'dark', colors: { 'editor.background': '#17121F', 'editor.foreground': '#FFF0F2' }, tokenColors: [

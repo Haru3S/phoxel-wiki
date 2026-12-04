@@ -4,8 +4,8 @@ Phoxel Wiki is being developed as the unified documentation platform for the
 Phoxel ecosystem. It is an independent documentation project maintained by
 Phoxel.
 
-The current development version is **0.1.3 - Documentation Architecture & Hosting**, accepted and finalized by the owner.
-v0.1.2 was accepted and finalized. Direct manual accessibility, assistive-technology, cross-browser, and physical-device checks
+The current development version is **0.2.0 — Documentation Capabilities**, implemented and locally validated, awaiting owner review. v0.1.3 is accepted and finalized.
+Direct manual accessibility, assistive-technology, cross-browser, and physical-device checks
 remain explicit pre-publication requirements. Version finalization does not
 constitute public release or authorization to publish.
 
@@ -57,6 +57,7 @@ npm.cmd run browsers:install
 ```
 
 The second command downloads Playwright's Chromium into ignored `.cache/browsers/`.
+Chromium is required for build-time static Mermaid rendering as well as browser tests.
 On other platforms, use `npm` in place of `npm.cmd`. Dependencies and the local npm
 cache are ignored; `package-lock.json` is tracked.
 
@@ -92,6 +93,7 @@ Individual commands are available for focused checks:
 | Command | Purpose |
 | --- | --- |
 | `npm.cmd run check` | Astro and TypeScript diagnostics |
+| `npm.cmd run test:authoring` | Native parser behavior, rejected input, asset safety and cold static-diagram reproducibility |
 | `npm.cmd run build` | Production build with native Pagefind indexing |
 | `npm.cmd run validate:output` | Inspect built files for internal material and required output |
 | `npm.cmd test` | Production pages, links/assets, navigation/search, keyboard, reflow, network/storage, axe, and rendered reading contrast |
@@ -138,7 +140,7 @@ release publication, or development-version finalization.
 
 ## Documentation spaces and development hosting
 
-The shared registry drives the Wiki directory and independent space navigation. Global tags and native Pagefind filters share one collection/index/toolbox. Only the Phoxel introduction and development information are registered; no speculative product spaces or PSS documentation are included.
+The shared registry drives the Wiki directory and independent space navigation. Global tags and native Pagefind filters share one collection/index/toolbox. Only Phoxel is permanently registered, with introduction, development information and the shared authoring reference; no speculative product spaces or PSS documentation are included.
 
 See [architecture and owner-side hosting procedures](docs/architecture.md) for adding spaces, tag conventions, font conversion and manually initiated deployment.
 
@@ -146,13 +148,22 @@ See [architecture and owner-side hosting procedures](docs/architecture.md) for a
 
 Validation runs on main pushes/PRs; deployment is a separate main-only manual workflow. The agent does not push, alter remote settings, dispatch workflows or publish. Remaining manual accessibility, real zoom, assistive-technology, cross-browser/device and axe TOC follow-up requirements are not waived for hosted development.
 
-Accepted owner-review refinements retain 0.1.3: compact navigation, title metadata pills and
+The accepted v0.1.3 interface foundation provides compact navigation, title metadata pills and
 shared filter surfaces. Custom icons use a qualified local Phosphor Regular subset;
 the MIT notice is included in output. See the visual specification for provenance
 and native-icon exceptions. Hosting setup is owner-reported; live qualification is
 separate from these local checks.
 
-Next proposed objective: **v0.2.0 — Documentation Capabilities**, subject to separate
-authorization. Authoring extensions and reusable components remain proposals.
+The authorized v0.2.0 scope adds shared authoring syntax, components and templates.
+See the [living authoring catalogue](src/content/docs/phoxel/authoring/index.mdx) and
+[authoring architecture](docs/architecture.md#shared-authoring-toolbox) for supported
+syntax, component APIs, extension procedures and explicit limitations. Ten editable
+draft templates live in `templates/`; they are excluded from website output.
+Native Markdown/Starlight remains the foundation. Math uses local build-time KaTeX;
+Mermaid produces safe static SVG with no visitor renderer. Figures use local assets,
+native enlargement dialogs and native audio/video controls. Static scientific data
+scales preserve source colors and supply textual equivalents.
+
+Owner review and separate finalization remain required. No subsequent cycle is authorized.
 Knowledge graph work is deferred until after the 1.0 consolidation milestone.
 Local version finalization does not waive pre-publication verification.

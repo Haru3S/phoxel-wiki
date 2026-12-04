@@ -16,7 +16,7 @@ export interface Space {
 export const spaces: Space[] = [
   { id: 'phoxel', title: 'Phoxel', description: 'Introduction and development information for Phoxel Wiki.',
     contentRoot: 'phoxel', entry: '/phoxel/', entryFile: 'index.md', icon: 'open-book',
-    sidebar: [{ label: 'Introduction', slug: 'phoxel' }, { label: 'Development status', slug: 'development-status' }] },
+    sidebar: [{ label: 'Introduction', slug: 'phoxel' }, { label: 'Development status', slug: 'development-status' }, { label: 'Authoring reference', items: [{ autogenerate: { directory: 'phoxel/authoring' } }] }] },
 ];
 
 // The validation runner supplies only configuration and content, then removes both.

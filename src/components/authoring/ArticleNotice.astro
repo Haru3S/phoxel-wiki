@@ -1,0 +1,9 @@
+---
+import { choice, isoDate } from './validation';
+interface Props { type: 'incomplete'|'development'|'outdated'|'archived'|'spoiler'; reason?: string; date?: string }
+const {type,reason,date} = Astro.props;
+const labels={incomplete:'Incomplete article',development:'Under development',outdated:'Outdated article',archived:'Archived article',spoiler:'Spoiler warning'};
+choice(type,Object.keys(labels) as Array<keyof typeof labels>,'article notice');
+if(date)isoDate(date);
+---
+<aside class="article-notice" aria-label={labels[type]}><strong>{labels[type]}</strong>{reason && <p>{reason}</p>}{date && <p>Notice date: <time datetime={date}>{date}</time></p>}<slot /></aside>

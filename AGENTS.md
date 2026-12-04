@@ -551,6 +551,18 @@ Owner-established identity and architecture requirements:
   capabilities and maintainable configuration; avoid unnecessary per-space
   feature toggles and elaborate internal plugin management.
 - Tags are an important platform-wide discovery capability.
+- Maintain the shared authoring toolbox and living reference in the Phoxel space.
+  Prefer native Markdown/Starlight components; use typed, validated Astro components
+  by responsibility where they add value. Every supported feature needs syntax,
+  a rendered example, properties/options, accessibility guidance and explicit limits.
+  Extend AST-based parsers and positive/negative/base-path fixtures together; never
+  substitute whole-document regex rewriting for parsing. Resolve helpers through
+  the installed Astro Markdown adapter so qualification uses its actual parser.
+- Raw editable authoring templates belong outside the public content collection.
+  Keep template prompts neutral and draft-only; they do not authorize product,
+  scientific or policy claims. Repository-controlled MDX remains trusted build code,
+  not a sandbox for untrusted authors. Preserve local asset and original font/icon
+  notices, safe static diagram output and meaningful media alternatives.
 - Maintain the shared typed space registry and common tag vocabulary; new spaces
   inherit the shared toolbox. Keep search global by default and tag discovery
   independent of sidebar selection. Refer to docs/architecture.md for authoring.

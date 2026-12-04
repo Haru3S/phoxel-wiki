@@ -1,0 +1,58 @@
+/* Shared authoring roles; identity source values stay unchanged. */
+.katex { color: var(--wiki-text); }
+.katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: 0.25rem; }
+.expressive-code .ec-section summary { color: var(--wiki-text); background: var(--wiki-surface); }
+.expressive-code .ec-section { background: var(--wiki-bg); }
+.article-notice, .infobox { background: var(--wiki-surface); color: var(--wiki-text); padding: 1rem; border-radius: var(--wiki-radius); margin-block: 1rem; }
+.article-notice { border-inline-start: 3px solid var(--wiki-control); }
+.article-notice p:last-child { margin-bottom: 0; }
+.infobox { max-width: 100%; }
+.infobox dl > div, .equation dl > div { display: grid; grid-template-columns: minmax(6rem,1fr) minmax(0,2fr); gap: 1rem; padding-block: 0.375rem; }
+dt { font-weight: 600; } .infobox dd, .equation dd { margin: 0; overflow-wrap: anywhere; }
+.hatnote { padding-inline-start: 1rem; border-inline-start: 2px solid var(--wiki-border); margin-block: 1rem; }
+.article-contents li[data-depth='3'] { margin-inline-start: 1rem; }
+.article-contents li[data-depth='4'] { margin-inline-start: 2rem; }
+.author-figure { display: block; margin-block: 1rem; max-width: 100%; }
+.author-figure figure, .annotated-figure { margin: 0; }
+.author-figure img, .annotation-image img { display: block; width: 100%; height: auto; }
+.author-figure figcaption, .annotated-figure figcaption, .equation figcaption, .local-media figcaption { color: var(--wiki-text); font-size: 0.875rem; margin-block: 0.5rem; }
+.author-figure [data-enlarge] { display: inline-flex; align-items: center; min-height: 44px; }
+.author-figure dialog { background: var(--wiki-bg); color: var(--wiki-text); max-width: min(90vw,75rem); max-height: 90vh; border: 1px solid var(--wiki-control); border-radius: var(--wiki-radius); padding: 1rem; }
+.author-figure dialog img { max-height: 70vh; width: auto; max-width: 100%; object-fit: contain; margin: auto; }
+.author-figure dialog button { font: inherit; min-height: 44px; padding: 0.5rem 1rem; background: var(--wiki-surface); color: var(--wiki-text); border: 1px solid var(--wiki-control); border-radius: var(--wiki-radius); }
+.author-figure dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.image-gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(15rem,100%),1fr)); gap: 1rem; clear: both; }
+.annotation-image { position: relative; }
+.annotation-marker { position: absolute; transform: translate(-50%,-50%); border: 2px solid var(--wiki-control); border-radius: 50%; background: var(--wiki-bg); color: var(--wiki-text); min-width: 1.75rem; text-align: center; font-weight: 700; }
+.local-media audio, .local-media video { display: block; max-width: 100%; width: 100%; }
+.color-swatch { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.color-swatch > span { width: 2rem; height: 2rem; border: 2px solid var(--wiki-control); }
+.data-color-scale { display: flex; min-height: 2rem; border: 2px solid var(--wiki-control); }
+.data-color-scale > span { flex: 1; }
+.scale-table { max-width: 100%; overflow-x: auto; }
+.color-scale.vertical .data-color-scale { flex-direction: column; width: 3rem; height: 18rem; }
+.feature-status { display: inline-block; background: var(--wiki-surface); color: var(--wiki-text); padding: 0.25rem 0.5rem; border-radius: var(--wiki-radius); }
+.definition { margin-block: 1rem; } .definition dd { margin-inline-start: 1rem; }
+.keyboard-notation { white-space: normal; }
+.keyboard-notation kbd { background: var(--wiki-surface); color: var(--wiki-text); padding: 0.125rem 0.375rem; border-radius: var(--wiki-radius); }
+.technical-diagram > div { overflow-x: auto; }
+.technical-diagram svg text, .technical-diagram svg tspan { fill: var(--wiki-text) !important; font-family: var(--sl-font), sans-serif !important; }
+.technical-diagram svg { min-width: var(--diagram-width, auto); }
+.technical-diagram svg * { filter: none !important; }
+.technical-diagram svg .edgeLabel { background-color: var(--wiki-surface) !important; }
+.technical-diagram svg .edgeLabel rect { fill: var(--wiki-surface) !important; }
+mark { color: var(--wiki-text); background: var(--wiki-elevated); padding-inline: 0.125rem; }
+.spoiler-control button { font: inherit; min-height: 44px; border: 1px solid var(--wiki-control); border-radius: var(--wiki-radius); background: var(--wiki-surface); color: var(--wiki-text); padding: 0.375rem 0.75rem; }
+.author-spoiler { max-width: min(90vw,32rem); padding: 1rem; background: var(--wiki-bg); color: var(--wiki-text); border: 1px solid var(--wiki-control); border-radius: var(--wiki-radius); overflow-wrap: anywhere; }
+.author-disclosure { margin-block: 1rem; padding: 0.5rem 0.75rem; background: var(--wiki-surface); color: var(--wiki-text); border-radius: var(--wiki-radius); }
+.author-disclosure > summary { min-height: 44px; cursor: pointer; }
+:root:not([data-theme='light']) .diagram-light, :root[data-theme='light'] .diagram-dark { display: none; }
+.sl-markdown-content::after { content: ''; display: block; clear: both; }
+@media(min-width: 50rem) {
+  .align-right { float: right; width: min(45%,22rem); margin-inline-start: 1.25rem; }
+  .align-left { float: left; width: min(45%,22rem); margin-inline-end: 1.25rem; }
+}
+@media(max-width: 49.99rem) {
+  .align-left, .align-right { float: none; width: 100%; margin-inline: 0; }
+  .infobox dl > div, .equation dl > div { grid-template-columns: minmax(0,1fr); gap: 0.25rem; }
+}

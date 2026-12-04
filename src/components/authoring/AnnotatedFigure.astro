@@ -1,0 +1,10 @@
+---
+import { required, localAsset } from './validation';
+import { href } from '../../utils/urls';
+interface Props { src:string;alt:string;caption:string;width:number;height:number;markers:Array<{x:number;y:number;text:string}> }
+const {src,alt,caption,width,height,markers}=Astro.props;localAsset(src);required(alt,'Annotated image alternative');required(caption,'Annotation caption');
+if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1)throw new Error('Annotation requires image dimensions.');
+if(!Array.isArray(markers)||!markers.length||markers.length>30)throw new Error('Annotation requires 1–30 markers.');
+for(const m of markers){if(!Number.isFinite(m.x)||!Number.isFinite(m.y)||m.x<0||m.x>1||m.y<0||m.y>1)throw new Error('Marker coordinates must be normalized 0–1.');required(m.text,'Marker explanation');}
+---
+<figure class="annotated-figure"><div class="annotation-image"><img src={href(src)} alt={alt} width={width} height={height} loading="lazy" />{markers.map((m,i)=><span aria-hidden="true" class="annotation-marker" style={`left:${m.x*100}%;top:${m.y*100}%`}>{i+1}</span>)}</div><figcaption>{caption}</figcaption><ol>{markers.map(m=><li>{m.text}</li>)}</ol></figure>

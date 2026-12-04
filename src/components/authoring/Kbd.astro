@@ -1,0 +1,7 @@
+---
+import { required } from './validation';
+interface Props { keys:string[] }
+const {keys}=Astro.props;
+if(!Array.isArray(keys)||!keys.length)throw new Error('Kbd requires one or more keys.');for(const key of keys)required(key,'Key');
+---
+<span class="keyboard-notation">{keys.map((key,index)=><>{index>0&&<span> + </span>}<kbd>{key}</kbd></>)}</span>

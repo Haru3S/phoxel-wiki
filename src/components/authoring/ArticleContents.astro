@@ -1,0 +1,8 @@
+---
+import { required } from './validation';
+interface Props { label?:string }
+const {label='Article contents'}=Astro.props;
+required(label,'Article contents label');
+const headings=Astro.locals.starlightRoute.headings.filter(h=>h.depth>1);
+---
+{headings.length>0&&<aside class="article-contents" aria-label={label}><strong>{label}</strong><ul>{headings.map(h=><li data-depth={h.depth}><a href={'#'+h.slug}>{h.text}</a></li>)}</ul></aside>}

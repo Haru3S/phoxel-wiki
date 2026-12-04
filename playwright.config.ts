@@ -5,7 +5,7 @@ const port = fixtures ? 4323 : 4322;
 
 export default defineConfig({
   testDir: './tests',
-  testMatch: fixtures ? 'fixtures.spec.ts' : 'foundation.spec.ts',
+  testMatch: fixtures ? ['fixtures.spec.ts', 'authoring-fixtures.spec.ts'] : ['foundation.spec.ts', 'authoring.spec.ts'],
   fullyParallel: false,
   workers: 1,
   retries: 0,

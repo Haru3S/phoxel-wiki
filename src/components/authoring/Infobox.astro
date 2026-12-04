@@ -1,0 +1,11 @@
+---
+import { required, choice, destination } from './validation';
+import { href } from '../../utils/urls';
+interface Row { label: string; value: string; href?: string }
+interface Props { title:string; rows:Row[]; align?:'left'|'right'|'full' }
+const {title,rows,align='right'}=Astro.props;
+required(title,'Infobox title');choice(align,['left','right','full'],'alignment');
+if(!Array.isArray(rows)||!rows.length)throw new Error('Infobox requires information rows.');
+for(const row of rows){required(row.label,'Row label');required(row.value,'Row value');if(row.href)destination(row.href);}
+---
+<aside class:list={['infobox',`align-${align}`]} aria-label={title}><strong>{title}</strong><slot name="image" /><dl>{rows.map(row=><div><dt>{row.label}</dt><dd>{row.href?<a href={row.href.startsWith('/')?href(row.href):row.href}>{row.value}</a>:row.value}</dd></div>)}</dl><slot /></aside>

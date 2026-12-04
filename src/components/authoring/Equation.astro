@@ -1,0 +1,10 @@
+---
+import { renderMath } from '../../../scripts/authoring/math.mjs';
+import { required } from './validation';
+interface Props { expression:string; label:string; id?:string; variables?:Array<{symbol:string; definition:string}> }
+const {expression,label,id,variables=[]}=Astro.props;
+required(label,'Equation label');if(id&&!/^[a-z][a-z0-9-]*$/.test(id))throw new Error('Equation ID must be a lowercase identifier.');
+for(const v of variables){required(v.symbol,'Variable symbol');required(v.definition,'Variable definition');}
+const html=renderMath(expression,true);
+---
+<figure class="equation" id={id}><div set:html={html} /><figcaption>{label}</figcaption>{variables.length>0&&<dl>{variables.map(v=><div><dt>{v.symbol}</dt><dd>{v.definition}</dd></div>)}</dl>}</figure>

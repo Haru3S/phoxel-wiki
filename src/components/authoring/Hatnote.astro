@@ -1,0 +1,7 @@
+---
+import { required } from './validation';
+interface Props { label?:string }
+const {label='Related information'}=Astro.props;
+required(label,'Hatnote label');
+---
+<aside class="hatnote" aria-label={label}><slot /></aside>

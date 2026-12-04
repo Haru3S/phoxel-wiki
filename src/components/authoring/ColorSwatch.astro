@@ -1,0 +1,6 @@
+---
+import { required } from './validation';
+interface Props { color:string; label:string }
+const {color,label}=Astro.props;required(label,'Swatch label');if(!/^#(?:[a-f0-9]{3}|[a-f0-9]{6})$/i.test(color))throw new Error('Swatch requires a hexadecimal color.');
+---
+<span class="color-swatch"><span aria-hidden="true" style={`background-color:${color}`} />{label} <code>{color}</code></span>

@@ -1,0 +1,9 @@
+---
+import { renderDiagram } from '../../../scripts/authoring/diagrams.mjs';
+import { required } from './validation';
+interface Props { id:string; source:string; title:string; description:string }
+const {id,source,title,description}=Astro.props;required(title,'Diagram title');required(description,'Diagram textual equivalent');if(!/^[a-z][a-z0-9-]*$/.test(id))throw new Error('Diagram requires a unique lowercase ID.');
+const light=await renderDiagram(source,'light',id),dark=await renderDiagram(source,'dark',id);
+const width=(svg:string)=>Number(svg.match(/viewBox="[^" ]+ [^" ]+ ([^" ]+)/)?.[1]??640);
+---
+<figure class="technical-diagram" id={id}><div role="img" aria-label={description} tabindex="0" data-pagefind-ignore="all" class="diagram-light" style={`--diagram-width:${width(light)}px`} set:html={light} /><div role="img" aria-label={description} tabindex="0" data-pagefind-ignore="all" class="diagram-dark" style={`--diagram-width:${width(dark)}px`} set:html={dark} /><figcaption>{title}</figcaption><p>{description}</p><details><summary>Diagram source</summary><pre><code>{source}</code></pre></details><slot /></figure>

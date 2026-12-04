@@ -1,0 +1,6 @@
+---
+import { choice } from './validation';
+interface Props { status:'available'|'experimental'|'planned'|'deprecated'|'historical'; label?:string }
+const {status,label}=Astro.props;choice(status,['available','experimental','planned','deprecated','historical'],'feature status');
+---
+<span class="feature-status"><strong>{status[0].toUpperCase()+status.slice(1)}</strong>{label&&<>: {label}</>}</span>

@@ -1,0 +1,28 @@
+---
+title: Temporary guide
+tags: [configuration]
+notices:
+  - type: incomplete
+    reason: Temporary fixture only.
+  - type: development
+    date: '2026-01-01'
+---
+
+import { Equation, Figure, Infobox, ColorScale, Timeline, Spoiler, Disclosure, Hatnote, Definition, Kbd, FeatureStatus } from '@authoring';
+
+## Example
+
+Architecture validation sample. [Status](/development-status/).
+[[Authoring reference|Shared toolbox]] and [[Temporary entry#Shared Markdown toolbox]].
+
+<Hatnote>Cross-space [[phoxel/Authoring reference]].</Hatnote>
+<Infobox title="Neutral sample" align="right" rows={[{label:'Purpose',value:'Shared component fixture.'}]} />
+<Figure src="/media/example-a.svg" alt="A square labeled Sample A." width={640} height={360} align="left" caption="Floating sample returns to normal flow." />
+<Equation expression={String.raw`\frac{a+b}{2}`} label="Neutral arithmetic" />
+<Spoiler id="fixture-spoiler" text="Neutral fixture content." />
+<Disclosure summary="Fixture details">==Rich MDX text== and ++underlining++.</Disclosure>
+<Timeline events={[{date:'2026-01-01',title:'Example event'}]} />
+<Definition term="Fixture">Temporary qualification content.</Definition>
+<Kbd keys={['Ctrl','K']} />
+<FeatureStatus status="experimental" />
+<ColorScale title="Vertical fixture scale" units="example units" orientation="vertical" stops={[{value:0,label:'Low',color:'#112233'},{value:1,label:'High',color:'#EECC88'}]} />

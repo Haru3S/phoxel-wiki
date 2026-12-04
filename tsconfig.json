@@ -1,5 +1,19 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "docs/reports", ".cache"]
+  "include": [
+    ".astro/types.d.ts",
+    "**/*"
+  ],
+  "exclude": [
+    "dist",
+    "docs/reports",
+    ".cache"
+  ],
+  "compilerOptions": {
+    "paths": {
+      "@authoring": [
+        "./src/components/authoring/index.ts"
+      ]
+    }
+  }
 }

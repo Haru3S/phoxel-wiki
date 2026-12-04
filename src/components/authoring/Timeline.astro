@@ -1,0 +1,9 @@
+---
+import { required, isoDate } from './validation';
+interface Props { title?:string; events:Array<{date:string; title:string; description?:string}> }
+const {title='Timeline',events}=Astro.props;
+if(!Array.isArray(events)||!events.length)throw new Error('Timeline requires events.');
+required(title,'Timeline title');
+for(let i=0;i<events.length;i++){const e=events[i];isoDate(e.date);required(e.title,'Event title');if(e.description!==undefined)required(e.description,'Event description');if(i&&e.date<events[i-1].date)throw new Error('Timeline events must be chronological.');}
+---
+<section aria-label={title} class="timeline"><ol>{events.map(e=><li><time datetime={e.date}>{e.date}</time> <strong>{e.title}</strong>{e.description&&<p>{e.description}</p>}</li>)}</ol><slot /></section>

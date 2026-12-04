@@ -1,0 +1,94 @@
+---
+title: Media
+description: Accessible local figures, annotations, comparisons and time-based media.
+tags: [authoring]
+sidebar:
+  order: 4
+---
+
+import { Figure, Gallery, AnnotatedFigure, ImageComparison, LocalMedia } from '@authoring';
+
+All examples are repository-authored neutral illustrations. They do not depict a
+Phoxel product or scientific result. Assets are local; no external media service,
+autoplay or third-party embed is used.
+
+## Figures and enlargement
+
+```mdx
+import { Figure } from '@authoring';
+<Figure src="/media/example-a.svg" alt="A square beside Sample A."
+  width={640} height={360} caption="Neutral illustration." enlarge />
+```
+
+<Figure src="/media/example-a.svg" alt="A neutral square beside the label Sample A." width={640} height={360} caption="Neutral illustration. Use Enlarge image to inspect it in a native dialog." enlarge />
+
+Required properties: `src`, `alt`, positive integer intrinsic `width`/`height` (up to
+10000px). Supported local formats: PNG, JPEG, WebP, AVIF, GIF, SVG. Optional
+`caption`, `align` (`center` default, `left`, `right`, `full`), `enlarge` (false default),
+and `decorative` (false default). Decorative images require `alt=""` and cannot
+offer enlargement. Width/height must describe the actual asset ratio. Describe
+meaning rather than repeating the caption. Center/full use available content width;
+left/right wrap at wide layouts and return to normal flow below 50rem. Use an
+appropriately sized source rather than transferring an unnecessarily large image.
+
+The enlargement link remains an image link without JavaScript. With JavaScript it
+opens a native modal dialog: Close image or Escape dismisses it and focus returns
+to the opener. No motion is introduced. Avoid essential instructions available only
+in an enlarged image. Direct manual and assistive-technology qualification remains required.
+
+## Gallery and comparison
+
+<Gallery label="Two illustrative shapes" images={[{src:'/media/example-a.svg',alt:'A square labeled Sample A.',caption:'Square example.',width:640,height:360},{src:'/media/example-b.svg',alt:'A circle labeled Sample B.',caption:'Circle example.',width:640,height:360}]} />
+
+```mdx
+<Gallery label="Illustrative shapes" images={[
+  { src: '/media/example-a.svg', alt: 'A square.', width: 640, height: 360,
+    caption: 'Optional caption.', enlarge: true }
+]} />
+```
+
+`Gallery` requires a nonempty `label` and at least one Figure-compatible image
+record. It uses a responsive grid. Individual caption/enlargement are optional.
+
+<ImageComparison label="Static shape comparison" images={[{src:'/media/example-a.svg',alt:'Square example.',caption:'Sample A uses a square.',width:640,height:360},{src:'/media/example-b.svg',alt:'Circle example.',caption:'Sample B uses a circle.',width:640,height:360}]} />
+
+`ImageComparison` uses the same image records, requires captions and at least two
+images, and has no slider. Explain the comparison in prose and labels. Do not rely
+on position or color alone. Both components require a nonempty accessible label.
+
+## Annotated figures
+
+<AnnotatedFigure src="/media/example-a.svg" alt="A square beside Sample A." caption="Numbered annotations with equivalent explanations." width={640} height={360} markers={[{x:0.22,y:0.5,text:'The square is the example subject.'},{x:0.64,y:0.5,text:'The label identifies Sample A.'}]} />
+
+```mdx
+<AnnotatedFigure src="/media/example-a.svg" alt="A square beside Sample A."
+  caption="Example annotation." width={640} height={360}
+  markers={[{ x: 0.22, y: 0.5, text: 'Explanation of this location.' }]} />
+```
+
+`src`, `alt`, `caption`, positive intrinsic dimensions and 1–30 `markers` are
+required. Coordinates are finite numbers from 0 to 1 measured from the top left.
+Marker numbers are decorative; the ordered explanations provide the same meaning
+in reading order. Source images remain unmodified. Keep markers clear of important
+content and review their positions at narrow widths.
+
+## Local audio and video
+
+<LocalMedia kind="audio" src="/media/silent-example.wav" title="One second of silence" transcript="This demonstration contains one second of silence and no speech or other sounds." />
+
+<LocalMedia kind="video" src="/media/silent-example.webm" title="Static neutral sample video" captions="/media/silent-example.vtt" transcript="A static Sandstone-colored frame reads: Static sample — no audio. There is no motion or audio." />
+
+```mdx
+<LocalMedia kind="video" src="/media/silent-example.webm"
+  title="Descriptive title" captions="/media/silent-example.vtt" language="en"
+  transcript="Complete speech, sounds and relevant visual description." />
+```
+
+Required: `kind` (`audio`/`video`), local `src`, `title`, nonempty `transcript`.
+Video additionally requires a local `.vtt` `captions` track; `language` defaults
+to `en`. Audio accepts WAV/MP3/OGG/M4A, video WebM/MP4/OGV; actual codec support
+depends on the browser. Native controls use `preload="metadata"` and no autoplay.
+Provide complete captions, a transcript and a visual/audio description as appropriate;
+property validation cannot establish their accuracy or sufficiency. A VTT file is
+not proof of accessible media. Test the actual source codecs and caption timing.
+Remote URLs, parent traversal, nonexistent assets and unsupported types fail.

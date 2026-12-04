@@ -2,8 +2,8 @@ import { expect, type Page } from '@playwright/test';
 
 // Inspect rendered text nodes against composited ancestor backgrounds, including
 // pseudo-element line highlights. This complements axe and manual visual review.
-export async function checkReadingContrast(page: Page, reading = true) {
-  const samples = await page.locator(reading ? 'main' : 'dialog[open], body:not(:has(dialog[open]))').evaluate((main, reading) => {
+export async function checkReadingContrast(page: Page, reading = true, visualMath = false) {
+  const samples = await page.locator(reading ? 'main' : 'dialog[open], body:not(:has(dialog[open]))').evaluate((main, {reading, visualMath}) => {
     type Color = [number, number, number, number];
     function color(value: string): Color {
       const values = value.match(/[\d.]+/g)?.map(Number);
@@ -48,7 +48,8 @@ export async function checkReadingContrast(page: Page, reading = true) {
       const element = node.parentElement;
       if (!element || !node.textContent?.trim()) continue;
       if (reading && !element.closest('.sl-markdown-content, h1, .article-tags')) continue;
-      if (element.closest('[aria-hidden="true"], .sr-only, script, style') || (reading && element.closest('button'))) continue;
+      if (element.closest('.sr-only, script, style') || (reading && element.closest('button'))) continue;
+      if (element.closest('[aria-hidden="true"]') && !(visualMath && element.closest('.katex-html'))) continue;
       const style = getComputedStyle(element);
       if (style.visibility !== 'visible' || style.display === 'none' || !element.getClientRects().length) continue;
       const bg = background(element);
@@ -65,7 +66,7 @@ export async function checkReadingContrast(page: Page, reading = true) {
       results.push({ text: node.textContent.trim().slice(0, 70), tag: element.tagName, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), minimum: reading ? (large ? 4.5 : 7) : (large ? 3 : 4.5), foreground: style.color, background: bg });
     }
     return results;
-  }, reading);
+  }, {reading, visualMath});
   expect(samples.length, 'Rendered content was actually inspected').toBeGreaterThan(reading ? 5 : 0);
   const failures = samples.filter((sample) => sample.ratio + 0.001 < sample.minimum);
   expect(failures, JSON.stringify(failures, null, 2)).toEqual([]);

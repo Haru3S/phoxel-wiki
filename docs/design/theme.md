@@ -1,6 +1,6 @@
 # Phoxel Wiki visual system
 
-Development version: 0.1.3 Documentation Architecture & Hosting, accepted and finalized by the owner.
+Development version: 0.2.0 Documentation Capabilities, implemented and locally validated, awaiting owner review. The 0.1.3 visual foundation remains accepted.
 
 ## Original Neon Dusk palette
 
@@ -188,3 +188,55 @@ Owner acceptance includes the interface refinements. Obsidian-inspired conventio
 Phosphor custom icons and appropriate native framework components remain persistent
 direction. Finalization is local and does not establish formal WCAG conformance or
 waive hosted, manual, assistive-technology, browser/device and real-zoom verification.
+
+## Shared authoring presentation
+
+v0.2.0 retains the original Neon Dusk table, Tangerine signature, Sandstone/Night,
+Inter/Adwaita Mono assets and Phosphor conventions. `authoring.css` uses shared
+background/surface/text/control roles for notices, infoboxes, definitions, disclosure,
+spoilers, figure captions and dialogs. Normal reading remains 7:1, WCAG large text
+4.5:1, interface 4.5:1/3:1 and essential non-text 3:1; the 9:1 Expressive Code syntax
+target is unchanged. No new semantic alert palette is introduced: GitHub/compatible
+Obsidian alerts map to the same native Note/Tip/Caution/Danger families. Important
+uses Note with its own label; Warning uses Caution with its own label.
+
+Figures preserve aspect ratios and provide captions/alternatives. Left/right wraps
+return to normal flow below 50rem; infobox/equation definition rows also stack.
+Native image dialogs retain Escape/Close and opener focus restoration, with no
+animation. Spoiler controls use native popovers, meaningful labels and Escape;
+concealment has no confidentiality meaning. Gallery/comparison layouts reflow;
+annotation numbers have ordered textual explanations. Native audio/video controls,
+local captions and transcript/visual descriptions remain author responsibilities.
+
+KaTeX 0.19.1 adds a dedicated mathematical font exception, not a replacement body
+typeface. Its 20 original WOFF2 fonts total 259792 bytes; individual faces load on
+demand. Font hashes are in `scripts/authoring/katex-assets.json`. The package code
+is MIT; its original family copyright/Reserved Font Name notices and full OFL 1.1
+are retained separately in `public/fonts/katex/LICENSE.txt`. No font is converted,
+subset or globally installed. The 22799-byte local stylesheet preserves upstream
+rules except local WOFF2 source declarations; the validator checks exact generation
+and original font bytes. Long display equations scroll locally. HTML+MathML provides
+mathematical representation; actual assistive-technology qualification is outstanding.
+
+Mermaid diagrams are static, plain SVG with two appearance-specific solid palettes
+derived from existing roles: Sandstone #F6F0E5/#EDE4D5/#29231D/#843600 and Night
+#17121F/#282036/#FFF0F2/#FFAA70. Text uses Inter, fills use readable surfaces and
+lines/boundaries use the control role. Odd/even entity-attribute rows use the same
+qualified surface rather than upstream white. Wide diagrams retain readable text
+with a local scroll region and visible prose equivalents/source. SVG labels receive
+separate actual-fill reading-contrast checks because their equivalent graphics
+are hidden from assistive technology. Renderer/browser/hosted limits remain separate.
+
+Scientific imagery and ColorScale data colors preserve source meaning independently
+of interface accents. A continuous **data** scale can use an explicit gradient;
+chrome, controls and reading backgrounds remain solid. Discrete scales retain
+individual source colors. Values, units, meanings, missing categories and hex colors
+are readable outside the swatches. This exception cannot justify gradient UI or
+text over unqualified data colors. Swatches/annotations never communicate meaning
+only through color.
+
+Native Starlight cards, tabs, steps, file trees and asides remain native. Matched
+Expressive Code 0.44.4 extensions add optional numbering and native collapsible
+sections; numbering defaults off. Original Expressive Code and GitHub Octicons MIT
+notices are under `public/notices/`. Native framework icon exceptions remain;
+no new custom Phosphor assets or dependencies were needed.

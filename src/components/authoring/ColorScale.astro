@@ -1,0 +1,15 @@
+---
+import { required,choice } from './validation';
+interface Props { title:string; units:string; mode?:'discrete'|'continuous'; orientation?:'horizontal'|'vertical'; stops:Array<{value:number;label:string;color:string}>; missing?:Array<{label:string;color:string}> }
+const {title,units,mode='discrete',orientation='horizontal',stops,missing=[]}=Astro.props;required(title,'Scale title');required(units,'Scale units');choice(mode,['discrete','continuous'],'scale mode');choice(orientation,['horizontal','vertical'],'scale orientation');
+if(!Array.isArray(stops)||stops.length<2)throw new Error('Scale requires at least two stops.');
+for(let i=0;i<stops.length;i++){const s=stops[i];required(s.label,'Stop label');if(!Number.isFinite(s.value)||(i&&s.value<=stops[i-1].value)||!/^#[a-f0-9]{6}$/i.test(s.color))throw new Error('Scale stops require ascending finite values and six-digit hexadecimal colors.');}
+for(const m of missing){required(m.label,'Missing category');if(!/^#[a-f0-9]{6}$/i.test(m.color))throw new Error('Invalid missing-category color.');}
+const min=stops[0].value,max=stops.at(-1)!.value;
+const gradient=`linear-gradient(${orientation==='horizontal'?'to right':'to bottom'},${stops.map(s=>`${s.color} ${(s.value-min)/(max-min)*100}%`).join(',')})`;
+---
+<figure class:list={['color-scale',orientation]}><figcaption>{title} ({units}) — {mode}</figcaption>
+<div aria-hidden="true" class="data-color-scale" style={mode==='continuous'?`background-image:${gradient}`:undefined}>{mode==='discrete'&&stops.map(s=><span style={`background-color:${s.color}`} />)}</div>
+<div class="scale-table" tabindex="0" role="region" aria-label={`${title}: scale values`}><table><caption>Scale values and source colors</caption><thead><tr><th>Value ({units})</th><th>Meaning</th><th>Color</th></tr></thead><tbody>{stops.map(s=><tr><td>{s.value}</td><td>{s.label}</td><td><code>{s.color}</code></td></tr>)}</tbody></table></div>
+{missing.length>0&&<ul aria-label="Unavailable data categories">{missing.map(m=><li>{m.label}: <code>{m.color}</code></li>)}</ul>}
+<slot /></figure>

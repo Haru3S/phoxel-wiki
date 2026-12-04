@@ -26,8 +26,8 @@ try {
   }
   const space = { id: 'temporary', title: 'Temporary validation', description: 'Architecture validation sample', contentRoot: 'temporary-space', entry: '/temporary-space/', entryFile: 'index.md', icon: 'open-book', sidebar: [ { label: 'Temporary entry', slug: 'temporary-space' }, { label: 'Guides', items: [{ autogenerate: { directory: 'temporary-space/guides' } }] } ] };
   for (const [path, text] of [
-    ['src/content/docs/temporary-space/index.md', '---\ntitle: Temporary entry\ntags: [" Overview ", overview, CONFIGURATION]\n---\n\nArchitecture validation sample. [Guide](/temporary-space/guides/sample/#example).'],
-    ['src/content/docs/temporary-space/guides/sample.md', '---\ntitle: Temporary guide\ntags: [configuration]\n---\n\n## Example\n\nArchitecture validation sample. [Status](/development-status/).'],
+    ['src/content/docs/temporary-space/index.md', await readFile(new URL('tests/fixtures/authoring.md', root), 'utf8')],
+    ['src/content/docs/temporary-space/guides/sample.mdx', await readFile(new URL('tests/fixtures/authoring.mdx', root), 'utf8')],
     ['src/config/fixture-spaces.json', JSON.stringify([space])],
   ]) {
     const url = new URL(path, root); await writeFile(url, text, { flag: 'wx' }); created.push(url);
@@ -53,7 +53,31 @@ try {
     evidence.push({ check: link, rejected: true });
   }
   await unlink(broken); created.splice(created.indexOf(broken), 1);
-  await writeFile(new URL(`docs/reports/v0.1.3-negative-${process.env.PHOXEL_PRODUCTION === '1' ? 'project' : 'root'}.json`, root), JSON.stringify(evidence, null, 2));
+  const invalidAuthoring = new URL('src/content/docs/foundation-validation-authoring.mdx', root);
+  await writeFile(invalidAuthoring, '', { flag: 'wx' }); created.push(invalidAuthoring);
+  const excludedAuthoring = new URL('src/content/docs/foundation-validation-unpublished.md', root);
+  await writeFile(excludedAuthoring, '---\ntitle: Unpublished authoring example\ndraft: true\n---\nPrivate fixture.', { flag: 'wx' }); created.push(excludedAuthoring);
+  for (const [body, expected, title='Invalid authoring fixture'] of [
+    ['[[No such authoring article]]', /Unresolved wikilink/],
+    ['[[Authoring reference]]', /Ambiguous wikilink/, 'Authoring reference'],
+    ['[[Unpublished authoring example]]', /Unresolved wikilink/],
+    ['[[docs/agents/context]]', /Unresolved wikilink/],
+    ['[[Authoring reference#Renamed heading]]', /wikilink heading/],
+    ['![[Authoring reference#Mathematics]]', /transclusion is deferred/],
+    ['$\\href{https:\/\/example.com}{unsafe}$', /unsupported|forbidden/i],
+    ['> [!NOTE]- Not qualified\n> Body', /Collapsible Obsidian/],
+    ['import { Figure } from "@authoring";\n\n<Figure src="/media/example-a.svg" alt="" width={640} height={360} />', /Image alternative/],
+    ['import { ColorScale } from "@authoring";\n\n<ColorScale title="Bad" units="example" stops={[{value:2,label:"A",color:"#112233"},{value:1,label:"B",color:"#445566"}]} />', /ascending finite/],
+  ]) {
+    await writeFile(invalidAuthoring, `---\ntitle: ${title}\n---\n\n${body}\n`);
+    const result = spawnSync(process.execPath, [fileURLToPath(new URL('./astro.mjs', import.meta.url)), 'build'], { cwd: fileURLToPath(root), encoding: 'utf8', env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' } });
+    assert.notEqual(result.status, 0, 'Invalid authoring unexpectedly accepted');
+    assert.match(result.stdout + result.stderr, expected);
+    evidence.push({ check: String(expected), rejected: true });
+  }
+  await unlink(invalidAuthoring); created.splice(created.indexOf(invalidAuthoring), 1);
+  await unlink(excludedAuthoring); created.splice(created.indexOf(excludedAuthoring), 1);
+  await writeFile(new URL(`docs/reports/v0.2.0-negative-${process.env.PHOXEL_PRODUCTION === '1' ? 'project' : 'root'}.json`, root), JSON.stringify(evidence, null, 2));
   for (const [source, target] of files) {
     const destination = new URL(`src/content/docs/${target}`, root);
     // Never overwrite an existing owner's page, including after interrupted work.

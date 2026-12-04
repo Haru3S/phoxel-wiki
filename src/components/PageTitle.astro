@@ -1,5 +1,6 @@
 ---
 import Default from '@astrojs/starlight/components/PageTitle.astro';
+import ArticleNotice from './authoring/ArticleNotice.astro';
 import { articles } from '../utils/discovery';
 import { href } from '../utils/urls';
 const article = (await articles()).find(a => a.id === Astro.locals.starlightRoute.entry.id);
@@ -8,3 +9,4 @@ const article = (await articles()).find(a => a.id === Astro.locals.starlightRout
 {article && article.tags.length > 0 && <nav aria-label="Article tags" class="article-tags" data-pagefind-ignore>
   {article.tags.map(tag => <a class="metadata-pill" href={href(`/tags/${tag}/`)}>#{tag}</a>)}
 </nav>}
+{Astro.locals.starlightRoute.entry.data.notices?.map(notice=><ArticleNotice {...notice} />)}
