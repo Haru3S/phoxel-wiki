@@ -4,7 +4,10 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../dist/', import.meta.url);
-const rootFiles = new Set(['index.html', 'development-status/index.html', '404.html', 'favicon.svg']);
+const rootFiles = new Set(['index.html', 'development-status/index.html', '404.html', 'favicon.svg',
+  ...['InterVariable.woff2', 'InterVariable-Italic.woff2', 'LICENSE.txt'].map(f => `fonts/inter/${f}`),
+  ...['AdwaitaMono-Regular.ttf', 'AdwaitaMono-Italic.ttf', 'AdwaitaMono-Bold.ttf', 'AdwaitaMono-BoldItalic.ttf', 'LICENSE.txt'].map(f => `fonts/adwaita-mono/${f}`),
+]);
 const forbiddenPaths = /(^|\/)(?:AGENTS\.md|docs|\.git|\.env(?:\..*)?|node_modules|tests|scripts|foundation-validation[^/]*)(?:\/|$)/i;
 const forbiddenText = [
   'Pre-Development Research', 'Agent Context', 'Project Identity',

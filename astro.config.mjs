@@ -11,7 +11,7 @@ export default defineConfig({
       defaultLocale: 'root',
       locales: { root: { label: 'English', lang: 'en-US' } },
       favicon: '/favicon.svg',
-      customCss: ['./src/styles/tokens.css', './src/styles/theme.css', './src/styles/accessibility.css'],
+      customCss: ['./src/styles/tokens.css', './src/styles/theme.css', './src/styles/accessibility.css', './src/styles/interface.css'],
       components: { Search: './src/components/Search.astro' },
       sidebar: [
         { label: 'Introduction', slug: '' },

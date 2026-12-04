@@ -4,8 +4,8 @@ Phoxel Wiki is being developed as the unified documentation platform for the
 Phoxel ecosystem. It is an independent documentation project maintained by
 Phoxel.
 
-The current development version is **0.1.1 — Visual Foundation**, accepted and finalized by the owner. The v0.1.0 foundation was accepted and finalized. Direct manual
-accessibility, assistive-technology, cross-browser, and physical-device checks
+The current development version is **0.1.2 - Interface Foundation**, pending owner review.
+v0.1.1 was accepted and finalized. Direct manual accessibility, assistive-technology, cross-browser, and physical-device checks
 remain explicit pre-publication requirements. Version finalization does not
 constitute public release or authorization to publish.
 
@@ -25,7 +25,7 @@ remain ignored and confidential material must not be committed.
 
 Sandstone (light) and Night (dark) use the shared Neon Dusk source palette and
 exact Tangerine #FF7800 signature. See [the visual specification](docs/design/theme.md)
-for semantic roles, accessible derivatives, native Starlight mappings, and upkeep.
+for semantic roles, locally hosted Inter/Adwaita Mono, font licenses/provenance, native Starlight mappings, layout decisions and upkeep.
 
 ## Runtime and installation
 

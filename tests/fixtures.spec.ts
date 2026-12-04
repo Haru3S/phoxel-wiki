@@ -1,3 +1,4 @@
+import { checkTypography } from './typography';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { checkReadingContrast } from './reading-contrast';
@@ -11,8 +12,10 @@ for (const theme of ['light', 'dark'] as const) {
     await testInfo.attach('axe-manual-review', { body: JSON.stringify(results.incomplete, null, 2), contentType: 'application/json' });
     await testInfo.attach('reading-contrast', { body: JSON.stringify(await checkReadingContrast(page)), contentType: 'application/json' });
     await checkReadingContrast(page, false);
+    await checkTypography(page);
     expect(await page.locator('.expressive-code .header').evaluateAll((elements) => elements.every((e) => getComputedStyle(e).backgroundImage === 'none'))).toBeTruthy();
-    await page.screenshot({ path: `docs/reports/v0.1.1-${theme}-reading-fixture.png`, fullPage: true });
+    await page.screenshot({ path: `docs/reports/v0.1.2-${theme}-reading-fixture.png`, fullPage: true });
+    await page.locator('.expressive-code').screenshot({ path: `docs/reports/v0.1.2-${theme}-code-typography.png` });
     for (const state of ['hover', 'focus']) {
       const link = page.locator('main a').filter({ hasText: 'inline hyperlink' });
       if (state === 'hover') await link.hover(); else await link.focus();
