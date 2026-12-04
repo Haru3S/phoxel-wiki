@@ -1,0 +1,41 @@
+# Dependencies and local package caches
+node_modules/
+/.npm/
+/.pnpm-store/
+
+# Astro output and development caches
+/.astro/
+/dist/
+/.cache/
+
+# Local validation output
+/coverage/
+/playwright-report/
+/test-results/
+
+# Credentials and local environment configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+
+# Machine-specific editor and operating system files
+/.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary engineering documentation
+/docs/reports/
