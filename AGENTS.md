@@ -1109,6 +1109,13 @@ without authorization.
 
 ## 23. Versioning
 
+Owner-established versioning convention:
+
+- Use major.minor.patch format, with owner-controlled increments.
+- Major versions consolidate preceding development versions into a cohesive baseline.
+- Minor versions introduce substantial capabilities; patch versions provide refinements and fixes.
+- Major milestones do not imply public release, breaking changes or architectural rewrites.
+
 Phoxel Wiki maintains its own development version independently
 of other Phoxel projects.
 

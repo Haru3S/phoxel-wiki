@@ -1,6 +1,6 @@
 # Documentation architecture and development hosting
 
-Version 0.1.3 implementation; pending owner review. Hosted development is not an official launch.
+Version 0.1.3 implementation and interface refinements accepted and finalized by the owner. Hosted development is not an official launch.
 
 ## Shared spaces
 
@@ -96,9 +96,18 @@ provenance, redistribution notice and deliberate native-icon exceptions.
 The owner reports completing hosting setup. This does not independently establish
 live qualification: local workflows remain manual/main-only for deployment, and
 the agent neither changes remote settings nor dispatches deployments. Verify the
-deployed revision and outstanding requirements separately. No finalization or launch
-authorization is implied by these refinements.
+deployed revision and outstanding requirements separately. Owner acceptance and
+local finalization do not imply launch authorization or full hosted qualification.
 
 A read-only HTTPS request on December 4, 2026 returned 200 and the development
 notice at the expected URL. This verifies limited availability only; it does not
 identify or qualify the deployed source revision or complete live hosting checks.
+
+## Subsequent development proposals
+
+The next proposed minor version is v0.2.0 — Documentation Capabilities: retain the
+authoring-extension research and reusable component proposals. All spaces continue
+to inherit shared capabilities; PSS remains independently documented. Knowledge
+graph development is deferred until after the 1.0 consolidation milestone. D3,
+PixiJS, Obsidian and Quartz remain future research references only. No graph
+dependencies or infrastructure are authorized by this roadmap.

@@ -2,8 +2,8 @@
 
 ## Project State
 
-- December 4, 2026: **0.1.3 - Documentation Architecture & Hosting implemented and locally qualified; pending owner review. Not accepted or finalized.** Authorized from finalized v0.1.2 boundary c253258c9c36e2108e9489424c862328fe3813ea. No publication authorization.
-- Current implementation boundary: ee2a09856a23aec5e531befd5f702e0c5c32b144 (fix(interface): refine navigation and tag controls), including the qualified Phosphor foundation. Pending owner review; no finalization authorization.
+- December 4, 2026: **0.1.3 - Documentation Architecture & Hosting accepted and finalized by the owner, including interface refinements. Local qualification only; outstanding pre-publication requirements remain.** Authorized from finalized v0.1.2 boundary c253258c9c36e2108e9489424c862328fe3813ea. No publication authorization.
+- Accepted implementation boundary: 278dfe8a6540e3fca611b770efc1198ee8af67dc. Owner explicitly authorized local v0.1.3 finalization; no publication authorization.
 - Main tracks origin/main. Intake was clean; preserve owner changes and inspect actual Git state each session. Local Conventional Commits within scope are authorized; remote pushes remain exclusively owner-controlled.
 - Reports/screenshots/cache are ignored. This context, docs/architecture.md and docs/design/theme.md are tracked public development records and excluded from website/search output.
 
@@ -43,24 +43,24 @@
 
 ## Current Goals
 
-- Authorized implementation/qualification is complete; stop for owner review. Do not finalize 0.1.3, push, tag, deploy, publish, alter remote settings or begin 0.1.4.
+- v0.1.3 is accepted and finalized locally; stop. Do not push, tag, deploy, publish, alter remote settings or begin v0.2.0.
 
 ## Next Goals
 
 Owner roadmap only; no implementation authorization:
 
-- v0.1.4 Documentation Capabilities: approved Markdown extensions/Starlight plugins, shared reusable components and extended authoring/discovery. Prefer native components. Prior conditional research considered kbd, image zoom for actual images, GitHub alerts for real migrations, math/KaTeX, build-time Mermaid and matched Expressive Code extensions; none installed in this cycle. Defer speculative changelogs/versioning/raw-text/llms exports/page-actions/fullview. Exact starlight-copy-button lookup returned registry 404; native code copy already exists.
+- v0.2.0 — Documentation Capabilities (next proposed minor version): approved Markdown extensions/Starlight plugins, shared reusable components and extended authoring/discovery. Prefer native components. Prior conditional research considered kbd, image zoom for actual images, GitHub alerts for real migrations, math/KaTeX, build-time Mermaid and matched Expressive Code extensions; none installed in this cycle. Defer speculative changelogs/versioning/raw-text/llms exports/page-actions/fullview. Exact starlight-copy-button lookup returned registry 404; native code copy already exists.
 - Documentation writing/migration, remaining publication verification, owner-authorized hosted development qualification and eventual separately approved official launch. PSS remains excluded.
 
 ## Pending Owner Decisions
 
-- Review/accept the v0.1.3 implementation; finalization requires separate explicit authorization.
+- v0.1.3 acceptance/finalization authorized and complete; future development requires separate authorization.
 - Owner controls pushing approved commits, remote environment/Pages setup, deployment dispatch and eventual launch. Resolve remaining verification requirements before publication; technical acceptance is not a waiver.
 - Future plugins/cycles/content require their own authorization and qualification.
 
 ## Validation State
 
-Current owner-review refinement qualification and remaining limitations are summarized below. The earlier architecture-stage evidence remains in its ignored report.
+Finalization rerun on December 4: both npm.cmd run validate and npm.cmd run validate:production exited 0. Each passed nine production tests, four fixture tests and seven specific negative cases, with zero skipped/unexpected/flaky results. Diagnostics: 33 files, zero errors/warnings/hints. Final production restoration: seven pages, 48 files, 117 rendered references; all owned fixtures/config removed. Coverage/thresholds unchanged. Logs: docs/reports/v0.1.3-finalization-{root,project}.log. Phosphor hashes/notices, fonts and original palette verified intact; all limitations above remain.
 
 ## Relevant References
 
@@ -71,11 +71,28 @@ Current owner-review refinement qualification and remaining limitations are summ
 
 ## Owner-review interface refinements (December 4, 2026)
 
-- Owner requested visual refinements before finalization; retain 0.1.3 and stop for review. Obsidian-inspired compact controls, soft surfaces and lightweight metadata are approved direction, without copying branding/CSS/layout. Phosphor is the persistent preferred custom icon library, Regular default. Native-icon exceptions and exact asset provenance are in theme.md.
+- Owner accepted the implementation and refinements and authorized finalization at 0.1.3. Obsidian-inspired compact controls, soft surfaces and lightweight metadata are approved direction, without copying branding/CSS/layout. Phosphor is the persistent preferred custom icon library, Regular default. Native-icon exceptions and exact asset provenance are in theme.md.
 - Six unmodified official @phosphor-icons/core 2.1.1 SVGs (2,643 bytes) are bundled inline through Icon.astro; no dependency/client renderer/CDN/webfont. Source SHA-512 and per-file SHA-256 are in src/icons/phosphor/provenance.json; exact SVG grammar/file/hash checks in scripts/validate-icons.mjs. Original MIT notice is public/icons/phosphor/LICENSE.txt and the exact output allowlist includes only that new notice.
 - Native details selector is a labeled 44px control with Books/CaretUpDown and current-space Check; registry, mobile drawer and independent navigation remain. Sidebar active rows use elevated/primary roles and a narrow accent. Secondary Wiki resources use icon navigation rows. Supported PageTitle wrapper places 13px hashtag metadata links after native h1, with >=24px targets and 7:1 reading checks. Pagefind metadata remains in MarkdownContent. Tags/search architecture and exclusions unchanged; selectable filters retain native checkbox semantics, AND behavior and non-color selected checks. Shared tokens define surfaces, spacing and focus.
 - Final npm.cmd run validate and npm.cmd run validate:production exited 0: nine production tests, four fixture tests and seven specific negative cases per mode, no skipped/unexpected/flaky tests. Final root rerun after spacing/screenshot refinements also exited 0; 33 diagnostic files, zero errors/warnings/hints. Restored production-base dist: seven pages, 48 files, 117 rendered references. All owned temporary content/config removed. Source palette, fonts, notices, dependency lock and workflows unchanged.
 - Rendered normal reading minima including metadata: 7.2256:1 Sandstone / 8.9591:1 Night; fixtures retain 60 samples and 8.1974/7.8586:1 minima. Search UI minima remain 7.9076/10.9456:1. Metadata hover/focus, selector alignment/keyboard/current Check, icon rendering/notices, filters, 320px reflow and both URL bases passed without weakened thresholds. Initial Night 6.8:1 cascade failure was fixed, not waived. Representative screenshots inspected in both appearances; evidence stays ignored in docs/reports/.
 - Owner reports hosting setup complete. Local manual/main-only deployment configuration inspected unchanged. Limited read-only HTTPS GET returned 200 with the development notice; deployed source revision, remote settings/Actions/Linux and full live functional/HTTPS qualification remain unverified. No remote modifications or deployment dispatch by agent.
 - Browser inventory returned native apps, but browser access host was unavailable; native app selection then failed with unknown/expired node_repl continuation. No direct manual interaction verified. All manual accessibility/keyboard, real zoom, AT, cross-browser/device and axe TOC-background requirements remain open; no formal WCAG conformance. Prior optional actionlint limitation remains.
-- Tracked design/architecture/README/AGENTS updated. Local refinement report: docs/reports/v0.1.3-interface-refinement.md; logs v0.1.3-refinement-root-final.log / v0.1.3-refinement-project.log; screenshots v0.1.3-{light,dark}-*.png include metadata, selector focus/closed/open, sidebar hover, drawer and default/selected/empty tag states. No finalization, push, publication, deployment or v0.1.4 work.
+- Tracked design/architecture/README/AGENTS updated. Local refinement report: docs/reports/v0.1.3-interface-refinement.md; logs v0.1.3-refinement-root-final.log / v0.1.3-refinement-project.log; screenshots v0.1.3-{light,dark}-*.png include metadata, selector focus/closed/open, sidebar hover, drawer and default/selected/empty tag states. Local finalization authorized; no push, publication, deployment or subsequent-cycle work.
+
+
+## Versioning and future research direction
+
+- Owner convention: major.minor.patch. Major versions consolidate preceding development
+  versions into a cohesive baseline; minor versions introduce substantial capabilities;
+  patch versions provide refinements and fixes. Major milestones do not inherently
+  imply public release, breaking changes or architectural rewrites.
+- v0.2.0 Documentation Capabilities is proposed only. Retain existing authoring-extension
+  research and reusable component proposals above; no implementation authorization.
+- Knowledge graph work is deferred until after the 1.0 consolidation milestone.
+  Future research references: D3 (https://d3js.org/), PixiJS (https://pixijs.com/),
+  Obsidian (https://obsidian.md/) and Quartz (https://quartz.jzhao.xyz/).
+  These are references for later research, not qualified/adopted dependencies.
+- Persistent design remains Obsidian-inspired, Phosphor for custom icons, native
+  framework components where appropriate, shared capabilities across all spaces,
+  and independent PSS documentation. No graph dependencies/infrastructure installed.

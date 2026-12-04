@@ -1,6 +1,6 @@
 # Phoxel Wiki visual system
 
-Development version: 0.1.3 Documentation Architecture & Hosting, pending owner review.
+Development version: 0.1.3 Documentation Architecture & Hosting, accepted and finalized by the owner.
 
 ## Original Neon Dusk palette
 
@@ -183,3 +183,8 @@ https://starlight.astro.build/reference/overrides/ . Official core README identi
 the package as its SVG source; the package repository retains the older phosphor-core
 name. Package identity, license and all six selected SVGs were inspected directly;
 no third-party icon port is used.
+
+Owner acceptance includes the interface refinements. Obsidian-inspired conventions,
+Phosphor custom icons and appropriate native framework components remain persistent
+direction. Finalization is local and does not establish formal WCAG conformance or
+waive hosted, manual, assistive-technology, browser/device and real-zoom verification.

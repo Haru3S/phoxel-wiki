@@ -4,7 +4,7 @@ Phoxel Wiki is being developed as the unified documentation platform for the
 Phoxel ecosystem. It is an independent documentation project maintained by
 Phoxel.
 
-The current development version is **0.1.3 - Documentation Architecture & Hosting**, pending owner review.
+The current development version is **0.1.3 - Documentation Architecture & Hosting**, accepted and finalized by the owner.
 v0.1.2 was accepted and finalized. Direct manual accessibility, assistive-technology, cross-browser, and physical-device checks
 remain explicit pre-publication requirements. Version finalization does not
 constitute public release or authorization to publish.
@@ -146,9 +146,13 @@ See [architecture and owner-side hosting procedures](docs/architecture.md) for a
 
 Validation runs on main pushes/PRs; deployment is a separate main-only manual workflow. The agent does not push, alter remote settings, dispatch workflows or publish. Remaining manual accessibility, real zoom, assistive-technology, cross-browser/device and axe TOC follow-up requirements are not waived for hosted development.
 
-
-Owner-review refinements retain 0.1.3: compact navigation, title metadata pills and
+Accepted owner-review refinements retain 0.1.3: compact navigation, title metadata pills and
 shared filter surfaces. Custom icons use a qualified local Phosphor Regular subset;
 the MIT notice is included in output. See the visual specification for provenance
 and native-icon exceptions. Hosting setup is owner-reported; live qualification is
 separate from these local checks.
+
+Next proposed objective: **v0.2.0 — Documentation Capabilities**, subject to separate
+authorization. Authoring extensions and reusable components remain proposals.
+Knowledge graph work is deferred until after the 1.0 consolidation milestone.
+Local version finalization does not waive pre-publication verification.
