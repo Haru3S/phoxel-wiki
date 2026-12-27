@@ -18,12 +18,13 @@ validateContent();
 
 // Local root development and qualified GitHub project-site builds use the same source.
 const production = process.env.PHOXEL_PRODUCTION === '1';
+const base = production ? '/phoxel-wiki' : '';
 export default defineConfig({
   output: 'static',
   site: 'https://haru3s.github.io',
-  base: production ? '/phoxel-wiki' : '/',
+  base: base || '/',
   trailingSlash: 'always',
-  markdown: { processor: satteri({ features: { math: true, subscript: true, superscript: true, wikilinks: true }, mdastPlugins: [mathPlugin, inlinePlugin, wikilinksPlugin, calloutsPlugin], hastPlugins: [taskLabels, baseLinks(production ? '/phoxel-wiki' : '')] }) },
+  markdown: { processor: satteri({ features: { math: true, subscript: true, superscript: true, wikilinks: true }, mdastPlugins: [mathPlugin, inlinePlugin, wikilinksPlugin, calloutsPlugin], hastPlugins: [taskLabels, baseLinks(base)] }) },
   integrations: [
     starlight({
       title: 'Phoxel Wiki',
@@ -31,7 +32,16 @@ export default defineConfig({
       routeMiddleware: './src/route-data.ts',
       defaultLocale: 'root',
       locales: { root: { label: 'English', lang: 'en-US' } },
+      logo: { src: './src/assets/phoxel-wiki.svg', alt: '', replacesTitle: false },
       favicon: '/favicon.svg',
+      head: [
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/x-icon', sizes: '16x16 32x32 48x48', href: `${base}/favicon.ico` } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', sizes: '180x180', href: `${base}/apple-touch-icon.png` } },
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '192x192', href: `${base}/icon-192.png` } },
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '512x512', href: `${base}/icon-512.png` } },
+        { tag: 'link', attrs: { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: `${base}/favicon.svg` } },
+        { tag: 'link', attrs: { rel: 'manifest', href: `${base}/site.webmanifest` } },
+      ],
       customCss: ['./src/styles/tokens.css', './src/styles/theme.css', './src/styles/accessibility.css', './src/styles/interface.css', './src/styles/architecture.css', './src/styles/katex.css', './src/styles/authoring.css'],
       components: { PageTitle: './src/components/PageTitle.astro', Search: './src/components/Search.astro', Sidebar: './src/components/Sidebar.astro', MarkdownContent: './src/components/MarkdownContent.astro' },
       plugins: [sidebarTopics(topics, { exclude: ['/', '/tags/**', '/404'], topics: { phoxel: ['/foundation-validation*'] } }), linksValidator()],

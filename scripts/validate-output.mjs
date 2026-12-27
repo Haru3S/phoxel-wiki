@@ -9,7 +9,7 @@ const root = new URL('../dist/', import.meta.url);
 const docs = contentData().filter(d => !d.draft);
 const usedTags = new Set(docs.filter(d => d.pagefind !== false && d.space).flatMap(d => d.tags));
 const katexAssets = JSON.parse(readFileSync(new URL('./authoring/katex-assets.json', import.meta.url), 'utf8'));
-const rootFiles = new Set([...Object.keys(katexAssets.files).map(n => `fonts/katex/${n}`), 'notices/katex-LICENSE.txt', 'notices/expressive-code-LICENSE.txt', 'notices/mermaid-LICENSE.txt', 'fonts/katex/LICENSE.txt', 'media/example-a.svg', 'media/example-b.svg', 'media/silent-example.wav', 'media/silent-example.vtt',...docs.map(d => d.route.slice(1) + 'index.html'), 'tags/index.html', 'sitemap-index.xml', 'sitemap-0.xml', ...[...usedTags].map(t => `tags/${t}/index.html`), '404.html', 'favicon.svg', 'icons/phosphor/LICENSE.txt',
+const rootFiles = new Set([...Object.keys(katexAssets.files).map(n => `fonts/katex/${n}`), 'notices/katex-LICENSE.txt', 'notices/expressive-code-LICENSE.txt', 'notices/mermaid-LICENSE.txt', 'fonts/katex/LICENSE.txt', 'media/example-a.svg', 'media/example-b.svg', 'media/silent-example.wav', 'media/silent-example.vtt',...docs.map(d => d.route.slice(1) + 'index.html'), 'tags/index.html', 'sitemap-index.xml', 'sitemap-0.xml', ...[...usedTags].map(t => `tags/${t}/index.html`), '404.html', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest', 'icons/phosphor/LICENSE.txt',
   ...['InterVariable.woff2', 'InterVariable-Italic.woff2', 'LICENSE.txt'].map(f => `fonts/inter/${f}`),
   ...['AdwaitaMono-Regular.woff2', 'AdwaitaMono-Italic.woff2', 'AdwaitaMono-Bold.woff2', 'AdwaitaMono-BoldItalic.woff2', 'LICENSE.txt'].map(f => `fonts/adwaita-mono/${f}`),
 ]);
@@ -46,7 +46,7 @@ async function inspect(directory) {
   }
 }
 await inspect(fileURLToPath(root));
-for (const path of ['index.html', 'development-status/index.html', '404.html', 'favicon.svg', 'pagefind/pagefind.js']) {
+for (const path of ['index.html', 'development-status/index.html', '404.html', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest', 'pagefind/pagefind.js']) {
   assert((await readFile(new URL(path, root))).length > 0, `Missing output: ${path}`);
 }
 console.log(`Output inspection passed: ${count} files; required pages/assets/search present; no internal or validation material found.`);

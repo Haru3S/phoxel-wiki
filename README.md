@@ -1,37 +1,66 @@
-# Phoxel Wiki
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/phoxel-wiki-on-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/phoxel-wiki-on-light.svg" />
+  <img src=".github/assets/phoxel-wiki-on-light.svg" alt="Phoxel Wiki logo" width="500" />
+</picture>
+</div>
 
-Phoxel Wiki is being developed as the unified documentation platform for the
-Phoxel ecosystem. It is an independent documentation project maintained by
-Phoxel.
+<h3 align="center">Phoxel Wiki</h3>
+
+<h6 align="center">/ˈfɑksəl ˈwɪki/</h6>
+
+<p align="center">
+    <img src=".github/assets/TransFlag%20Colours.svg" alt="Transgender pride colours" width="400" />
+</p>
+
+<p align="center">
+    <a href="package.json">
+        <img
+            alt="Development version 0.2.0"
+            src="https://img.shields.io/badge/Version-0.2.0-FF7800?style=for-the-badge&amp;labelColor=17121F"
+        />
+    </a>
+    <a href="#technical-foundation">
+        <img
+            alt="Astro 7.4.14"
+            src="https://img.shields.io/badge/Astro-7.4.14-C044FF?style=for-the-badge&amp;labelColor=17121F"
+        />
+    </a>
+    <a href="#how-to-use">
+        <img
+            alt="Status In development"
+            src="https://img.shields.io/badge/Status-Development-FF6252?style=for-the-badge&amp;labelColor=17121F"
+        />
+    </a>
+</p>
+
+**Phoxel Wiki** is being developed as the unified documentation platform for the Phoxel ecosystem. It is an independent documentation project maintained by Phoxel, built with Astro and Starlight.
 
 The current development version is **0.2.0 — Documentation Capabilities**, implemented and locally validated, awaiting owner review. v0.1.3 is accepted and finalized.
-Direct manual accessibility, assistive-technology, cross-browser, and physical-device checks
-remain explicit pre-publication requirements. Version finalization does not
-constitute public release or authorization to publish.
 
-## Technical foundation
+> [!IMPORTANT]
+> Direct manual accessibility, assistive-technology, cross-browser, and physical-device checks remain explicit pre-publication requirements. Version finalization does not constitute public release or authorization to publish.
 
-- Astro 7.4.14 and Starlight 0.43.2, with static site generation.
-- Markdown and MDX in a native Starlight content collection.
-- Native navigation, light/dark appearance modes, and Pagefind search.
-- Locally hosted Inter and Adwaita Mono with system fallbacks. No external search, analytics, or font service.
+## 📦 Installing
 
-Local root/project-site qualification and manual Pages workflow preparation are in scope. Remote execution/deployment remains owner-controlled.
+### Requirements
 
-The repository is public by owner decision. Tracked files and Git history are
-public information; this does not authorize website publication. Local reports
-remain ignored and confidential material must not be committed.
+- **Node.js 26.14.0**, as pinned in `.node-version`; the declared range is `>=26.14.0 <27`.
+- **npm 11.21.3**, as declared in `package.json`.
+- **Git** to clone the repository.
+- **Playwright Chromium** for build-time static Mermaid rendering and browser tests, installed using the command below.
 
-Sandstone (light) and Night (dark) use the shared Neon Dusk source palette and
-exact Tangerine #FF7800 signature. See [the visual specification](docs/design/theme.md)
-for semantic roles, locally hosted Inter/Adwaita Mono, font licenses/provenance, native Starlight mappings, layout decisions and upkeep.
+Keep the runtime and package manager consistent when updating the lockfile.
 
-## Runtime and installation
+### Repository Installation
 
-Use patched Node.js **26.14.0** from `.node-version` and npm **11.21.3** from
-`package.json`. The repository requires Node `>=26.14.0 <27`; older local Node
-installations must be updated or bypassed with a verified portable runtime.
-Keep the chosen runtime and package manager consistent when updating the lockfile.
+Clone the repository and enter it:
+
+```powershell
+git clone https://github.com/Haru3S/phoxel-wiki.git
+Set-Location phoxel-wiki
+```
 
 On Windows, use the `.cmd` launchers if PowerShell blocks npm's `.ps1` launcher.
 Do not change execution policy just to run these commands. In this checkout, a
@@ -61,7 +90,11 @@ Chromium is required for build-time static Mermaid rendering as well as browser 
 On other platforms, use `npm` in place of `npm.cmd`. Dependencies and the local npm
 cache are ignored; `package-lock.json` is tracked.
 
-## Local development
+<a id="how-to-use"></a>
+
+## 📖 How to Use
+
+### Local Development
 
 ```powershell
 npm.cmd run dev
@@ -80,7 +113,7 @@ Repository scripts set `ASTRO_TELEMETRY_DISABLED=1` for each Astro process befor
 Astro executes. This does not modify global telemetry preferences. Set the same
 environment variable before any direct Astro initialization or upgrade command.
 
-## Validation
+### Validation
 
 ```powershell
 npm.cmd run validate
@@ -117,7 +150,26 @@ reading text and 4.5:1 for large reading text. Automated checks cover a baseline
 manual keyboard, focus, zoom/reflow, theme, and assistive-technology review remain
 necessary. The project does not claim formal WCAG conformance.
 
-## Documentation organization
+## 📖 Documentation
+
+### Technical Foundation
+
+- Astro 7.4.14 and Starlight 0.43.2, with static site generation.
+- Markdown and MDX in a native Starlight content collection.
+- Native navigation, light/dark appearance modes, and Pagefind search.
+- Locally hosted Inter and Adwaita Mono with system fallbacks. No external search, analytics, or font service.
+
+Local root/project-site qualification and manual Pages workflow preparation are in scope. Remote execution/deployment remains owner-controlled.
+
+The repository is public by owner decision. Tracked files and Git history are
+public information; this does not authorize website publication. Local reports
+remain ignored and confidential material must not be committed.
+
+Sandstone (light) and Night (dark) use the shared Neon Dusk source palette and
+exact Tangerine #FF7800 signature. See [the visual specification](docs/design/theme.md)
+for semantic roles, locally hosted Inter/Adwaita Mono, font licenses/provenance, native Starlight mappings, layout decisions and upkeep.
+
+### Repository Organization
 
 | Location | Responsibility |
 | --- | --- |
@@ -138,7 +190,7 @@ Local commits follow Conventional Commits 1.0.0. Remote pushes are reserved
 exclusively for the owner; local implementation does not authorize deployment,
 release publication, or development-version finalization.
 
-## Documentation spaces and development hosting
+### Documentation Spaces and Development Hosting
 
 The shared registry drives the Wiki directory and independent space navigation. Global tags and native Pagefind filters share one collection/index/toolbox. Only Phoxel is permanently registered, with introduction, development information and the shared authoring reference; no speculative product spaces or PSS documentation are included.
 
@@ -167,3 +219,13 @@ scales preserve source colors and supply textual equivalents.
 Owner review and separate finalization remain required. No subsequent cycle is authorized.
 Knowledge graph work is deferred until after the 1.0 consolidation milestone.
 Local version finalization does not waive pre-publication verification.
+
+---
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/phoxel-logo-gradient-on-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/phoxel-logo-gradient-on-light.svg" />
+  <img src=".github/assets/phoxel-logo-gradient-on-light.svg" alt="Phoxel logo" width="240" />
+</picture>
+</div>

@@ -9,6 +9,31 @@ import { contentData } from '../scripts/content-data.mjs';
 const paths = ['/', '/development-status/'];
 const approvedSearchPaths = contentData().filter(d=>!d.draft&&d.pagefind!==false).map(d=>url(d.route));
 
+test('branding assets load under the configured base and keep a named home link', async ({ page }) => {
+  await page.goto(url('/'));
+  await expect(page.locator('.site-title')).toHaveAccessibleName('Phoxel Wiki');
+  const logo = page.locator('.site-title img');
+  await expect(logo).toBeVisible();
+  expect(await logo.evaluate((image) => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0)).toBe(true);
+  const iconPaths = await page.locator('head link[rel="icon"]').evaluateAll((links) => links.map((link) => new URL((link as HTMLLinkElement).href).pathname));
+  for (const path of ['/favicon.svg', '/favicon.ico', '/icon-192.png', '/icon-512.png']) expect(iconPaths).toContain(url(path));
+  await expect(page.locator('head link[rel="apple-touch-icon"]')).toHaveAttribute('href', url('/apple-touch-icon.png'));
+  await expect(page.locator('head link[rel="manifest"]')).toHaveAttribute('href', url('/site.webmanifest'));
+  const manifestResponse = await page.request.get(url('/site.webmanifest'));
+  expect(manifestResponse.ok()).toBe(true);
+  const manifest = await manifestResponse.json();
+  expect(manifest.name).toBe('Phoxel Wiki');
+  for (const icon of manifest.icons) {
+    const response = await page.request.get(new URL(icon.src, manifestResponse.url()).href);
+    expect(response.ok()).toBe(true);
+    const png = await response.body();
+    expect(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`).toBe(icon.sizes);
+  }
+  const ico = await page.request.get(url('/favicon.ico'));
+  expect(ico.ok()).toBe(true);
+  expect((await ico.body()).subarray(0, 4)).toEqual(Buffer.from([0, 0, 1, 0]));
+});
+
 test('appearance switching persists and visible backgrounds use solid colors', async ({ page }) => {
   await page.goto(url('/'));
   for (const theme of ['light', 'dark']) {

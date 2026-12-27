@@ -240,3 +240,26 @@ Expressive Code 0.44.4 extensions add optional numbering and native collapsible
 sections; numbering defaults off. Original Expressive Code and GitHub Octicons MIT
 notices are under `public/notices/`. Native framework icon exceptions remain;
 no new custom Phosphor assets or dependencies were needed.
+
+
+## Wiki branding
+
+The owner-supplied Phoxel Wiki mark is used by the native Starlight site-title
+component and the browser icons. `src/assets/phoxel-wiki.svg` is the header mark;
+its empty alternative text avoids repeating the adjacent, accessible Phoxel Wiki
+home-link name. `public/` contains the supplied SVG/ICO favicon, 180px Apple touch
+icon, and 192px/512px PNG icons. The web manifest names the Wiki and lists those
+PNG assets with relative URLs. It introduces no service worker or offline claim.
+Starlight head links include the configured project-site base.
+
+README artwork lives separately in `.github/assets/`: light/dark Wiki lockups,
+the transgender pride stripe, and light/dark Phoxel gradient wordmarks for its
+footer. These assets are excluded from the website output. The README uses hosted
+Shields badges with solid Neon Dusk colors. Owner-supplied logo/icon gradients
+are confined to identity artwork; interface and reading surfaces remain solid.
+Phosphor functional icons and their original notices/provenance are unchanged.
+
+The branding browser check in `tests/foundation.spec.ts` verifies the named home
+link, decoded header logo, icon links, ICO signature, and manifest PNG dimensions
+at both the root and GitHub Pages project base. Supplied artwork is copied without
+redrawing, recoloring, or conversion.

@@ -13,6 +13,29 @@
   authorization. Phoxel is independently maintained, not incorporated. Never track
   other projects' confidential material, credentials or infrastructure.
 
+## Branding and README update
+
+- December 27, 2026: owner-authorized supplied Phoxel Wiki branding applied within
+  the existing 0.2.0 scope. Version/review status, runtime/dependencies and workflows
+  are unchanged. Native Starlight header mark, complete supplied web icon set and
+  relative-URL manifest are configured for both root and project-site bases.
+- README now has theme-aware Wiki lockups, IPA, the supplied pride stripe, hosted
+  Neon Dusk Shields badges, installation/usage/documentation sections and a
+  theme-aware Phoxel gradient-wordmark footer. Details: docs/design/theme.md.
+- Checks: Astro diagnostics (80 files, zero errors/warnings/hints); root and
+  /phoxel-wiki/ builds, 599 rendered references and 98 output files per base;
+  original Phosphor integrity and workflow invariants. All nine existing root
+  foundation browser tests passed. A new branding test initially found a missing
+  SVG head link when fallbacks were configured; explicit SVG retention fixed it,
+  and the focused root rerun passed. All ten project-base foundation tests passed.
+- Both README themes inspected; all twelve image instances decoded, including
+  hosted badges (all three URLs returned HTTP 200 SVG). Supplied artwork matches
+  original files. README assets/internal documentation are absent from site output.
+  Evidence: ignored docs/reports/wiki-branding.md and wiki-branding-readme.png.
+- Full authoring/fixture suites were not rerun for this asset/configuration scope.
+  Existing manual/AT/cross-browser and live-hosted qualification limits remain.
+  No remote push, workflow dispatch, deployment or version finalization performed.
+
 ## Persistent direction
 
 - Static Astro/Starlight, native capabilities first. New spaces are content plus
