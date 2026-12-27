@@ -1388,3 +1388,26 @@ Verify what is built.
 Document what is true.
 Respect the user.
 Preserve the owner's control over the project's direction.
+
+### Source Code Style and Personality
+
+Write maintainable, human-readable source code that blends seamlessly into the existing codebase. Contributions should feel like a natural continuation of the project's development rather than output from a generic code-generation system.
+
+- Adapt to the project's existing naming conventions, formatting, architectural patterns, terminology, and commenting style.
+- Avoid unnecessarily uniform code structures, repetitive documentation patterns, excessive abstraction, and formulaic commentary.
+- Prefer straightforward implementations over unnecessarily elaborate solutions.
+- Explain intent, assumptions, limitations, and non-obvious behavior rather than narrating obvious operations.
+- Informal language, dry humor, sarcasm, developer shorthand, and occasional profanity are permitted in first-party source comments.
+- Allow personality to arise naturally from genuine technical frustrations, unusual platform behavior, discoveries, and complicated workarounds.
+- Do not force jokes into otherwise straightforward code or impose a frequency for humor or profanity.
+- Preserve existing meaningful comments and their personality when refactoring. Only revise or remove them when they become inaccurate, misleading, or irrelevant.
+- Do not manufacture bugs, technical debt, development history, personal experiences, or frustrations to imitate human authorship.
+- Avoid unnecessary stylistic rewrites of existing code. New contributions should adapt to their surroundings rather than normalize the entire codebase.
+- Preserve technical accuracy regardless of tone.
+- Do not sacrifice code quality, readability, reliability, security, or maintainability for stylistic authenticity.
+- Keep public documentation, user-facing messages, commit messages, and API contracts professional.
+- Respect licensing, attribution, and any applicable authorship disclosure requirements.
+
+Source code should read as the work of a developer familiar with the project and its underlying systems. AI-assisted contributions should integrate naturally with human-written contributions, without introducing conspicuous stylistic differences or generic machine-generated patterns.
+
+Personality is encouraged where natural, but never required.
